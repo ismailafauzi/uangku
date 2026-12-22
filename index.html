@@ -3,115 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#2563eb" />
-  <title>DompetKu - Keuangan Pribadi</title>
+  <meta name="theme-color" content="#1e9bf0" />
+  <title>FULUSY — Manajemen Keuangan Pribadi</title>
+  <link rel="icon" type="image/png" href="./logo-fulusy.png" />
+  <link rel="apple-touch-icon" href="./logo-fulusy.png" />
   <link id="pwa-manifest" rel="manifest" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    .fulusy-gradient {
+      background: linear-gradient(135deg, #27aae1 0%, #0ea5e9 55%, #0284c7 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="text-slate-800">
-  <div class="min-h-screen flex flex-col md:flex-row">
-    <aside class="w-full md:w-64 bg-white border-b md:border-r border-slate-200 p-4 space-y-4">
-      <div class="flex items-center justify-between">
+<body class="min-h-screen">
+
+  <!-- ===================== HALAMAN LOGIN / DAFTAR ===================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 fulusy-gradient">
+    <div class="w-full max-w-md glass-card rounded-3xl shadow-2xl border border-white/40 p-7 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')" alt="FULUSY Logo" class="w-20 h-20 rounded-2xl shadow-lg object-cover border-2 border-white" />
+        <div id="auth-logo-fallback" class="hidden w-20 h-20 rounded-2xl bg-white shadow-lg flex items-center justify-center text-[#1e9bf0] font-extrabold text-3xl">F</div>
         <div>
-          <h1 class="font-bold text-lg text-slate-900">DompetKu</h1>
-          <p class="text-xs text-slate-400">Single HTML • Supabase</p>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="btn-refresh" type="button" class="text-xs border border-slate-300 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium hover:bg-slate-50">
-            Sync
-          </button>
-          <button id="btn-install" type="button" class="hidden text-xs bg-blue-600 text-white px-2.5 py-1.5 rounded-lg font-medium">
-            Install
-          </button>
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">FULUSY</h1>
+          <p class="text-sm text-slate-500">Catat arus kas pribadi & multi-kantong dengan aman</p>
         </div>
       </div>
-      <nav class="flex md:flex-col gap-1.5 overflow-x-auto">
-        <button data-menu="dashboard" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap bg-blue-600 text-white">Dashboard</button>
-        <button data-menu="kantong" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap text-slate-600 hover:bg-slate-100">Kantong</button>
-        <button data-menu="total" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap text-slate-600 hover:bg-slate-100">Total Uang</button>
-        <button data-menu="pemasukan" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap text-slate-600 hover:bg-slate-100">Pemasukan</button>
-        <button data-menu="pengeluaran" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap text-slate-600 hover:bg-slate-100">Pengeluaran</button>
+
+      <!-- Tab Email vs No. HP -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-sm font-semibold">
+        <button type="button" id="tab-email" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Email</button>
+        <button type="button" id="tab-phone" class="py-2 rounded-lg text-slate-500 hover:text-slate-700 transition">No. HP (OTP)</button>
+      </div>
+
+      <div id="auth-alert" class="hidden rounded-xl px-4 py-3 text-xs font-medium"></div>
+
+      <!-- Form Email -->
+      <form id="form-auth-email" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Alamat Email</label>
+          <input id="auth-email" type="email" required placeholder="nama@email.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="submit" data-mode="signin" class="auth-email-btn bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Masuk</button>
+          <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Daftar Baru</button>
+        </div>
+      </form>
+
+      <!-- Form No. HP -->
+      <form id="form-auth-phone" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nomor HP (format internasional)</label>
+          <input id="auth-phone" type="tel" required placeholder="+6281234567890" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+        </div>
+        <div id="otp-box" class="hidden">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kode OTP (6 digit)</label>
+          <input id="auth-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm tracking-widest font-bold text-center focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+        </div>
+        <button type="button" id="btn-send-otp" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Kirim Kode OTP</button>
+        <button type="submit" id="btn-verify-otp" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Verifikasi & Masuk</button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span>Data tersimpan aman per akun</span>
+        <button type="button" id="btn-install-auth" class="hidden font-semibold text-sky-600 hover:underline">Install PWA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APLIKASI UTAMA ===================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar Desktop / Topbar Mobile -->
+    <aside class="w-full md:w-72 bg-white border-b md:border-r border-slate-200/80 flex flex-col">
+      <div class="p-5 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden')" alt="FULUSY" class="w-10 h-10 rounded-xl shadow-sm object-cover" />
+          <div id="nav-logo-fallback" class="hidden w-10 h-10 rounded-xl fulusy-gradient text-white font-extrabold flex items-center justify-center">F</div>
+          <div>
+            <h1 class="font-extrabold text-lg tracking-tight leading-none text-slate-900">FULUSY</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-1">Personal Finance</p>
+          </div>
+        </div>
+        <button id="btn-install-app" type="button" class="hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-sky-100 transition">
+          Install
+        </button>
+      </div>
+
+      <nav class="p-3 flex md:flex-col gap-1.5 overflow-x-auto flex-1">
+        <button data-menu="dashboard" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition bg-sky-600 text-white shadow-sm">Dashboard</button>
+        <button data-menu="kantong" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Kantong</button>
+        <button data-menu="total" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Total Uang</button>
+        <button data-menu="pemasukan" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Pemasukan</button>
+        <button data-menu="pengeluaran" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Pengeluaran</button>
       </nav>
+
+      <!-- Info Akun & Keluar -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Akun Aktif</p>
+          <p id="user-label" class="text-xs font-semibold text-slate-700 truncate">-</p>
+        </div>
+        <button type="button" id="btn-logout" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200 transition">Keluar</button>
+      </div>
     </aside>
 
-    <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full space-y-6">
-      <div id="status-bar" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
-        Menyiapkan koneksi...
+    <!-- Konten Utama -->
+    <main class="flex-1 p-4 sm:p-6 md:p-8 max-w-6xl mx-auto w-full space-y-6">
+      <!-- Bar Status & Sync -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200/80 rounded-2xl px-4 py-2.5 shadow-sm">
+        <span id="status-bar" class="text-xs font-medium text-slate-600">Menyiapkan data...</span>
+        <button id="btn-refresh" type="button" class="text-xs font-semibold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 px-3 py-1 rounded-lg transition">
+          ↻ Sinkronkan
+        </button>
       </div>
 
-      <!-- DASHBOARD -->
+      <!-- 1. DASHBOARD -->
       <section id="view-dashboard" class="view space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-bold text-slate-900">Dashboard</h2>
-            <p class="text-sm text-slate-500">Ringkasan masuk dan keluar uang pribadi</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Dashboard</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Pantau saldo bersih, pemasukan, dan pengeluaran secara real-time</p>
           </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Pemasukan</button>
-            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-medium">- Pengeluaran</button>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">+ Pemasukan</button>
+            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">- Pengeluaran</button>
           </div>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200">
-            <p class="text-xs text-slate-400 uppercase font-semibold">Total Saldo</p>
-            <p id="dash-saldo" class="text-2xl font-bold mt-1 tabular-nums">Rp 0</p>
+          <div class="fulusy-gradient text-white p-6 rounded-2xl shadow-lg shadow-sky-200/70">
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-100">Total Saldo Bersih</p>
+            <p id="dash-saldo" class="text-3xl font-extrabold mt-2 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200">
-            <p class="text-xs text-emerald-600 uppercase font-semibold">Total Pemasukan</p>
-            <p id="dash-masuk" class="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">Rp 0</p>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Total Pemasukan</p>
+            <p id="dash-masuk" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200">
-            <p class="text-xs text-rose-600 uppercase font-semibold">Total Pengeluaran</p>
-            <p id="dash-keluar" class="text-2xl font-bold text-rose-600 mt-1 tabular-nums">Rp 0</p>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
+            <p id="dash-keluar" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-2 tabular-nums">Rp 0</p>
           </div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
-              <tr>
-                <th class="py-3 px-4">Tanggal & Waktu</th>
-                <th class="py-3 px-4">Kantong</th>
-                <th class="py-3 px-4">Keterangan</th>
-                <th class="py-3 px-4 text-right">Masuk</th>
-                <th class="py-3 px-4 text-right">Keluar</th>
-                <th class="py-3 px-4 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="dash-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Riwayat Transaksi Terbaru</h3>
+            <span id="trx-count-badge" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">0 item</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50/80 text-xs font-semibold uppercase text-slate-500 border-b border-slate-100">
+                <tr>
+                  <th class="py-3.5 px-5">Tanggal & Waktu</th>
+                  <th class="py-3.5 px-5">Kantong</th>
+                  <th class="py-3.5 px-5">Keterangan</th>
+                  <th class="py-3.5 px-5 text-right">Masuk</th>
+                  <th class="py-3.5 px-5 text-right">Keluar</th>
+                  <th class="py-3.5 px-5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dash-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- KANTONG -->
+      <!-- 2. KANTONG -->
       <section id="view-kantong" class="view hidden space-y-6">
-        <h2 class="text-2xl font-bold">Kantong & Sumber Penghasilan</h2>
-        <form id="form-kantong" class="bg-white p-5 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="ktg-nama" required placeholder="Nama kantong (mis. Dividen)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <input id="ktg-kategori" placeholder="Kategori (mis. Investasi)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <button class="bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium">+ Tambah Kantong</button>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kantong & Sumber Penghasilan</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Pisahkan dana berdasarkan gaji, bisnis, freelance, atau dompet harian</p>
+        </div>
+        <form id="form-kantong" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="ktg-nama" required placeholder="Nama kantong (mis. Gaji Utama)" class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <input id="ktg-kategori" placeholder="Kategori (mis. Penghasilan Tetap)" class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition">+ Tambah Kantong</button>
         </form>
         <div id="kantong-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TOTAL UANG -->
+      <!-- 3. TOTAL UANG -->
       <section id="view-total" class="view hidden space-y-6">
-        <h2 class="text-2xl font-bold">Total Uang</h2>
-        <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-6 rounded-2xl">
-          <p class="text-sm opacity-80">Akumulasi Seluruh Kantong</p>
-          <p id="total-saldo" class="text-3xl font-bold mt-1 tabular-nums">Rp 0</p>
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Total Uang</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Rekap akumulasi saldo di seluruh kantong Anda</p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <div class="fulusy-gradient text-white p-7 rounded-3xl shadow-lg shadow-sky-200/70">
+          <p class="text-sm font-medium text-sky-100">Total Kekayaan Tercatat</p>
+          <p id="total-saldo" class="text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums">Rp 0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto">
           <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
+            <thead class="bg-slate-50/80 text-xs font-semibold uppercase text-slate-500 border-b border-slate-100">
               <tr>
-                <th class="py-3 px-4">Kantong</th>
-                <th class="py-3 px-4">Kategori</th>
-                <th class="py-3 px-4 text-right">Masuk</th>
-                <th class="py-3 px-4 text-right">Keluar</th>
-                <th class="py-3 px-4 text-right">Saldo</th>
+                <th class="py-3.5 px-5">Kantong</th>
+                <th class="py-3.5 px-5">Kategori</th>
+                <th class="py-3.5 px-5 text-right">Total Masuk</th>
+                <th class="py-3.5 px-5 text-right">Total Keluar</th>
+                <th class="py-3.5 px-5 text-right">Saldo Akhir</th>
               </tr>
             </thead>
             <tbody id="total-tbody" class="divide-y divide-slate-100"></tbody>
@@ -119,33 +223,39 @@
         </div>
       </section>
 
-      <!-- PEMASUKAN -->
+      <!-- 4. PEMASUKAN -->
       <section id="view-pemasukan" class="view hidden space-y-6">
-        <h2 class="text-2xl font-bold">Catat Pemasukan</h2>
-        <form id="form-pemasukan" class="bg-white p-6 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input id="in-tgl" type="datetime-local" required class="border rounded-lg px-3 py-2 text-sm" />
-          <select id="in-kantong" required class="kantong-select border rounded-lg px-3 py-2 text-sm bg-white"></select>
-          <input id="in-ket" required placeholder="Keterangan pemasukan" class="border rounded-lg px-3 py-2 text-sm" />
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Catat Pemasukan</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Tambahkan dana masuk ke salah satu kantong Anda</p>
+        </div>
+        <form id="form-pemasukan" class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="in-tgl" type="datetime-local" required class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-emerald-500 outline-none" />
+          <select id="in-kantong" required class="kantong-select border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-emerald-500 outline-none"></select>
+          <input id="in-ket" required placeholder="Keterangan pemasukan" class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-emerald-500 outline-none" />
           <div>
-            <input id="in-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border rounded-lg px-3 py-2 text-sm" />
-            <p id="in-preview" class="text-xs text-emerald-700 mt-1 font-medium">Preview: Rp 0</p>
+            <input id="in-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-emerald-500 outline-none" />
+            <p id="in-preview" class="text-xs text-emerald-700 mt-1.5 font-semibold">Preview: Rp 0</p>
           </div>
-          <button class="md:col-span-2 bg-emerald-600 text-white py-2.5 rounded-lg text-sm font-medium">Simpan Pemasukan</button>
+          <button class="md:col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-sm font-semibold shadow-sm transition">Simpan Pemasukan</button>
         </form>
       </section>
 
-      <!-- PENGELUARAN -->
+      <!-- 5. PENGELUARAN -->
       <section id="view-pengeluaran" class="view hidden space-y-6">
-        <h2 class="text-2xl font-bold">Catat Pengeluaran</h2>
-        <form id="form-pengeluaran" class="bg-white p-6 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input id="out-tgl" type="datetime-local" required class="border rounded-lg px-3 py-2 text-sm" />
-          <select id="out-kantong" required class="kantong-select border rounded-lg px-3 py-2 text-sm bg-white"></select>
-          <input id="out-ket" required placeholder="Keterangan pengeluaran" class="border rounded-lg px-3 py-2 text-sm" />
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Catat Pengeluaran</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Catat setiap dana keluar agar arus kas tetap terkendali</p>
+        </div>
+        <form id="form-pengeluaran" class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="out-tgl" type="datetime-local" required class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-rose-500 outline-none" />
+          <select id="out-kantong" required class="kantong-select border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-rose-500 outline-none"></select>
+          <input id="out-ket" required placeholder="Keterangan pengeluaran" class="border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-rose-500 outline-none" />
           <div>
-            <input id="out-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border rounded-lg px-3 py-2 text-sm" />
-            <p id="out-preview" class="text-xs text-rose-700 mt-1 font-medium">Preview: Rp 0</p>
+            <input id="out-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:border-rose-500 outline-none" />
+            <p id="out-preview" class="text-xs text-rose-700 mt-1.5 font-semibold">Preview: Rp 0</p>
           </div>
-          <button class="md:col-span-2 bg-rose-600 text-white py-2.5 rounded-lg text-sm font-medium">Simpan Pengeluaran</button>
+          <button class="md:col-span-2 bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-xl text-sm font-semibold shadow-sm transition">Simpan Pengeluaran</button>
         </form>
       </section>
     </main>
@@ -154,6 +264,7 @@
   <script>
     const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaXBubmhnYnp3YXRkemJkbGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMjc3NDIsImV4cCI6MjEwMzkwMzc0Mn0.TviHZ5O25ZSif9DawhcywKD9c3d4bv3yGnLPGk6iMAU";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const fmtRp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
     const toLocalInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -162,103 +273,177 @@
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID");
     };
 
+    let currentUser = null;
     let state = { kantong: [], transaksi: [] };
     let deferredPrompt = null;
+    let emailActionMode = "signin";
 
+    // ===================== SETUP PWA =====================
     (function setupPWA() {
-      const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#2563eb"/><text x="64" y="82" font-size="60" text-anchor="middle" fill="#fff" font-family="sans-serif">Rp</text></svg>`);
       const manifest = {
-        name: "DompetKu",
-        short_name: "DompetKu",
+        name: "FULUSY - Keuangan Pribadi",
+        short_name: "FULUSY",
+        description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
         start_url: "/",
         display: "standalone",
-        background_color: "#f8fafc",
-        theme_color: "#2563eb",
-        icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: "128x128", type: "image/svg+xml" }]
+        background_color: "#27aae1",
+        theme_color: "#1e9bf0",
+        icons: [
+          { src: new URL("./logo-fulusy.png", location.href).href, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
       };
       const manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
       document.getElementById("pwa-manifest").href = manifestUrl;
 
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "dompetku-single-v3";
+          const CACHE = "fulusy-v1";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
-            if (e.request.method !== "GET" || e.request.url.includes("/rest/v1/")) return;
+            if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
             e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
           });
         `;
-        const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }))).catch(() => {});
       }
     })();
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      const btn = document.getElementById("btn-install");
-      btn.classList.remove("hidden");
-      btn.onclick = async () => { await deferredPrompt.prompt(); deferredPrompt = null; btn.classList.add("hidden"); };
+      ["btn-install-app", "btn-install-auth"].forEach((id) => {
+        const btn = document.getElementById(id);
+        btn.classList.remove("hidden");
+        btn.onclick = async () => {
+          await deferredPrompt.prompt();
+          deferredPrompt = null;
+          document.getElementById("btn-install-app").classList.add("hidden");
+          document.getElementById("btn-install-auth").classList.add("hidden");
+        };
+      });
     });
+
+    // ===================== UI HELPERS =====================
+    function showAuthAlert(msg, type = "error") {
+      const el = document.getElementById("auth-alert");
+      el.textContent = msg;
+      el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "bg-emerald-50", "text-emerald-700");
+      el.classList.add(type === "success" ? "bg-emerald-50" : "bg-rose-50", type === "success" ? "text-emerald-700" : "text-rose-700");
+    }
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("status-bar");
+      el.textContent = msg;
+      el.className = isError ? "text-xs font-semibold text-rose-600" : "text-xs font-medium text-slate-600";
+    }
 
     function switchMenu(name) {
       document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
       document.getElementById("view-" + name).classList.remove("hidden");
       document.querySelectorAll(".nav-btn").forEach(b => {
         const active = b.dataset.menu === name;
-        b.className = "nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap " + (active ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100");
+        b.className = "nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-left whitespace-nowrap transition " +
+          (active ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100");
       });
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
     document.getElementById("btn-refresh").addEventListener("click", () => loadAll());
 
-    function bindPreview(inputId, previewId, label) {
+    function bindPreview(inputId, previewId) {
       const inp = document.getElementById(inputId);
       const prev = document.getElementById(previewId);
-      const update = () => { prev.textContent = `${label}: ${fmtRp(inp.value)}`; };
-      inp.addEventListener("input", update);
-      update();
+      inp.addEventListener("input", () => { prev.textContent = `Preview: ${fmtRp(inp.value)}`; });
     }
-    bindPreview("in-nominal", "in-preview", "Preview");
-    bindPreview("out-nominal", "out-preview", "Preview");
+    bindPreview("in-nominal", "in-preview");
+    bindPreview("out-nominal", "out-preview");
 
-    async function sbFetch(path, options = {}) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-        ...options,
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
-      });
-      const text = await res.text();
-      if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
-      return text ? JSON.parse(text) : null;
-    }
+    // ===================== AUTH (EMAIL & NO. HP) =====================
+    const tabEmail = document.getElementById("tab-email");
+    const tabPhone = document.getElementById("tab-phone");
+    const formEmail = document.getElementById("form-auth-email");
+    const formPhone = document.getElementById("form-auth-phone");
 
-    function setStatus(msg, isError = false) {
-      const el = document.getElementById("status-bar");
-      el.textContent = msg;
-      el.className = isError
-        ? "rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700 font-medium"
-        : "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600";
+    tabEmail.onclick = () => {
+      tabEmail.className = "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
+      tabPhone.className = "py-2 rounded-lg text-slate-500 hover:text-slate-700 transition";
+      formEmail.classList.remove("hidden");
+      formPhone.classList.add("hidden");
+      document.getElementById("auth-alert").classList.add("hidden");
+    };
+    tabPhone.onclick = () => {
+      tabPhone.className = "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
+      tabEmail.className = "py-2 rounded-lg text-slate-500 hover:text-slate-700 transition";
+      formPhone.classList.remove("hidden");
+      formEmail.classList.add("hidden");
+      document.getElementById("auth-alert").classList.add("hidden");
+    };
+
+    document.querySelectorAll(".auth-email-btn").forEach(btn => {
+      btn.addEventListener("click", () => { emailActionMode = btn.dataset.mode; });
+    });
+
+    formEmail.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const res = emailActionMode === "signup"
+        ? await sb.auth.signUp({ email, password })
+        : await sb.auth.signInWithPassword({ email, password });
+
+      if (res.error) return showAuthAlert(res.error.message, "error");
+      if (emailActionMode === "signup" && !res.data.session) {
+        return showAuthAlert("Pendaftaran berhasil! Silakan cek inbox email Anda untuk verifikasi lalu login.", "success");
+      }
+    });
+
+    document.getElementById("btn-send-otp").addEventListener("click", async () => {
+      const phone = document.getElementById("auth-phone").value.trim();
+      if (!phone.startsWith("+")) return showAuthAlert("Gunakan kode negara, contoh: +6281234567890", "error");
+      const { error } = await sb.auth.signInWithOtp({ phone });
+      if (error) return showAuthAlert(error.message, "error");
+      document.getElementById("otp-box").classList.remove("hidden");
+      document.getElementById("btn-verify-otp").classList.remove("hidden");
+      showAuthAlert("Kode OTP telah dikirim ke nomor Anda.", "success");
+    });
+
+    formPhone.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("auth-phone").value.trim();
+      const token = document.getElementById("auth-otp").value.trim();
+      const { error } = await sb.auth.verifyOtp({ phone, token, type: "sms" });
+      if (error) showAuthAlert(error.message, "error");
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+    });
+
+    // ===================== DATA & RENDER =====================
+    async function seedDefaultPocketIfEmpty() {
+      const { data: existing } = await sb.from("kantong").select("id").limit(1);
+      if (!existing || existing.length === 0) {
+        await sb.from("kantong").insert([
+          { nama: "Gaji Utama", kategori: "Penghasilan Tetap" },
+          { nama: "Dompet Tunai", kategori: "Kas Harian" }
+        ]);
+      }
     }
 
     async function loadAll() {
-      setStatus("Memuat data dari Supabase...");
-      try {
-        const [kantong, transaksi] = await Promise.all([
-          sbFetch("kantong?select=*&order=created_at.asc"),
-          sbFetch("transaksi?select=id,tanggal_waktu,tipe,kantong_id,keterangan,nominal,kantong(nama,kategori)&order=tanggal_waktu.desc&limit=500")
-        ]);
-        state = { kantong: kantong || [], transaksi: transaksi || [] };
-        render();
-        setStatus(`Terhubung • ${state.transaksi.length} transaksi • Terakhir sync ${new Date().toLocaleTimeString("id-ID")}`);
-      } catch (err) {
-        setStatus("Error koneksi/RLS: " + err.message, true);
+      if (!currentUser) return;
+      setStatus("Menyinkronkan data...");
+      const [resK, resT] = await Promise.all([
+        sb.from("kantong").select("*").order("created_at", { ascending: true }),
+        sb.from("transaksi").select("id, tanggal_waktu, tipe, kantong_id, keterangan, nominal, kantong(nama, kategori)").order("tanggal_waktu", { ascending: false }).limit(500)
+      ]);
+      if (resK.error || resT.error) {
+        setStatus("Error: " + (resK.error?.message || resT.error?.message), true);
+        return;
       }
+      state = { kantong: resK.data || [], transaksi: resT.data || [] };
+      render();
+      setStatus(`Terhubung • ${state.transaksi.length} transaksi • Sync ${new Date().toLocaleTimeString("id-ID")}`);
     }
 
     function render() {
@@ -269,15 +454,8 @@
       state.transaksi.forEach(t => {
         const nominal = Number(t.nominal) || 0;
         const row = map.get(t.kantong_id) || { id: t.kantong_id, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", masuk: 0, keluar: 0, saldo: 0 };
-        if (String(t.tipe).toLowerCase() === "pemasukan") {
-          masuk += nominal;
-          row.masuk += nominal;
-          row.saldo += nominal;
-        } else {
-          keluar += nominal;
-          row.keluar += nominal;
-          row.saldo -= nominal;
-        }
+        if (String(t.tipe).toLowerCase() === "pemasukan") { masuk += nominal; row.masuk += nominal; row.saldo += nominal; }
+        else { keluar += nominal; row.keluar += nominal; row.saldo -= nominal; }
         map.set(t.kantong_id, row);
       });
 
@@ -286,30 +464,33 @@
       document.getElementById("dash-masuk").textContent = fmtRp(masuk);
       document.getElementById("dash-keluar").textContent = fmtRp(keluar);
       document.getElementById("total-saldo").textContent = fmtRp(saldo);
+      document.getElementById("trx-count-badge").textContent = `${state.transaksi.length} item`;
 
       const opts = state.kantong.map(k => `<option value="${k.id}">${k.nama}</option>`).join("");
       document.querySelectorAll(".kantong-select").forEach(sel => {
         const prev = sel.value;
-        sel.innerHTML = opts;
+        sel.innerHTML = opts || `<option value="">Buat kantong dulu</option>`;
         if (prev && state.kantong.some(k => k.id === prev)) sel.value = prev;
       });
 
       const rows = Array.from(map.values());
-      document.getElementById("kantong-grid").innerHTML = rows.map(k => `
-        <div class="bg-white p-5 rounded-2xl border border-slate-200">
-          <span class="text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full">${k.kategori}</span>
-          <h3 class="font-bold text-lg mt-3">${k.nama}</h3>
-          <p class="text-xl font-bold mt-2 tabular-nums">${fmtRp(k.saldo)}</p>
-        </div>
-      `).join("");
+      document.getElementById("kantong-grid").innerHTML = rows.length
+        ? rows.map(k => `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <span class="text-[11px] font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-full">${k.kategori}</span>
+            <h3 class="font-bold text-lg mt-3 text-slate-900">${k.nama}</h3>
+            <p class="text-2xl font-extrabold mt-2 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
+          </div>
+        `).join("")
+        : `<p class="text-sm text-slate-400">Belum ada kantong.</p>`;
 
       document.getElementById("total-tbody").innerHTML = rows.map(k => `
-        <tr>
-          <td class="py-3 px-4 font-medium">${k.nama}</td>
-          <td class="py-3 px-4 text-slate-500">${k.kategori}</td>
-          <td class="py-3 px-4 text-right text-emerald-600 tabular-nums">${fmtRp(k.masuk)}</td>
-          <td class="py-3 px-4 text-right text-rose-600 tabular-nums">${fmtRp(k.keluar)}</td>
-          <td class="py-3 px-4 text-right font-bold tabular-nums">${fmtRp(k.saldo)}</td>
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3.5 px-5 font-semibold text-slate-900">${k.nama}</td>
+          <td class="py-3.5 px-5 text-slate-500">${k.kategori}</td>
+          <td class="py-3.5 px-5 text-right text-emerald-600 font-medium tabular-nums">${fmtRp(k.masuk)}</td>
+          <td class="py-3.5 px-5 text-right text-rose-600 font-medium tabular-nums">${fmtRp(k.keluar)}</td>
+          <td class="py-3.5 px-5 text-right font-extrabold text-slate-900 tabular-nums">${fmtRp(k.saldo)}</td>
         </tr>
       `).join("");
 
@@ -318,65 +499,51 @@
             const isIn = String(t.tipe).toLowerCase() === "pemasukan";
             const nominal = Number(t.nominal) || 0;
             return `
-              <tr>
-                <td class="py-3 px-4 whitespace-nowrap text-slate-500">${fmtDate(t.tanggal_waktu)}</td>
-                <td class="py-3 px-4 font-medium">${t.kantong?.nama || "-"}</td>
-                <td class="py-3 px-4">${t.keterangan || "-"}</td>
-                <td class="py-3 px-4 text-right text-emerald-600 font-medium tabular-nums">${isIn ? fmtRp(nominal) : "-"}</td>
-                <td class="py-3 px-4 text-right text-rose-600 font-medium tabular-nums">${!isIn ? fmtRp(nominal) : "-"}</td>
-                <td class="py-3 px-4 text-center"><button type="button" onclick="hapusTransaksi('${t.id}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3.5 px-5 whitespace-nowrap text-slate-500">${fmtDate(t.tanggal_waktu)}</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${t.kantong?.nama || "-"}</span></td>
+                <td class="py-3.5 px-5 font-medium text-slate-800">${t.keterangan || "-"}</td>
+                <td class="py-3.5 px-5 text-right text-emerald-600 font-bold tabular-nums">${isIn ? fmtRp(nominal) : "-"}</td>
+                <td class="py-3.5 px-5 text-right text-rose-600 font-bold tabular-nums">${!isIn ? fmtRp(nominal) : "-"}</td>
+                <td class="py-3.5 px-5 text-center"><button type="button" onclick="hapusTransaksi('${t.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button></td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
+        : `<tr><td colspan="6" class="py-8 px-5 text-center text-slate-400">Belum ada transaksi tercatat.</td></tr>`;
     }
 
     async function simpanTransaksi(e, tipe) {
       e.preventDefault();
       const isIn = tipe === "Pemasukan";
+      const kantong_id = document.getElementById(isIn ? "in-kantong" : "out-kantong").value;
       const nominal = Number(document.getElementById(isIn ? "in-nominal" : "out-nominal").value);
-      if (!Number.isFinite(nominal) || nominal <= 0) {
-        setStatus("Nominal harus lebih dari 0.", true);
-        return;
-      }
-      const payload = {
+      if (!kantong_id) return setStatus("Silakan buat kantong terlebih dahulu.", true);
+      if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
+
+      setStatus("Menyimpan transaksi...");
+      const { error } = await sb.from("transaksi").insert({
         tipe,
         tanggal_waktu: new Date(document.getElementById(isIn ? "in-tgl" : "out-tgl").value).toISOString(),
-        kantong_id: document.getElementById(isIn ? "in-kantong" : "out-kantong").value,
+        kantong_id,
         keterangan: document.getElementById(isIn ? "in-ket" : "out-ket").value.trim(),
         nominal
-      };
-      setStatus("Menyimpan...");
-      try {
-        await sbFetch("transaksi", {
-          method: "POST",
-          headers: { Prefer: "return=representation" },
-          body: JSON.stringify(payload)
-        });
-        document.getElementById(isIn ? "in-ket" : "out-ket").value = "";
-        document.getElementById(isIn ? "in-nominal" : "out-nominal").value = "";
-        document.getElementById(isIn ? "in-tgl" : "out-tgl").value = toLocalInput();
-        if (isIn) document.getElementById("in-preview").textContent = "Preview: Rp 0";
-        else document.getElementById("out-preview").textContent = "Preview: Rp 0";
-        await loadAll();
-        switchMenu("dashboard");
-        setStatus(`Tersimpan • ${tipe} ${fmtRp(nominal)}`);
-      } catch (err) {
-        setStatus("Gagal simpan: " + err.message, true);
-      }
+      });
+      if (error) return setStatus("Gagal simpan: " + error.message, true);
+
+      document.getElementById(isIn ? "in-ket" : "out-ket").value = "";
+      document.getElementById(isIn ? "in-nominal" : "out-nominal").value = "";
+      document.getElementById(isIn ? "in-tgl" : "out-tgl").value = toLocalInput();
+      document.getElementById(isIn ? "in-preview" : "out-preview").textContent = "Preview: Rp 0";
+      await loadAll();
+      switchMenu("dashboard");
     }
 
     async function hapusTransaksi(id) {
+      if (!confirm("Hapus transaksi ini?")) return;
       setStatus("Menghapus...");
-      try {
-        await sbFetch(`transaksi?id=eq.${encodeURIComponent(id)}`, {
-          method: "DELETE",
-          headers: { Prefer: "return=minimal" }
-        });
-        await loadAll();
-      } catch (err) {
-        setStatus("Gagal hapus: " + err.message, true);
-      }
+      const { error } = await sb.from("transaksi").delete().eq("id", id);
+      if (error) return setStatus("Gagal hapus: " + error.message, true);
+      await loadAll();
     }
 
     document.getElementById("form-pemasukan").addEventListener("submit", (e) => simpanTransaksi(e, "Pemasukan"));
@@ -386,23 +553,33 @@
       const nama = document.getElementById("ktg-nama").value.trim();
       const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
       setStatus("Menambah kantong...");
-      try {
-        await sbFetch("kantong", {
-          method: "POST",
-          headers: { Prefer: "return=representation" },
-          body: JSON.stringify({ nama, kategori })
-        });
-        document.getElementById("ktg-nama").value = "";
-        document.getElementById("ktg-kategori").value = "";
-        await loadAll();
-      } catch (err) {
-        setStatus("Gagal tambah kantong: " + err.message, true);
-      }
+      const { error } = await sb.from("kantong").insert({ nama, kategori });
+      if (error) return setStatus("Gagal tambah kantong: " + error.message, true);
+      document.getElementById("ktg-nama").value = "";
+      document.getElementById("ktg-kategori").value = "";
+      await loadAll();
     });
+
+    // ===================== SESSION LISTENER =====================
+    async function applySession(session) {
+      currentUser = session?.user || null;
+      if (currentUser) {
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("app-screen").classList.remove("hidden");
+        document.getElementById("user-label").textContent = currentUser.email || currentUser.phone || "Pengguna";
+        await seedDefaultPocketIfEmpty();
+        await loadAll();
+      } else {
+        document.getElementById("app-screen").classList.add("hidden");
+        document.getElementById("auth-screen").classList.remove("hidden");
+      }
+    }
 
     document.getElementById("in-tgl").value = toLocalInput();
     document.getElementById("out-tgl").value = toLocalInput();
-    loadAll();
+
+    sb.auth.onAuthStateChange((_event, session) => applySession(session));
+    sb.auth.getSession().then(({ data }) => applySession(data.session));
   </script>
 </body>
 </html>
