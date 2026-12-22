@@ -10,7 +10,7 @@
   <title>FULUSY — Manajemen Keuangan Pribadi</title>
   <link rel="icon" type="image/png" href="./logo-fulusy.png" />
   <link rel="apple-touch-icon" href="./logo-fulusy.png" />
-  <link id="pwa-manifest" rel="manifest" />
+  <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -67,6 +67,21 @@
     <p class="text-xs text-sky-200 mt-1">Menyiapkan data...</p>
   </div>
 
+  <!-- ===================== INSTALL GUIDE MODAL ===================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Install FULUSY di HP</h3>
+          <p id="install-guide-text" class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.
+          </p>
+        </div>
+        <button type="button" id="btn-close-install-modal" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== AUTH SCREEN ===================== -->
   <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 fulusy-brand-bg">
     <div class="w-full max-w-md glass-surface rounded-[32px] shadow-2xl border border-white/70 p-6 sm:p-8 space-y-6">
@@ -88,7 +103,6 @@
 
       <div id="auth-alert" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed"></div>
 
-      <!-- Form Masuk / Daftar -->
       <form id="form-auth-email" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email</label>
@@ -121,7 +135,6 @@
         </div>
       </form>
 
-      <!-- Form Lupa Password -->
       <form id="form-forgot-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Reset Password</label>
@@ -132,7 +145,6 @@
         <button type="button" id="btn-back-login" class="w-full text-xs font-bold text-slate-500 hover:text-slate-900 py-1.5">← Kembali ke Masuk</button>
       </form>
 
-      <!-- Form Password Baru -->
       <form id="form-update-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Baru</label>
@@ -156,14 +168,13 @@
 
       <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
         <span>Terisolasi per akun (RLS)</span>
-        <button type="button" id="btn-install-auth" class="hidden font-bold text-sky-600 hover:underline">Install Aplikasi</button>
+        <button type="button" class="btn-install-pwa font-bold text-sky-600 hover:underline">Install Aplikasi</button>
       </div>
     </div>
   </div>
 
   <!-- ===================== APP SHELL ===================== -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
-    <!-- Desktop Sidebar -->
     <aside class="hidden md:flex md:w-72 bg-white border-r border-slate-200/80 flex-col sticky top-0 h-screen">
       <div class="p-6 flex items-center justify-between border-b border-slate-100">
         <div class="flex items-center gap-3.5">
@@ -176,7 +187,7 @@
             <p class="text-[11px] font-bold text-sky-600 mt-1">Smart Wallet</p>
           </div>
         </div>
-        <button id="btn-install-desktop" type="button" class="hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
+        <button type="button" class="btn-install-pwa text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
       </div>
 
       <nav class="p-4 space-y-1.5 flex-1">
@@ -196,7 +207,6 @@
       </div>
     </aside>
 
-    <!-- Mobile Sticky Topbar -->
     <header class="md:hidden sticky top-0 z-30 glass-surface border-b border-slate-200/80 pt-safe px-4 pb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 flex-shrink-0">
@@ -211,13 +221,12 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button id="btn-install-mobile" type="button" class="hidden text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
+        <button type="button" class="btn-install-pwa text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
         <button id="btn-refresh-mobile" type="button" aria-label="Sinkronkan" class="w-9 h-9 flex items-center justify-center text-sm font-bold bg-slate-100 text-slate-700 rounded-xl">↻</button>
         <button type="button" class="btn-logout text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl">Keluar</button>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-1 px-4 pt-4 pb-safe md:p-8 max-w-6xl mx-auto w-full space-y-5">
       <div class="hidden md:flex items-center justify-between bg-white border border-slate-200/80 rounded-2xl px-5 py-3 shadow-sm">
         <span id="status-bar-desktop" class="text-xs font-semibold text-slate-600">Menyiapkan data...</span>
@@ -368,7 +377,6 @@
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] nav-safe px-2 pt-2 grid grid-cols-5 gap-1">
       <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
@@ -416,47 +424,39 @@
       if (el) el.classList.add("is-hidden");
     }
 
-    (function setupPWA() {
-      const iconHref = new URL("./logo-fulusy.png", location.href).href;
-      const manifest = {
-        name: "FULUSY - Keuangan Pribadi",
-        short_name: "FULUSY",
-        description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
-        start_url: "./",
-        scope: "./",
-        display: "standalone",
-        background_color: "#0f172a",
-        theme_color: "#0f172a",
-        icons: [
-          { src: iconHref, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: iconHref, sizes: "512x512", type: "image/png", purpose: "any" }
-        ]
-      };
-      document.getElementById("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-      if ("serviceWorker" in navigator) {
-        const swCode = `
-          const CACHE = "fulusy-v8";
-          self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"]))); self.skipWaiting(); });
-          self.addEventListener("fetch", e => {
-            if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }))).catch(() => {});
-      }
-    })();
+    const installModal = document.getElementById("install-modal");
+    document.getElementById("btn-close-install-modal").addEventListener("click", () => installModal.classList.add("hidden"));
+    installModal.addEventListener("click", (e) => { if (e.target === installModal) installModal.classList.add("hidden"); });
+
+    function setInstallButtonsVisible(show) {
+      document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.classList.toggle("hidden", !show));
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      ["btn-install-auth", "btn-install-desktop", "btn-install-mobile"].forEach((id) => {
-        const btn = document.getElementById(id);
-        btn.classList.remove("hidden");
-        btn.onclick = async () => {
+      setInstallButtonsVisible(true);
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      setInstallButtonsVisible(false);
+    });
+
+    document.querySelectorAll(".btn-install-pwa").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (deferredPrompt) {
           await deferredPrompt.prompt();
+          await deferredPrompt.userChoice.catch(() => {});
           deferredPrompt = null;
-          ["btn-install-auth", "btn-install-desktop", "btn-install-mobile"].forEach((x) => document.getElementById(x).classList.add("hidden"));
-        };
+          setInstallButtonsVisible(false);
+          return;
+        }
+        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        document.getElementById("install-guide-text").innerHTML = isStandalone
+          ? "Aplikasi FULUSY sudah ter-install dan berjalan dalam mode aplikasi."
+          : "Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.";
+        installModal.classList.remove("hidden");
       });
     });
 
