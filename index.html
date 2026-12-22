@@ -743,7 +743,13 @@
 
       doc.autoTable({
         startY: 47,
-        head: [["Tanggal & Waktu", "Kantong", "Keterangan", "Masuk", "Keluar"]],
+        head: [[
+          "Tanggal & Waktu",
+          "Kantong",
+          "Keterangan",
+          { content: "Masuk", styles: { halign: "right" } },
+          { content: "Keluar", styles: { halign: "right" } }
+        ]],
         body,
         theme: "striped",
         styles: { fontSize: 8.5, cellPadding: 3 },
