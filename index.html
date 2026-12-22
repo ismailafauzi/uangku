@@ -38,6 +38,24 @@
         radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.45), transparent 50%),
         linear-gradient(160deg, #0f172a 0%, #0369a1 60%, #0284c7 100%);
     }
+    .wondr-rail {
+      display: flex;
+      gap: 0.875rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .wondr-rail::-webkit-scrollbar { display: none; }
+    .wondr-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      background: linear-gradient(145deg, #0f172a 0%, #0c4a6e 60%, #0369a1 100%);
+      color: #fff;
+    }
+    @media (min-width: 640px) { .wondr-card { flex: 0 0 46%; } }
+    @media (min-width: 1024px) { .wondr-card { flex: 0 0 32%; } }
+    .drag-over { outline: 2px dashed #0284c7; outline-offset: 2px; }
     .glass-surface {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(20px);
@@ -90,11 +108,12 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 id="edit-ktg-title" class="text-lg font-extrabold text-slate-900">Edit Kantong</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Perubahan otomatis muncul di semua menu</p>
+          <p class="text-xs text-slate-500 mt-0.5">Hanya mengubah item yang dipilih</p>
         </div>
         <button type="button" id="btn-close-edit-kantong" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
       </div>
       <input id="edit-ktg-id" type="hidden" />
+      <input id="edit-ktg-bucket" type="hidden" value="kantong" />
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama</label>
         <input id="edit-ktg-nama" required placeholder="Nama kantong / dompet"
@@ -117,20 +136,27 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 id="trx-modal-title" class="text-lg font-extrabold text-slate-900">Catat Transaksi</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Simpan arus kas ke dompet / kantong</p>
+          <p class="text-xs text-slate-500 mt-0.5">Pilih sumber Kantong atau Dompet secara terpisah</p>
         </div>
         <button type="button" id="btn-close-trx-modal" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
       </div>
       <input id="trx-modal-tipe" type="hidden" value="Pemasukan" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tanggal & Waktu</label>
-          <input id="trx-modal-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none" />
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Jenis Sumber</label>
+          <select id="trx-modal-bucket" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold outline-none">
+            <option value="kantong">Kantong</option>
+            <option value="dompet">Dompet</option>
+          </select>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Dompet / Kantong</label>
-          <select id="trx-modal-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none"></select>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Pilih Akun</label>
+          <select id="trx-modal-kantong" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none"></select>
         </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tanggal & Waktu</label>
+        <input id="trx-modal-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none" />
       </div>
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan</label>
@@ -178,9 +204,9 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Filter Kantong</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Filter Kantong / Dompet</label>
           <select id="est-kantong" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:border-sky-500 outline-none">
-            <option value="all">Semua Kantong</option>
+            <option value="all">Semua Kantong & Dompet</option>
           </select>
         </div>
       </div>
@@ -357,7 +383,10 @@
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Saldo Bersih</span>
-            <span id="trx-count-badge" class="text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full">0 transaksi</span>
+            <button type="button" id="btn-open-estatement" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>E-Statement</span>
+            </button>
           </div>
           <p id="dash-saldo" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 tabular-nums">Rp 0</p>
           <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
@@ -375,47 +404,35 @@
             <button type="button" onclick="openTrxModal('Pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>−</span> Pengeluaran</button>
           </div>
         </div>
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2">
-              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Aktivitas Terbaru</h2>
-              <span id="status-bar-mobile" class="md:hidden text-[11px] font-semibold text-slate-500">Siap</span>
-            </div>
-            <button type="button" id="btn-open-estatement" class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
-              <span>E-Statement</span>
-            </button>
-          </div>
-          <div id="dash-mobile-list" class="md:hidden space-y-2.5"></div>
-          <div class="hidden md:block bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                <tr>
-                  <th class="py-3.5 px-5">Tanggal & Waktu</th>
-                  <th class="py-3.5 px-5">Kantong</th>
-                  <th class="py-3.5 px-5">Keterangan</th>
-                  <th class="py-3.5 px-5 text-right">Masuk</th>
-                  <th class="py-3.5 px-5 text-right">Keluar</th>
-                  <th class="py-3.5 px-5 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="dash-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <div class="md:hidden flex items-center justify-between px-1 text-xs text-slate-500">
+          <span id="status-bar-mobile" class="font-semibold">Siap</span>
         </div>
       </section>
 
       <!-- KANTONG -->
       <section id="view-kantong" class="view hidden space-y-5">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana</p>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Drag atau pakai panah untuk pindah kotak</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
+            <button type="button" id="ktg-mode-grid" onclick="setBucketViewMode('kantong', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
+            <button type="button" id="ktg-mode-wondr" onclick="setBucketViewMode('kantong', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
+          </div>
         </div>
         <form id="form-kantong" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="ktg-nama" required placeholder="Nama kantong (mis. Freelance)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <input id="ktg-kategori" placeholder="Kategori (mis. Sampingan)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Kantong</button>
         </form>
+        <div id="kantong-wondr-controls" class="hidden flex items-center justify-between gap-2">
+          <div id="kantong-dots" class="flex items-center gap-1.5 overflow-x-auto py-1"></div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="scrollBucketRail('kantong', -1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">‹</button>
+            <button type="button" onclick="scrollBucketRail('kantong', 1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">›</button>
+          </div>
+        </div>
         <div id="kantong-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
@@ -423,10 +440,10 @@
       <section id="view-total" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Akumulasi bersih per kantong</p>
+          <p class="text-xs sm:text-sm text-slate-500">Akumulasi bersih seluruh Kantong & Dompet</p>
         </div>
         <div class="fulusy-hero text-white p-6 sm:p-7 rounded-[28px] shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-widest text-sky-200">Akumulasi Seluruh Kantong</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-sky-200">Akumulasi Seluruh Kantong & Dompet</p>
           <p id="total-saldo" class="text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums">Rp 0</p>
         </div>
         <div id="total-mobile-list" class="md:hidden space-y-2.5"></div>
@@ -434,7 +451,8 @@
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
               <tr>
-                <th class="py-3.5 px-5">Kantong</th>
+                <th class="py-3.5 px-5">Nama</th>
+                <th class="py-3.5 px-5">Jenis</th>
                 <th class="py-3.5 px-5">Kategori</th>
                 <th class="py-3.5 px-5 text-right">Masuk</th>
                 <th class="py-3.5 px-5 text-right">Keluar</th>
@@ -451,11 +469,17 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Dompet</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Kelola dompet keuangan seperti kantong & tambah dompet baru</p>
+            <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Drag atau pakai panah untuk pindah kotak</p>
           </div>
-          <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Saldo Dompet</p>
-            <p id="dompet-total-saldo" class="text-sm font-extrabold text-slate-900 tabular-nums">Rp 0</p>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
+              <button type="button" id="dmp-mode-grid" onclick="setBucketViewMode('dompet', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
+              <button type="button" id="dmp-mode-wondr" onclick="setBucketViewMode('dompet', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Dompet</p>
+              <p id="dompet-total-saldo" class="text-sm font-extrabold text-slate-900 tabular-nums">Rp 0</p>
+            </div>
           </div>
         </div>
         <form id="form-dompet" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -463,6 +487,13 @@
           <input id="dmp-kategori" placeholder="Kategori (mis. Kas / Bank)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Dompet</button>
         </form>
+        <div id="dompet-wondr-controls" class="hidden flex items-center justify-between gap-2">
+          <div id="dompet-dots" class="flex items-center gap-1.5 overflow-x-auto py-1"></div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="scrollBucketRail('dompet', -1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">‹</button>
+            <button type="button" onclick="scrollBucketRail('dompet', 1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-50">›</button>
+          </div>
+        </div>
         <div id="dompet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
@@ -558,26 +589,19 @@
       const digits = String(val ?? "").replace(/\D/g, "");
       return digits ? Number(digits) : 0;
     };
-
     const toLocalInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-    const fmtDate = (iso) => {
-      const dt = new Date(iso);
-      return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    };
     const fmtDateFull = (iso) => {
       const dt = new Date(iso);
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    // Auto-format titik ribuan untuk semua input class "rupiah-input"
     document.addEventListener("input", (e) => {
       if (e.target && e.target.classList && e.target.classList.contains("rupiah-input")) {
         e.target.value = fmtRibuan(e.target.value);
       }
     });
 
-    // Ubah label form saat ganti jenis Piutang / Hutang
     const ptgJenisEl = document.getElementById("ptg-jenis");
     ptgJenisEl.addEventListener("change", () => {
       const isHutang = ptgJenisEl.value === "hutang";
@@ -587,23 +611,22 @@
 
     let currentUser = null;
     let isPasswordRecovery = false;
-    let state = { kantong: [], transaksi: [], piutang: [] };
+    let state = { kantong: [], dompet: [], transaksi: [], piutang: [] };
+    let bucketViewMode = { kantong: "grid", dompet: "grid" };
+    let dragInfo = null;
     let deferredPrompt = null;
     let emailActionMode = "signin";
     let openMenuId = null;
 
-    function piutangStorageKey() {
-      return `fulusy_piutang_${currentUser?.id || "guest"}`;
-    }
-    function loadLocalPiutang() {
+    const storageKey = (name) => `fulusy_${name}_${currentUser?.id || "guest"}`;
+    function loadLocal(name) {
       try {
-        const raw = localStorage.getItem(piutangStorageKey());
-        const parsed = JSON.parse(raw || "[]");
+        const parsed = JSON.parse(localStorage.getItem(storageKey(name)) || "[]");
         return Array.isArray(parsed) ? parsed : [];
       } catch { return []; }
     }
-    function saveLocalPiutang(list) {
-      try { localStorage.setItem(piutangStorageKey(), JSON.stringify(list)); } catch {}
+    function saveLocal(name, list) {
+      try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
     }
 
     function hideSplash() {
@@ -618,36 +641,20 @@
         window.navigator.standalone === true
       );
     }
-
     function setInstallButtonsVisible(show) {
       const shouldShow = Boolean(show) && !isAppInstalled();
       document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.classList.toggle("hidden", !shouldShow));
     }
-
     function syncInstallState() {
-      if (isAppInstalled()) {
-        deferredPrompt = null;
-        setInstallButtonsVisible(false);
-      } else if (deferredPrompt) {
-        setInstallButtonsVisible(true);
-      }
+      if (isAppInstalled()) { deferredPrompt = null; setInstallButtonsVisible(false); }
+      else if (deferredPrompt) { setInstallButtonsVisible(true); }
     }
 
     const installModal = document.getElementById("install-modal");
     document.getElementById("btn-close-install-modal").addEventListener("click", () => installModal.classList.add("hidden"));
     installModal.addEventListener("click", (e) => { if (e.target === installModal) installModal.classList.add("hidden"); });
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      syncInstallState();
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredPrompt = null;
-      setInstallButtonsVisible(false);
-    });
-
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallState(); });
+    window.addEventListener("appinstalled", () => { deferredPrompt = null; setInstallButtonsVisible(false); });
     const standaloneMedia = window.matchMedia("(display-mode: standalone)");
     if (standaloneMedia.addEventListener) standaloneMedia.addEventListener("change", syncInstallState);
     syncInstallState();
@@ -662,15 +669,11 @@
           setInstallButtonsVisible(false);
           return;
         }
-        document.getElementById("install-guide-text").innerHTML =
-          "Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.";
         installModal.classList.remove("hidden");
       });
     });
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
     // ===================== POPOVER TITIK TIGA =====================
     function toggleCardMenu(id, ev) {
@@ -686,8 +689,52 @@
       document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
     });
 
+    // ===================== MODE TAMPILAN WONDER / GRID & PINDAH KOTAK =====================
+    function setBucketViewMode(bucket, mode) {
+      bucketViewMode[bucket] = mode;
+      const isWondr = mode === "wondr";
+      const prefix = bucket === "kantong" ? "ktg" : "dmp";
+      const gridBtn = document.getElementById(`${prefix}-mode-grid`);
+      const wondrBtn = document.getElementById(`${prefix}-mode-wondr`);
+      gridBtn.className = `text-xs font-bold px-3 py-1.5 rounded-xl ${!isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      wondrBtn.className = `text-xs font-bold px-3 py-1.5 rounded-xl ${isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      document.getElementById(`${bucket}-wondr-controls`).classList.toggle("hidden", !isWondr);
+      render();
+    }
+
+    function scrollBucketRail(bucket, dir) {
+      const rail = document.getElementById(`${bucket}-grid`);
+      if (!rail) return;
+      rail.scrollBy({ left: dir * 320, behavior: "smooth" });
+    }
+
+    function moveBucketItem(bucket, id, delta) {
+      openMenuId = null;
+      const list = [...state[bucket]];
+      const idx = list.findIndex((x) => String(x.id) === String(id));
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= list.length) return;
+      const [item] = list.splice(idx, 1);
+      list.splice(target, 0, item);
+      state[bucket] = list;
+      saveLocal(bucket, list);
+      render();
+    }
+
     // ===================== MODAL TRANSAKSI =====================
     const trxModal = document.getElementById("trx-modal");
+    const trxBucketSelect = document.getElementById("trx-modal-bucket");
+    const trxAccountSelect = document.getElementById("trx-modal-kantong");
+
+    function populateTrxAccountOptions() {
+      const bucket = trxBucketSelect.value || "kantong";
+      const list = state[bucket] || [];
+      trxAccountSelect.innerHTML = list.length
+        ? list.map((x) => `<option value="${esc(x.id)}">${esc(x.nama)}</option>`).join("")
+        : `<option value="">Buat ${bucket} dulu</option>`;
+    }
+    trxBucketSelect.addEventListener("change", populateTrxAccountOptions);
+
     function openTrxModal(tipe) {
       const isIn = tipe === "Pemasukan";
       document.getElementById("trx-modal-tipe").value = tipe;
@@ -695,6 +742,7 @@
       document.getElementById("trx-modal-tgl").value = toLocalInput();
       document.getElementById("trx-modal-ket").value = "";
       document.getElementById("trx-modal-nominal").value = "";
+      populateTrxAccountOptions();
       const sub = document.getElementById("trx-modal-submit");
       sub.textContent = isIn ? "Simpan Pemasukan" : "Simpan Pengeluaran";
       sub.className = isIn
@@ -708,18 +756,37 @@
     document.getElementById("form-trx-modal").addEventListener("submit", async (e) => {
       e.preventDefault();
       const tipe = document.getElementById("trx-modal-tipe").value;
-      const kantong_id = document.getElementById("trx-modal-kantong").value;
+      const bucket = trxBucketSelect.value || "kantong";
+      const kantong_id = trxAccountSelect.value;
       const nominal = parseNominal(document.getElementById("trx-modal-nominal").value);
       const keterangan = document.getElementById("trx-modal-ket").value.trim();
       const tanggal_waktu = new Date(document.getElementById("trx-modal-tgl").value).toISOString();
-      if (!kantong_id) return setStatus("Buat kantong / dompet dulu.", true);
+      if (!kantong_id) return setStatus(`Buat ${bucket} dulu.`, true);
       if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
 
-      setStatus("Menyimpan...");
-      const { error } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal });
-      if (error) return setStatus("Gagal simpan: " + error.message, true);
+      const newTrx = {
+        id: `local_${Date.now()}`,
+        bucket,
+        kantong_id,
+        tipe,
+        tanggal_waktu,
+        keterangan,
+        nominal
+      };
+      const localTrx = loadLocal("transaksi");
+      localTrx.unshift(newTrx);
+      saveLocal("transaksi", localTrx);
+      state.transaksi = localTrx;
+
+      // Sinkronkan juga ke Supabase jika ID berasal dari tabel kantong Supabase
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
+      if (isUuid) {
+        await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
+      }
+
       trxModal.classList.add("hidden");
-      await loadAll();
+      render();
+      setStatus(`Tersimpan di ${bucket === "dompet" ? "Dompet" : "Kantong"}.`);
     });
 
     // ===================== E-STATEMENT =====================
@@ -755,7 +822,6 @@
     function updateEstPreview() {
       document.getElementById("est-preview-count").textContent = `${getFilteredStatementRows().length} transaksi`;
     }
-
     function getEstPeriodLabel() {
       const p = estPeriode.value;
       if (p === "month") return "Bulan Ini";
@@ -765,8 +831,12 @@
     }
 
     document.getElementById("btn-open-estatement").addEventListener("click", () => {
-      estKantong.innerHTML = `<option value="all">Semua Kantong</option>` +
-        state.kantong.map((k) => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
+      const allAccounts = [
+        ...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })),
+        ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))
+      ];
+      estKantong.innerHTML = `<option value="all">Semua Kantong & Dompet</option>` +
+        allAccounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
       const todayStr = new Date().toISOString().slice(0, 10);
       if (!estFrom.value) estFrom.value = todayStr.slice(0, 8) + "01";
       if (!estTo.value) estTo.value = todayStr;
@@ -776,42 +846,28 @@
 
     document.getElementById("btn-close-estatement").addEventListener("click", () => estModal.classList.add("hidden"));
     estModal.addEventListener("click", (e) => { if (e.target === estModal) estModal.classList.add("hidden"); });
-    estPeriode.addEventListener("change", () => {
-      estCustom.classList.toggle("hidden", estPeriode.value !== "custom");
-      updateEstPreview();
-    });
+    estPeriode.addEventListener("change", () => { estCustom.classList.toggle("hidden", estPeriode.value !== "custom"); updateEstPreview(); });
     [estFrom, estTo, estKantong].forEach((el) => el.addEventListener("change", updateEstPreview));
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = getFilteredStatementRows();
       if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
       let totalMasuk = 0, totalKeluar = 0;
-      const kantongSummary = new Map();
-      const lines = [["Tanggal & Waktu", "Tipe", "Kantong", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
+      const lines = [["Tanggal & Waktu", "Tipe", "Jenis", "Nama", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
       rows.forEach((t) => {
         const isIn = String(t.tipe).toLowerCase() === "pemasukan";
         const nominal = Number(t.nominal) || 0;
         if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
-        const kKey = String(t.kantong_id ?? t._kantongNama ?? "lainnya");
-        const kSum = kantongSummary.get(kKey) || { nama: t._kantongNama || "-", masuk: 0, keluar: 0, count: 0 };
-        if (isIn) kSum.masuk += nominal; else kSum.keluar += nominal;
-        kSum.count += 1;
-        kantongSummary.set(kKey, kSum);
         const clean = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        lines.push([clean(fmtDateFull(t.tanggal_waktu)), clean(isIn ? "Pemasukan" : "Pengeluaran"), clean(t._kantongNama || "-"), clean(t.keterangan || "-"), isIn ? nominal : 0, !isIn ? nominal : 0].join(";"));
+        lines.push([clean(fmtDateFull(t.tanggal_waktu)), clean(isIn ? "Pemasukan" : "Pengeluaran"), clean(t._bucketLabel || "Kantong"), clean(t._kantongNama || "-"), clean(t.keterangan || "-"), isIn ? nominal : 0, !isIn ? nominal : 0].join(";"));
       });
-      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"), [`"SALDO BERSIH"`, `""`, `""`, `""`, totalMasuk - totalKeluar, ""].join(";"), "", [`"REKAP PER KANTONG"`, `"Jumlah Trx"`, `"Masuk"`, `"Keluar"`, `"Saldo Bersih"`, `""`].join(";"));
-      kantongSummary.forEach((k) => {
-        lines.push([`"${String(k.nama).replace(/"/g, '""')}"`, k.count, k.masuk, k.keluar, k.masuk - k.keluar, `""`].join(";"));
-      });
+      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"));
       const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       estModal.classList.add("hidden");
     });
@@ -823,89 +879,49 @@
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       let totalMasuk = 0, totalKeluar = 0;
-      const kantongSummary = new Map();
       const body = rows.map((t) => {
         const isIn = String(t.tipe).toLowerCase() === "pemasukan";
         const nominal = Number(t.nominal) || 0;
         if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
-        const kKey = String(t.kantong_id ?? t._kantongNama ?? "lainnya");
-        const kSum = kantongSummary.get(kKey) || { nama: t._kantongNama || "-", masuk: 0, keluar: 0, count: 0 };
-        if (isIn) kSum.masuk += nominal; else kSum.keluar += nominal;
-        kSum.count += 1;
-        kantongSummary.set(kKey, kSum);
-        return [fmtDateFull(t.tanggal_waktu), t._kantongNama || "-", t.keterangan || "-", isIn ? fmtRp(nominal) : "-", !isIn ? fmtRp(nominal) : "-"];
+        return [fmtDateFull(t.tanggal_waktu), `${t._bucketLabel || "Kantong"}: ${t._kantongNama || "-"}`, t.keterangan || "-", isIn ? fmtRp(nominal) : "-", !isIn ? fmtRp(nominal) : "-"];
       });
-      const saldo = totalMasuk - totalKeluar;
-      const ktgLabel = estKantong.value === "all" ? "Semua Kantong" : (state.kantong.find((k) => String(k.id) === String(estKantong.value))?.nama || "-");
-
       doc.setFillColor(15, 23, 42);
       doc.rect(0, 0, 210, 32, "F");
       doc.setTextColor(255, 255, 255);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(18);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(18);
       doc.text("FULUSY — E-Statement", 14, 15);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9.5);
-      doc.setTextColor(186, 230, 253);
-      doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}  |  Kantong: ${ktgLabel}`, 14, 23);
-
-      doc.setTextColor(15, 23, 42);
-      doc.setFontSize(9);
-      doc.text(`Total Pemasukan: ${fmtRp(totalMasuk)}`, 14, 41);
-      doc.text(`Total Pengeluaran: ${fmtRp(totalKeluar)}`, 82, 41);
-      doc.setFont("helvetica", "bold");
-      doc.text(`Saldo Bersih: ${fmtRp(saldo)}`, 150, 41);
-
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253);
+      doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}`, 14, 23);
+      doc.setTextColor(15, 23, 42); doc.setFontSize(9);
+      doc.text(`Masuk: ${fmtRp(totalMasuk)}  |  Keluar: ${fmtRp(totalKeluar)}  |  Saldo: ${fmtRp(totalMasuk - totalKeluar)}`, 14, 41);
       doc.autoTable({
         startY: 47,
-        head: [["Tanggal & Waktu", "Kantong", "Keterangan", { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }]],
+        head: [["Tanggal & Waktu", "Akun", "Keterangan", { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }]],
         body,
         theme: "striped",
         styles: { fontSize: 8.5, cellPadding: 3 },
         headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
-        columnStyles: { 3: { halign: "right" }, 4: { halign: "right" } },
         margin: { left: 14, right: 14 }
       });
-
-      const summaryStartY = doc.lastAutoTable.finalY + 9;
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.setTextColor(15, 23, 42);
-      doc.text("Aktivitas Keluar Masuk per Kantong", 14, summaryStartY);
-
-      doc.autoTable({
-        startY: summaryStartY + 3,
-        head: [["Kantong", { content: "Trx", styles: { halign: "center" } }, { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }, { content: "Saldo Bersih", styles: { halign: "right" } }]],
-        body: Array.from(kantongSummary.values()).map((k) => [k.nama, String(k.count), fmtRp(k.masuk), fmtRp(k.keluar), fmtRp(k.masuk - k.keluar)]),
-        theme: "grid",
-        styles: { fontSize: 8.5, cellPadding: 2.8 },
-        headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: "bold" },
-        columnStyles: { 1: { halign: "center" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" } },
-        margin: { left: 14, right: 14 }
-      });
-
-      const finalY = doc.lastAutoTable.finalY + 7;
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(100, 116, 139);
-      doc.text(`Dicetak pada ${fmtDateFull(new Date().toISOString())} • Total ${rows.length} transaksi`, 14, Math.min(finalY, 287));
       doc.save(`FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.pdf`);
       estModal.classList.add("hidden");
     });
 
-    // ===================== EDIT / HAPUS KANTONG & DOMPET =====================
+    // ===================== EDIT / HAPUS KANTONG & DOMPET (TERPISAH) =====================
     const editKantongModal = document.getElementById("edit-kantong-modal");
     document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
     editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
 
-    function bukaEditKantong(id, label = "Kantong") {
+    function bukaEditKantong(id, bucket) {
       openMenuId = null;
-      const ktg = state.kantong.find((x) => String(x.id) === String(id));
-      if (!ktg) return;
-      document.getElementById("edit-ktg-title").textContent = `Edit ${label}`;
-      document.getElementById("edit-ktg-id").value = ktg.id;
-      document.getElementById("edit-ktg-nama").value = ktg.nama || "";
-      document.getElementById("edit-ktg-kategori").value = ktg.kategori || "";
+      const list = state[bucket] || [];
+      const item = list.find((x) => String(x.id) === String(id));
+      if (!item) return;
+      document.getElementById("edit-ktg-title").textContent = `Edit ${bucket === "dompet" ? "Dompet" : "Kantong"}`;
+      document.getElementById("edit-ktg-id").value = item.id;
+      document.getElementById("edit-ktg-bucket").value = bucket;
+      document.getElementById("edit-ktg-nama").value = item.nama || "";
+      document.getElementById("edit-ktg-kategori").value = item.kategori || "";
       editKantongModal.classList.remove("hidden");
       document.getElementById("edit-ktg-nama").focus();
     }
@@ -913,59 +929,53 @@
     document.getElementById("form-edit-kantong").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("edit-ktg-id").value;
+      const bucket = document.getElementById("edit-ktg-bucket").value || "kantong";
       const nama = document.getElementById("edit-ktg-nama").value.trim();
       const kategori = document.getElementById("edit-ktg-kategori").value.trim() || "Umum";
       if (!id || !nama) return;
-      const btn = document.getElementById("btn-save-edit-kantong");
-      btn.disabled = true;
-      setStatus("Menyimpan perubahan...");
-      try {
-        const { error } = await sb.from("kantong").update({ nama, kategori }).eq("id", id);
-        if (error) return setStatus("Gagal edit: " + error.message, true);
-        editKantongModal.classList.add("hidden");
-        await loadAll();
-      } finally {
-        btn.disabled = false;
+
+      state[bucket] = state[bucket].map((x) => String(x.id) === String(id) ? { ...x, nama, kategori } : x);
+      saveLocal(bucket, state[bucket]);
+
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
+      if (bucket === "kantong" && isUuid) {
+        await sb.from("kantong").update({ nama, kategori }).eq("id", id).catch(() => {});
       }
+      editKantongModal.classList.add("hidden");
+      render();
+      setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} diperbarui.`);
     });
 
-    async function hapusKantong(id, label = "kantong") {
+    async function hapusKantong(id, bucket) {
       openMenuId = null;
-      const ktg = state.kantong.find((x) => String(x.id) === String(id));
-      const dipakai = state.transaksi.some((t) => String(t.kantong_id) === String(id));
-      if (dipakai) return setStatus(`${label} "${ktg?.nama || ""}" masih punya transaksi.`, true);
-      if (!confirm(`Hapus ${label} "${ktg?.nama || ""}"?`)) return;
-      setStatus("Menghapus...");
-      const { error } = await sb.from("kantong").delete().eq("id", id);
-      if (error) return setStatus("Gagal hapus: " + error.message, true);
-      await loadAll();
+      const list = state[bucket] || [];
+      const item = list.find((x) => String(x.id) === String(id));
+      if (!confirm(`Hapus ${bucket} "${item?.nama || ""}"?`)) return;
+
+      state[bucket] = list.filter((x) => String(x.id) !== String(id));
+      saveLocal(bucket, state[bucket]);
+
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
+      if (bucket === "kantong" && isUuid) {
+        await sb.from("kantong").delete().eq("id", id).catch(() => {});
+      }
+      render();
+      setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} dihapus.`);
     }
 
     // ===================== PIUTANG & HUTANG CRUD =====================
-    document.getElementById("form-piutang").addEventListener("submit", async (e) => {
+    document.getElementById("form-piutang").addEventListener("submit", (e) => {
       e.preventDefault();
       const jenis = document.getElementById("ptg-jenis").value || "piutang";
       const nama = document.getElementById("ptg-nama").value.trim();
       const jatuh_tempo = document.getElementById("ptg-tempo").value || "";
       const nominal = parseNominal(document.getElementById("ptg-nominal").value);
       const catatan = document.getElementById("ptg-catatan").value.trim();
-      if (!nama || !Number.isFinite(nominal) || nominal <= 0) {
-        return setStatus("Nominal harus lebih dari 0.", true);
-      }
+      if (!nama || !Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
 
-      const item = {
-        id: String(Date.now()),
-        jenis,
-        nama,
-        jatuh_tempo,
-        nominal,
-        catatan,
-        lunas: false,
-        created_at: new Date().toISOString()
-      };
-      const list = [item, ...state.piutang];
-      state.piutang = list;
-      saveLocalPiutang(list);
+      const item = { id: String(Date.now()), jenis, nama, jatuh_tempo, nominal, catatan, lunas: false, created_at: new Date().toISOString() };
+      state.piutang = [item, ...state.piutang];
+      saveLocal("piutang", state.piutang);
       document.getElementById("ptg-nama").value = "";
       document.getElementById("ptg-tempo").value = "";
       document.getElementById("ptg-nominal").value = "";
@@ -976,39 +986,35 @@
 
     function toggleLunasPiutang(id) {
       state.piutang = state.piutang.map((p) => String(p.id) === String(id) ? { ...p, lunas: !p.lunas } : p);
-      saveLocalPiutang(state.piutang);
+      saveLocal("piutang", state.piutang);
       render();
     }
-
     function hapusPiutang(id) {
       if (!confirm("Hapus catatan ini?")) return;
       state.piutang = state.piutang.filter((p) => String(p.id) !== String(id));
-      saveLocalPiutang(state.piutang);
+      saveLocal("piutang", state.piutang);
       render();
     }
 
-    // ===================== AUTH =====================
+    // ===================== AUTH & SYNC =====================
     function showAuthAlert(msg, type = "error") {
       const el = document.getElementById("auth-alert");
       el.textContent = msg;
       el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border", "border-rose-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200");
       el.classList.add(...(type === "success" ? ["bg-emerald-50", "text-emerald-700", "border", "border-emerald-200"] : ["bg-rose-50", "text-rose-700", "border", "border-rose-200"]));
     }
-
     function setAuthMode(mode) {
       document.getElementById("form-auth-email").classList.toggle("hidden", mode !== "login");
       document.getElementById("form-forgot-password").classList.toggle("hidden", mode !== "forgot");
       document.getElementById("form-update-password").classList.toggle("hidden", mode !== "update");
     }
-
     function setStatus(msg, isError = false) {
       const d = document.getElementById("status-bar-desktop");
       const m = document.getElementById("status-bar-mobile");
       const dot = document.getElementById("status-dot");
-      d.textContent = msg;
-      m.textContent = isError ? "Error" : "Sync OK";
-      d.className = isError ? "text-xs font-bold text-rose-600" : "text-xs font-semibold text-slate-600";
-      dot.className = isError ? "w-2 h-2 rounded-full bg-rose-500" : "w-2 h-2 rounded-full bg-emerald-500";
+      if (d) { d.textContent = msg; d.className = isError ? "text-xs font-bold text-rose-600" : "text-xs font-semibold text-slate-600"; }
+      if (m) m.textContent = isError ? "Error" : "Sync OK";
+      if (dot) dot.className = isError ? "w-2 h-2 rounded-full bg-rose-500" : "w-2 h-2 rounded-full bg-emerald-500";
     }
 
     function switchMenu(name) {
@@ -1052,10 +1058,7 @@
       if (currentEmail) document.getElementById("forgot-email").value = currentEmail;
       setAuthMode("forgot");
     });
-    document.getElementById("btn-back-login").addEventListener("click", () => {
-      document.getElementById("auth-alert").classList.add("hidden");
-      setAuthMode("login");
-    });
+    document.getElementById("btn-back-login").addEventListener("click", () => { document.getElementById("auth-alert").classList.add("hidden"); setAuthMode("login"); });
     document.querySelectorAll(".auth-email-btn").forEach(btn => btn.addEventListener("click", () => { emailActionMode = btn.dataset.mode; }));
 
     formEmail.addEventListener("submit", async (e) => {
@@ -1069,9 +1072,7 @@
         const res = mode === "signup" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
         if (res.error) return showAuthAlert(mode === "signup" ? `Gagal daftar: ${res.error.message}` : `Gagal masuk: ${res.error.message}`, "error");
         if (mode === "signup" && !res.data.session) return showAuthAlert("Pendaftaran berhasil! Cek inbox/spam email untuk verifikasi.", "success");
-      } finally {
-        buttons.forEach(b => (b.disabled = false));
-      }
+      } finally { buttons.forEach(b => (b.disabled = false)); }
     });
 
     formForgot.addEventListener("submit", async (e) => {
@@ -1083,9 +1084,7 @@
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
         if (error) return showAuthAlert(`Gagal kirim reset: ${error.message}`, "error");
         showAuthAlert("Link reset password sudah dikirim. Cek inbox atau folder spam.", "success");
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     formUpdate.addEventListener("submit", async (e) => {
@@ -1100,161 +1099,178 @@
         document.getElementById("new-password").value = "";
         const { data } = await sb.auth.getSession();
         await applySession(data.session);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
-    document.querySelectorAll(".btn-logout").forEach(btn => btn.addEventListener("click", async () => {
-      isPasswordRecovery = false;
-      await sb.auth.signOut();
-    }));
-
-    async function seedDefaultPocketIfEmpty() {
-      const { data: existing } = await sb.from("kantong").select("id").limit(1);
-      if (!existing || existing.length === 0) {
-        await sb.from("kantong").insert([
-          { nama: "Gaji Utama", kategori: "Penghasilan Tetap" },
-          { nama: "Dompet Tunai", kategori: "Kas Harian" }
-        ]);
-      }
-    }
+    document.querySelectorAll(".btn-logout").forEach(btn => btn.addEventListener("click", async () => { isPasswordRecovery = false; await sb.auth.signOut(); }));
 
     async function loadAll() {
       if (!currentUser) return;
       setStatus("Menyinkronkan...");
+
+      let ktgLocal = loadLocal("kantong");
+      let dmpLocal = loadLocal("dompet");
+      let trxLocal = loadLocal("transaksi");
+
       const [resK, resT] = await Promise.all([
         sb.from("kantong").select("*").order("created_at", { ascending: true }),
         sb.from("transaksi").select("id, tanggal_waktu, tipe, kantong_id, keterangan, nominal, kantong(nama, kategori)").order("tanggal_waktu", { ascending: false }).limit(500)
       ]);
-      if (resK.error || resT.error) return setStatus("Error: " + (resK.error?.message || resT.error?.message), true);
-      state.kantong = resK.data || [];
-      state.transaksi = resT.data || [];
-      state.piutang = loadLocalPiutang();
+
+      if (!resK.error && !resT.error) {
+        if (!ktgLocal.length && (resK.data || []).length) {
+          ktgLocal = resK.data;
+          saveLocal("kantong", ktgLocal);
+        }
+        if (!dmpLocal.length) {
+          dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
+          saveLocal("dompet", dmpLocal);
+        }
+        if (!trxLocal.length && (resT.data || []).length) {
+          trxLocal = (resT.data || []).map((t) => ({ ...t, bucket: "kantong" }));
+          saveLocal("transaksi", trxLocal);
+        }
+      }
+
+      if (!ktgLocal.length) {
+        ktgLocal = [{ id: "kantong_gaji", nama: "Gaji", kategori: "Penghasilan" }];
+        saveLocal("kantong", ktgLocal);
+      }
+      if (!dmpLocal.length) {
+        dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
+        saveLocal("dompet", dmpLocal);
+      }
+
+      state.kantong = ktgLocal;
+      state.dompet = dmpLocal;
+      state.transaksi = trxLocal;
+      state.piutang = loadLocal("piutang");
+
       render();
       setStatus(`Terhubung • ${state.transaksi.length} transaksi • ${new Date().toLocaleTimeString("id-ID")}`);
     }
 
-    function renderCardGrid(targetId, rows, label) {
-      const el = document.getElementById(targetId);
-      if (!rows.length) {
-        el.innerHTML = `<p class="text-sm text-slate-400">Belum ada ${esc(label.toLowerCase())}.</p>`;
+    function renderBucketCards(bucket, rowsWithSaldo) {
+      const el = document.getElementById(`${bucket}-grid`);
+      const isWondr = bucketViewMode[bucket] === "wondr";
+      el.className = isWondr ? "wondr-rail" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5";
+
+      if (!rowsWithSaldo.length) {
+        el.innerHTML = `<p class="text-sm text-slate-400">Belum ada ${esc(bucket)}.</p>`;
         return;
       }
-      el.innerHTML = rows.map(k => {
-        const menuKey = `${label}-${k.id}`;
+
+      el.innerHTML = rowsWithSaldo.map((k, idx) => {
+        const menuKey = `${bucket}-${k.id}`;
+        const canLeft = idx > 0;
+        const canRight = idx < rowsWithSaldo.length - 1;
         return `
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm relative">
+          <div draggable="true"
+            ondragstart="dragInfo={bucket:'${bucket}',id:'${esc(k.id)}'}"
+            ondragover="event.preventDefault(); this.classList.add('drag-over')"
+            ondragleave="this.classList.remove('drag-over')"
+            ondrop="this.classList.remove('drag-over'); handleDropBucket('${bucket}','${esc(k.id)}')"
+            class="${isWondr ? "wondr-card p-6 rounded-[28px] shadow-lg" : "bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm text-slate-900"} relative transition select-none">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${esc(k.kategori)}</span>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full ${isWondr ? "bg-white/15 text-sky-100" : "bg-sky-50 text-sky-700"}">${esc(k.kategori)}</span>
               <div class="relative">
-                <button type="button" aria-label="Opsi ${esc(label)}" onclick="toggleCardMenu('${esc(menuKey)}', event)"
-                  class="w-8 h-8 rounded-xl hover:bg-slate-100 text-slate-600 font-extrabold flex items-center justify-center transition">⋮</button>
-                <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-32 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20">
-                  <button type="button" onclick="bukaEditKantong('${esc(k.id)}', '${esc(label)}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Edit</button>
-                  <button type="button" onclick="hapusKantong('${esc(k.id)}', '${esc(label.toLowerCase())}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
+                <button type="button" aria-label="Opsi" onclick="toggleCardMenu('${esc(menuKey)}', event)"
+                  class="w-8 h-8 rounded-xl font-extrabold flex items-center justify-center transition ${isWondr ? "hover:bg-white/15 text-white" : "hover:bg-slate-100 text-slate-600"}">⋮</button>
+                <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20 text-slate-800">
+                  <button type="button" onclick="bukaEditKantong('${esc(k.id)}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold hover:bg-sky-50 hover:text-sky-700">Edit</button>
+                  <div class="flex items-center justify-between px-2 py-1 border-y border-slate-100">
+                    <button type="button" ${canLeft ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${esc(k.id)}',-1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">← Kiri</button>
+                    <button type="button" ${canRight ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${esc(k.id)}',1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">Kanan →</button>
+                  </div>
+                  <button type="button" onclick="hapusKantong('${esc(k.id)}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
                 </div>
               </div>
             </div>
-            <h3 class="font-extrabold text-lg mt-3 text-slate-900">${esc(k.nama)}</h3>
-            <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
+            <h3 class="font-extrabold text-lg mt-3">${esc(k.nama)}</h3>
+            <p class="text-2xl font-extrabold mt-1.5 tabular-nums">${fmtRp(k.saldo)}</p>
           </div>
         `;
       }).join("");
+
+      if (isWondr) {
+        const dots = document.getElementById(`${bucket}-dots`);
+        dots.innerHTML = rowsWithSaldo.map((k, i) => `<button type="button" onclick="document.getElementById('${bucket}-grid').scrollTo({left:${i * 310},behavior:'smooth'})" class="h-2 w-6 rounded-full bg-slate-300 hover:bg-sky-600 transition"></button>`).join("");
+      }
+    }
+
+    function handleDropBucket(bucket, targetId) {
+      if (!dragInfo || dragInfo.bucket !== bucket || String(dragInfo.id) === String(targetId)) return;
+      const list = [...state[bucket]];
+      const fromIdx = list.findIndex((x) => String(x.id) === String(dragInfo.id));
+      const toIdx = list.findIndex((x) => String(x.id) === String(targetId));
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+      state[bucket] = list;
+      saveLocal(bucket, list);
+      dragInfo = null;
+      render();
     }
 
     function render() {
+      const ktgMap = new Map();
+      const dmpMap = new Map();
+      state.kantong.forEach((k) => ktgMap.set(String(k.id), { ...k, bucket: "kantong", masuk: 0, keluar: 0, saldo: 0 }));
+      state.dompet.forEach((d) => dmpMap.set(String(d.id), { ...d, bucket: "dompet", masuk: 0, keluar: 0, saldo: 0 }));
+
       let masuk = 0, keluar = 0;
-      const map = new Map();
-      state.kantong.forEach(k => map.set(k.id, { ...k, masuk: 0, keluar: 0, saldo: 0 }));
-
-      state.transaksi.forEach(t => {
+      state.transaksi.forEach((t) => {
         const nominal = Number(t.nominal) || 0;
-        const ktgLatest = state.kantong.find(k => String(k.id) === String(t.kantong_id));
-        const namaKtg = ktgLatest?.nama || t.kantong?.nama || "Lainnya";
-        const katKtg = ktgLatest?.kategori || t.kantong?.kategori || "Lainnya";
-        t._kantongNama = namaKtg;
+        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
+        if (isIn) masuk += nominal; else keluar += nominal;
 
-        const row = map.get(t.kantong_id) || { id: t.kantong_id, nama: namaKtg, kategori: katKtg, masuk: 0, keluar: 0, saldo: 0 };
-        if (String(t.tipe).toLowerCase() === "pemasukan") { masuk += nominal; row.masuk += nominal; row.saldo += nominal; }
-        else { keluar += nominal; row.keluar += nominal; row.saldo -= nominal; }
-        map.set(t.kantong_id, row);
+        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
+        const targetMap = bucket === "dompet" ? dmpMap : ktgMap;
+        const key = String(t.kantong_id);
+        const row = targetMap.get(key) || { id: key, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", bucket, masuk: 0, keluar: 0, saldo: 0 };
+        if (isIn) { row.masuk += nominal; row.saldo += nominal; }
+        else { row.keluar += nominal; row.saldo -= nominal; }
+        targetMap.set(key, row);
+        t._kantongNama = row.nama;
+        t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong";
       });
 
-      const saldo = masuk - keluar;
-      document.getElementById("dash-saldo").textContent = fmtRp(saldo);
+      const ktgRows = Array.from(ktgMap.values());
+      const dmpRows = Array.from(dmpMap.values());
+      const ktgSaldo = ktgRows.reduce((a, r) => a + r.saldo, 0);
+      const dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
+      const totalSaldo = ktgSaldo + dmpSaldo;
+
+      document.getElementById("dash-saldo").textContent = fmtRp(totalSaldo);
       document.getElementById("dash-masuk").textContent = fmtRp(masuk);
       document.getElementById("dash-keluar").textContent = fmtRp(keluar);
-      document.getElementById("total-saldo").textContent = fmtRp(saldo);
-      document.getElementById("dompet-total-saldo").textContent = fmtRp(saldo);
-      document.getElementById("trx-count-badge").textContent = `${state.transaksi.length} transaksi`;
+      document.getElementById("total-saldo").textContent = fmtRp(totalSaldo);
+      document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
 
-      const opts = state.kantong.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
-      document.querySelectorAll(".kantong-select").forEach(sel => {
-        const prev = sel.value;
-        sel.innerHTML = opts || `<option value="">Buat kantong dulu</option>`;
-        if (prev && state.kantong.some(k => String(k.id) === String(prev))) sel.value = prev;
-      });
+      renderBucketCards("kantong", ktgRows);
+      renderBucketCards("dompet", dmpRows);
 
-      const rows = Array.from(map.values());
-      renderCardGrid("kantong-grid", rows, "Kantong");
-      renderCardGrid("dompet-grid", rows, "Dompet");
-
-      document.getElementById("total-mobile-list").innerHTML = rows.map(k => `
+      const allRows = [...ktgRows, ...dmpRows];
+      document.getElementById("total-mobile-list").innerHTML = allRows.map(k => `
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between">
           <div>
-            <p class="font-extrabold text-sm text-slate-900">${esc(k.nama)}</p>
+            <p class="font-extrabold text-sm text-slate-900">${esc(k.nama)} <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full ml-1">${k.bucket === "dompet" ? "Dompet" : "Kantong"}</span></p>
             <p class="text-[11px] text-slate-500">+${fmtRp(k.masuk)} • −${fmtRp(k.keluar)}</p>
           </div>
           <p class="font-extrabold text-sm tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
         </div>
       `).join("");
 
-      document.getElementById("total-tbody").innerHTML = rows.map(k => `
+      document.getElementById("total-tbody").innerHTML = allRows.map(k => `
         <tr class="hover:bg-slate-50/70">
           <td class="py-3.5 px-5 font-bold text-slate-900">${esc(k.nama)}</td>
+          <td class="py-3.5 px-5"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${k.bucket === "dompet" ? "bg-indigo-50 text-indigo-700" : "bg-sky-50 text-sky-700"}">${k.bucket === "dompet" ? "Dompet" : "Kantong"}</span></td>
           <td class="py-3.5 px-5 text-slate-500">${esc(k.kategori)}</td>
           <td class="py-3.5 px-5 text-right text-emerald-600 font-semibold tabular-nums">${fmtRp(k.masuk)}</td>
           <td class="py-3.5 px-5 text-right text-rose-600 font-semibold tabular-nums">${fmtRp(k.keluar)}</td>
           <td class="py-3.5 px-5 text-right font-extrabold text-slate-900 tabular-nums">${fmtRp(k.saldo)}</td>
         </tr>
       `).join("");
-
-      document.getElementById("dash-mobile-list").innerHTML = state.transaksi.length
-        ? state.transaksi.map(t => {
-            const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-            const nominal = Number(t.nominal) || 0;
-            return `
-              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <p class="font-bold text-sm text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">${esc(t._kantongNama || "-")} • ${fmtDate(t.tanggal_waktu)}</p>
-                </div>
-                <div class="text-right flex-shrink-0">
-                  <p class="font-extrabold text-sm tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"}${fmtRp(nominal)}</p>
-                  <button type="button" onclick="hapusTransaksi('${esc(t.id)}')" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 mt-0.5">Hapus</button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="bg-white p-6 rounded-2xl border border-slate-200/80 text-center text-xs text-slate-400">Belum ada transaksi.</div>`;
-
-      document.getElementById("dash-tbody").innerHTML = state.transaksi.length
-        ? state.transaksi.map(t => {
-            const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-            const nominal = Number(t.nominal) || 0;
-            return `
-              <tr class="hover:bg-slate-50/70">
-                <td class="py-3.5 px-5 whitespace-nowrap text-slate-500">${fmtDate(t.tanggal_waktu)}</td>
-                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${esc(t._kantongNama || "-")}</span></td>
-                <td class="py-3.5 px-5 font-semibold text-slate-800">${esc(t.keterangan || "-")}</td>
-                <td class="py-3.5 px-5 text-right text-emerald-600 font-bold tabular-nums">${isIn ? fmtRp(nominal) : "-"}</td>
-                <td class="py-3.5 px-5 text-right text-rose-600 font-bold tabular-nums">${!isIn ? fmtRp(nominal) : "-"}</td>
-                <td class="py-3.5 px-5 text-center"><button type="button" onclick="hapusTransaksi('${esc(t.id)}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button></td>
-              </tr>
-            `;
-          }).join("")
-        : `<tr><td colspan="6" class="py-8 px-5 text-center text-slate-400">Belum ada transaksi tercatat.</td></tr>`;
 
       const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
@@ -1279,39 +1295,38 @@
               <button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl ${p.lunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${p.lunas ? "Batal" : "Tandai Lunas"}</button>
               <button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
             </div>
-          </div>
-        `;
+          </div>`;
         }).join("")
         : `<div class="bg-white p-6 rounded-2xl border border-slate-200/80 text-center text-xs text-slate-400">Belum ada catatan piutang atau hutang.</div>`;
     }
 
-    async function hapusTransaksi(id) {
-      if (!confirm("Hapus transaksi ini?")) return;
-      setStatus("Menghapus...");
-      const { error } = await sb.from("transaksi").delete().eq("id", id);
-      if (error) return setStatus("Gagal hapus: " + error.message, true);
-      await loadAll();
-    }
-
-    async function tambahKantongAtauDompet(namaInputId, kategoriInputId) {
-      const nama = document.getElementById(namaInputId).value.trim();
-      const kategori = document.getElementById(kategoriInputId).value.trim() || "Umum";
-      if (!nama) return;
-      setStatus("Menambah...");
-      const { error } = await sb.from("kantong").insert({ nama, kategori });
-      if (error) return setStatus("Gagal tambah: " + error.message, true);
-      document.getElementById(namaInputId).value = "";
-      document.getElementById(kategoriInputId).value = "";
-      await loadAll();
-    }
-
-    document.getElementById("form-kantong").addEventListener("submit", (e) => {
+    document.getElementById("form-kantong").addEventListener("submit", async (e) => {
       e.preventDefault();
-      tambahKantongAtauDompet("ktg-nama", "ktg-kategori");
+      const nama = document.getElementById("ktg-nama").value.trim();
+      const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
+      if (!nama) return;
+      const item = { id: `ktg_${Date.now()}`, nama, kategori };
+      state.kantong = [...state.kantong, item];
+      saveLocal("kantong", state.kantong);
+      await sb.from("kantong").insert({ nama, kategori }).catch(() => {});
+      document.getElementById("ktg-nama").value = "";
+      document.getElementById("ktg-kategori").value = "";
+      render();
+      setStatus("Kantong ditambahkan.");
     });
+
     document.getElementById("form-dompet").addEventListener("submit", (e) => {
       e.preventDefault();
-      tambahKantongAtauDompet("dmp-nama", "dmp-kategori");
+      const nama = document.getElementById("dmp-nama").value.trim();
+      const kategori = document.getElementById("dmp-kategori").value.trim() || "Umum";
+      if (!nama) return;
+      const item = { id: `dmp_${Date.now()}`, nama, kategori };
+      state.dompet = [...state.dompet, item];
+      saveLocal("dompet", state.dompet);
+      document.getElementById("dmp-nama").value = "";
+      document.getElementById("dmp-kategori").value = "";
+      render();
+      setStatus("Dompet ditambahkan.");
     });
 
     async function applySession(session) {
@@ -1331,7 +1346,6 @@
         const label = currentUser.email || "Pengguna";
         document.getElementById("user-label-desktop").textContent = label;
         document.getElementById("user-label-mobile").textContent = label;
-        await seedDefaultPocketIfEmpty();
         await loadAll();
       } else {
         document.getElementById("app-screen").classList.add("hidden");
