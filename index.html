@@ -21,13 +21,13 @@
     }
     html, body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
+      background-color: #eef2f6;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
     .fulusy-hero {
       background:
-        radial-gradient(120% 120% at 100% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0) 60%),
+        radial-gradient(110% 120% at 100% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0) 60%),
         linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #0284c7 100%);
     }
     .fulusy-brand-bg {
@@ -37,32 +37,30 @@
         linear-gradient(160deg, #0f172a 0%, #0369a1 60%, #0284c7 100%);
     }
     .glass-surface {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .pb-safe { padding-bottom: calc(5.5rem + var(--safe-bottom)); }
-    .pt-safe { padding-top: calc(0.75rem + var(--safe-top)); }
-    .nav-safe { padding-bottom: calc(0.45rem + var(--safe-bottom)); }
+    .pb-safe { padding-bottom: calc(6.75rem + var(--safe-bottom)); }
+    .pt-safe { padding-top: calc(0.85rem + var(--safe-top)); }
+    .nav-safe { padding-bottom: calc(0.65rem + var(--safe-bottom)); }
   </style>
 </head>
 <body class="min-h-screen selection:bg-sky-200 selection:text-sky-950">
 
-  <!-- ===================== AUTH SCREEN (MOBILE-FIRST PREMIUM) ===================== -->
+  <!-- ===================== AUTH SCREEN ===================== -->
   <div id="auth-screen" class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 fulusy-brand-bg">
-    <div class="w-full max-w-md glass-surface rounded-[28px] shadow-2xl border border-white/60 p-6 sm:p-8 space-y-6">
+    <div class="w-full max-w-md glass-surface rounded-[32px] shadow-2xl border border-white/70 p-6 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
-        <div class="relative">
+        <div class="w-24 h-24 rounded-[26px] bg-white shadow-xl ring-4 ring-white/80 flex items-center justify-center overflow-hidden p-1.5">
           <img
             src="./logo-fulusy.png"
             onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')"
             alt="FULUSY Logo"
-            class="w-20 h-20 rounded-2xl shadow-lg object-cover ring-4 ring-white"
+            class="w-full h-full object-contain rounded-[20px]"
           />
-          <div id="auth-logo-fallback" class="hidden w-20 h-20 rounded-2xl fulusy-hero text-white shadow-lg flex items-center justify-center font-extrabold text-3xl ring-4 ring-white">F</div>
+          <div id="auth-logo-fallback" class="hidden w-full h-full rounded-[20px] fulusy-hero text-white flex items-center justify-center font-extrabold text-4xl">F</div>
         </div>
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">FULUSY</h1>
@@ -77,7 +75,7 @@
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email</label>
           <input id="auth-email" type="email" autocomplete="email" required placeholder="nama@email.com"
-            class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -86,9 +84,9 @@
           </div>
           <div class="relative">
             <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter"
-              class="w-full rounded-2xl border border-slate-200 bg-white/90 pl-4 pr-12 py-3 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+              class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
             <button type="button" id="btn-toggle-password" aria-label="Lihat atau sembunyikan password"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700">
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
               <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 <circle cx="12" cy="12" r="3" />
@@ -100,8 +98,8 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3 pt-1">
-          <button type="submit" data-mode="signin" class="auth-email-btn bg-sky-600 hover:bg-sky-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3 rounded-2xl text-sm shadow-lg shadow-sky-600/25 transition">Masuk</button>
-          <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3 rounded-2xl text-sm transition">Daftar Baru</button>
+          <button type="submit" data-mode="signin" class="auth-email-btn bg-sky-600 hover:bg-sky-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/25 transition">Masuk</button>
+          <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm transition">Daftar Baru</button>
         </div>
       </form>
 
@@ -110,9 +108,9 @@
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Reset Password</label>
           <input id="forgot-email" type="email" required placeholder="nama@email.com"
-            class="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
         </div>
-        <button type="submit" id="btn-send-reset" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-bold py-3 rounded-2xl text-sm shadow-lg shadow-sky-600/25 transition">Kirim Link Reset</button>
+        <button type="submit" id="btn-send-reset" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/25 transition">Kirim Link Reset</button>
         <button type="button" id="btn-back-login" class="w-full text-xs font-bold text-slate-500 hover:text-slate-900 py-1.5">← Kembali ke Masuk</button>
       </form>
 
@@ -122,9 +120,9 @@
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Baru</label>
           <div class="relative">
             <input id="new-password" type="password" required minlength="6" placeholder="Minimal 6 karakter"
-              class="w-full rounded-2xl border border-slate-200 bg-white/90 pl-4 pr-12 py-3 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+              class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
             <button type="button" id="btn-toggle-new-password" aria-label="Lihat atau sembunyikan password baru"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700">
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
               <svg id="new-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 <circle cx="12" cy="12" r="3" />
@@ -135,7 +133,7 @@
             </button>
           </div>
         </div>
-        <button type="submit" id="btn-save-new-password" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-3 rounded-2xl text-sm transition">Simpan Password Baru</button>
+        <button type="submit" id="btn-save-new-password" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm transition">Simpan Password Baru</button>
       </form>
 
       <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
@@ -145,28 +143,30 @@
     </div>
   </div>
 
-  <!-- ===================== APP SHELL (DESKTOP SIDEBAR + MOBILE BOTTOM NAV) ===================== -->
+  <!-- ===================== APP SHELL ===================== -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
     <!-- Desktop Sidebar -->
     <aside class="hidden md:flex md:w-72 bg-white border-r border-slate-200/80 flex-col sticky top-0 h-screen">
       <div class="p-6 flex items-center justify-between border-b border-slate-100">
-        <div class="flex items-center gap-3">
-          <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden')" alt="FULUSY" class="w-11 h-11 rounded-2xl shadow-sm object-cover" />
-          <div id="nav-logo-fallback" class="hidden w-11 h-11 rounded-2xl fulusy-hero text-white font-extrabold flex items-center justify-center">F</div>
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 flex-shrink-0">
+            <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').classList.remove('hidden')" alt="FULUSY" class="w-full h-full object-contain rounded-xl" />
+            <div id="nav-logo-fallback" class="hidden w-full h-full rounded-xl fulusy-hero text-white font-extrabold flex items-center justify-center text-xl">F</div>
+          </div>
           <div>
-            <h1 class="font-extrabold text-lg tracking-tight leading-none text-slate-900">FULUSY</h1>
-            <p class="text-[11px] font-semibold text-sky-600 mt-1">Smart Wallet</p>
+            <h1 class="font-extrabold text-xl tracking-tight leading-none text-slate-900">FULUSY</h1>
+            <p class="text-[11px] font-bold text-sky-600 mt-1">Smart Wallet</p>
           </div>
         </div>
         <button id="btn-install-desktop" type="button" class="hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
       </div>
 
       <nav class="p-4 space-y-1.5 flex-1">
-        <button data-menu="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold bg-slate-900 text-white transition">Dashboard</button>
-        <button data-menu="kantong" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Kantong</button>
-        <button data-menu="total" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Total Uang</button>
-        <button data-menu="pemasukan" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pemasukan</button>
-        <button data-menu="pengeluaran" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pengeluaran</button>
+        <button data-menu="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold bg-slate-900 text-white transition">Dashboard</button>
+        <button data-menu="kantong" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Kantong</button>
+        <button data-menu="total" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Total Uang</button>
+        <button data-menu="pemasukan" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pemasukan</button>
+        <button data-menu="pengeluaran" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pengeluaran</button>
       </nav>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2">
@@ -178,22 +178,24 @@
       </div>
     </aside>
 
-    <!-- Mobile Sticky Topbar -->
-    <header class="md:hidden sticky top-0 z-30 glass-surface border-b border-slate-200/70 pt-safe px-4 pb-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <img src="./logo-fulusy.png" onerror="this.style.display='none'" alt="FULUSY" class="w-9 h-9 rounded-xl object-cover shadow-sm flex-shrink-0" />
+    <!-- Mobile Sticky Topbar (Logo Besar + Kotak Putih Centered) -->
+    <header class="md:hidden sticky top-0 z-30 glass-surface border-b border-slate-200/80 pt-safe px-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 flex-shrink-0">
+          <img src="./logo-fulusy.png" onerror="this.style.display='none'" alt="FULUSY" class="w-full h-full object-contain rounded-xl" />
+        </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-base tracking-tight text-slate-900">FULUSY</span>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">FULUSY</span>
             <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
           </div>
-          <p id="user-label-mobile" class="text-[11px] text-slate-500 truncate">-</p>
+          <p id="user-label-mobile" class="text-[11px] font-medium text-slate-500 truncate mt-0.5">-</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button id="btn-install-mobile" type="button" class="hidden text-[11px] font-bold bg-sky-600 text-white px-2.5 py-1.5 rounded-xl">Install</button>
-        <button id="btn-refresh-mobile" type="button" aria-label="Sinkronkan" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-xl">↻</button>
-        <button type="button" class="btn-logout text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">Keluar</button>
+        <button id="btn-install-mobile" type="button" class="hidden text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
+        <button id="btn-refresh-mobile" type="button" aria-label="Sinkronkan" class="w-9 h-9 flex items-center justify-center text-sm font-bold bg-slate-100 text-slate-700 rounded-xl">↻</button>
+        <button type="button" class="btn-logout text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl">Keluar</button>
       </div>
     </header>
 
@@ -207,7 +209,7 @@
 
       <!-- 1. DASHBOARD -->
       <section id="view-dashboard" class="view space-y-5">
-        <div class="fulusy-hero text-white rounded-[26px] p-5 sm:p-7 shadow-xl shadow-sky-900/15 relative overflow-hidden">
+        <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Saldo Bersih</span>
             <span id="trx-count-badge" class="text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full">0 transaksi</span>
@@ -225,27 +227,24 @@
             </div>
           </div>
 
-          <!-- Quick Action Buttons -->
           <div class="grid grid-cols-2 gap-3 mt-4">
-            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold py-3 rounded-2xl text-sm transition flex items-center justify-center gap-1.5">
+            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5">
               <span>+</span> Pemasukan
             </button>
-            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3 rounded-2xl text-sm transition flex items-center justify-center gap-1.5">
+            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5">
               <span>−</span> Pengeluaran
             </button>
           </div>
         </div>
 
-        <!-- Mobile Feed Cards -->
         <div class="space-y-3">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Aktivitas Terbaru</h2>
-            <span id="status-bar-mobile" class="md:hidden text-[11px] font-medium text-slate-500">Siap</span>
+            <span id="status-bar-mobile" class="md:hidden text-[11px] font-semibold text-slate-500">Siap</span>
           </div>
 
           <div id="dash-mobile-list" class="md:hidden space-y-2.5"></div>
 
-          <!-- Desktop Table -->
           <div class="hidden md:block bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
@@ -271,9 +270,9 @@
           <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana</p>
         </div>
         <form id="form-kantong" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="ktg-nama" required placeholder="Nama kantong (mis. Freelance)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
-          <input id="ktg-kategori" placeholder="Kategori (mis. Sampingan)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
-          <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3 text-sm font-bold shadow-sm transition">+ Tambah Kantong</button>
+          <input id="ktg-nama" required placeholder="Nama kantong (mis. Freelance)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <input id="ktg-kategori" placeholder="Kategori (mis. Sampingan)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Kantong</button>
         </form>
         <div id="kantong-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
@@ -284,7 +283,7 @@
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
           <p class="text-xs sm:text-sm text-slate-500">Akumulasi bersih per kantong</p>
         </div>
-        <div class="fulusy-hero text-white p-6 sm:p-7 rounded-[26px] shadow-lg">
+        <div class="fulusy-hero text-white p-6 sm:p-7 rounded-[28px] shadow-lg">
           <p class="text-xs font-bold uppercase tracking-widest text-sky-200">Akumulasi Seluruh Kantong</p>
           <p id="total-saldo" class="text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums">Rp 0</p>
         </div>
@@ -315,23 +314,23 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal & Waktu</label>
-              <input id="in-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
+              <input id="in-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kantong</label>
-              <select id="in-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none"></select>
+              <select id="in-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none"></select>
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keterangan</label>
-            <input id="in-ket" required placeholder="Contoh: Gaji bulanan / Bonus proyek" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
+            <input id="in-ket" required placeholder="Contoh: Gaji bulanan / Bonus proyek" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal (Rp)</label>
-            <input id="in-nominal" type="number" min="1" step="1" required placeholder="500000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-lg font-bold tabular-nums focus:bg-white focus:border-emerald-500 outline-none" />
+            <input id="in-nominal" type="number" min="1" step="1" required placeholder="500000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-lg font-bold tabular-nums focus:bg-white focus:border-emerald-500 outline-none" />
             <p id="in-preview" class="text-xs text-emerald-700 mt-1.5 font-bold tabular-nums">Preview: Rp 0</p>
           </div>
-          <button class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-3.5 rounded-2xl text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition">Simpan Pemasukan</button>
+          <button class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-4 rounded-2xl text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition">Simpan Pemasukan</button>
         </form>
       </section>
 
@@ -345,43 +344,48 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal & Waktu</label>
-              <input id="out-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
+              <input id="out-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kantong</label>
-              <select id="out-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none"></select>
+              <select id="out-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none"></select>
             </div>
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keterangan</label>
-            <input id="out-ket" required placeholder="Contoh: Belanja harian / Tagihan" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
+            <input id="out-ket" required placeholder="Contoh: Belanja harian / Tagihan" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal (Rp)</label>
-            <input id="out-nominal" type="number" min="1" step="1" required placeholder="50000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-lg font-bold tabular-nums focus:bg-white focus:border-rose-500 outline-none" />
+            <input id="out-nominal" type="number" min="1" step="1" required placeholder="50000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-lg font-bold tabular-nums focus:bg-white focus:border-rose-500 outline-none" />
             <p id="out-preview" class="text-xs text-rose-700 mt-1.5 font-bold tabular-nums">Preview: Rp 0</p>
           </div>
-          <button class="w-full bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white py-3.5 rounded-2xl text-sm font-extrabold shadow-lg shadow-rose-600/20 transition">Simpan Pengeluaran</button>
+          <button class="w-full bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white py-4 rounded-2xl text-sm font-extrabold shadow-lg shadow-rose-600/20 transition">Simpan Pengeluaran</button>
         </form>
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation Bar (Native App Feel) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-surface border-t border-slate-200/80 nav-safe px-1.5 pt-1.5 grid grid-cols-5 gap-0.5">
-      <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-sky-700 bg-sky-50">
+    <!-- Mobile Bottom Navigation Bar (Besar, Icon + Label Jelas, Active Pill) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] nav-safe px-2 pt-2 grid grid-cols-5 gap-1">
+      <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
         <span>Home</span>
       </button>
-      <button data-menu="kantong" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-500">
+      <button data-menu="kantong" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
         <span>Kantong</span>
       </button>
-      <button data-menu="total" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-500">
+      <button data-menu="total" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.21 0-4 1.34-4 3s1.79 3 4 3 4 1.34 4 3-1.79 3-4 3m0-13v2m0 12v2"/></svg>
         <span>Total</span>
       </button>
-      <button data-menu="pemasukan" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-500">
-        <span>+ Masuk</span>
+      <button data-menu="pemasukan" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+        <span>Masuk</span>
       </button>
-      <button data-menu="pengeluaran" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-500">
-        <span>− Keluar</span>
+      <button data-menu="pengeluaran" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+        <span>Keluar</span>
       </button>
     </nav>
   </div>
@@ -405,22 +409,25 @@
     let emailActionMode = "signin";
 
     (function setupPWA() {
+      const iconHref = new URL("./logo-fulusy.png", location.href).href;
       const manifest = {
         name: "FULUSY - Keuangan Pribadi",
         short_name: "FULUSY",
         description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
         start_url: "/",
         display: "standalone",
-        background_color: "#0f172a",
+        background_color: "#ffffff",
         theme_color: "#0f172a",
         icons: [
-          { src: new URL("./logo-fulusy.png", location.href).href, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          { src: iconHref, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: iconHref, sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: iconHref, sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       };
       document.getElementById("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "fulusy-v4";
+          const CACHE = "fulusy-v5";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
@@ -478,13 +485,13 @@
 
       document.querySelectorAll(".nav-btn-desktop").forEach(b => {
         const active = b.dataset.menu === name;
-        b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm transition " +
+        b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm transition " +
           (active ? "font-bold bg-slate-900 text-white" : "font-semibold text-slate-600 hover:bg-slate-100");
       });
 
       document.querySelectorAll(".nav-btn-mobile").forEach(b => {
         const active = b.dataset.menu === name;
-        b.className = "nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] transition " +
+        b.className = "nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] transition " +
           (active ? "font-extrabold text-sky-700 bg-sky-50" : "font-semibold text-slate-500");
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -514,7 +521,6 @@
     bindPasswordToggle("btn-toggle-password", "auth-password", "eye-open", "eye-closed");
     bindPasswordToggle("btn-toggle-new-password", "new-password", "new-eye-open", "new-eye-closed");
 
-    // Auth
     const formEmail = document.getElementById("form-auth-email");
     const formForgot = document.getElementById("form-forgot-password");
     const formUpdate = document.getElementById("form-update-password");
@@ -585,7 +591,6 @@
       await sb.auth.signOut();
     }));
 
-    // Data & Render
     async function seedDefaultPocketIfEmpty() {
       const { data: existing } = await sb.from("kantong").select("id").limit(1);
       if (!existing || existing.length === 0) {
@@ -640,9 +645,7 @@
       document.getElementById("kantong-grid").innerHTML = rows.length
         ? rows.map(k => `
           <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${k.kategori}</span>
-            </div>
+            <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${k.kategori}</span>
             <h3 class="font-extrabold text-lg mt-3 text-slate-900">${k.nama}</h3>
             <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
           </div>
