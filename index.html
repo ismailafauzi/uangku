@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>FULUSY — Manajemen Keuangan Pribadi</title>
   <link rel="icon" type="image/png" href="./logo-fulusy.png" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="./logo-fulusy.png" />
+  <link rel="apple-touch-icon" href="./logo-fulusy.png" />
   <link id="pwa-manifest" rel="manifest" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -37,7 +37,7 @@
         linear-gradient(160deg, #0f172a 0%, #0369a1 60%, #0284c7 100%);
     }
     .glass-surface {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -46,7 +46,7 @@
     .pt-safe { padding-top: calc(0.85rem + var(--safe-top)); }
     .nav-safe { padding-bottom: calc(0.65rem + var(--safe-bottom)); }
     #splash-screen {
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
     #splash-screen.is-hidden {
       opacity: 0;
@@ -57,20 +57,14 @@
 </head>
 <body class="min-h-screen bg-[#eef2f6] selection:bg-sky-200 selection:text-sky-950">
 
-  <!-- ===================== SPLASH / LOADING OVERLAY ===================== -->
+  <!-- ===================== SPLASH OVERLAY ===================== -->
   <div id="splash-screen" class="fixed inset-0 z-50 fulusy-brand-bg flex flex-col items-center justify-center px-6 text-white">
-    <div class="relative flex items-center justify-center">
-      <div class="w-28 h-28 rounded-[32px] border-2 border-sky-300/40 animate-ping absolute opacity-30"></div>
-      <div class="w-24 h-24 rounded-[28px] bg-white shadow-2xl ring-4 ring-white/25 flex items-center justify-center overflow-hidden p-2 relative">
-        <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('splash-fb').classList.remove('hidden')" alt="FULUSY" class="w-full h-full object-contain rounded-2xl" />
-        <div id="splash-fb" class="hidden w-full h-full rounded-2xl fulusy-hero text-white font-extrabold text-4xl flex items-center justify-center">F</div>
-      </div>
+    <div class="w-24 h-24 rounded-[28px] bg-white shadow-2xl ring-4 ring-white/25 flex items-center justify-center overflow-hidden p-1.5">
+      <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('splash-fb').classList.remove('hidden')" alt="FULUSY" class="w-full h-full object-contain rounded-2xl" />
+      <div id="splash-fb" class="hidden w-full h-full rounded-2xl fulusy-hero text-white font-extrabold text-4xl flex items-center justify-center">F</div>
     </div>
-    <p class="mt-5 text-xl font-extrabold tracking-tight">FULUSY</p>
-    <p class="text-xs text-sky-200/90 mt-1 font-medium">Menyiapkan dompet & sinkronisasi...</p>
-    <div class="mt-6 w-36 h-1 bg-white/15 rounded-full overflow-hidden">
-      <div class="h-full w-2/3 bg-sky-300 rounded-full animate-pulse"></div>
-    </div>
+    <p class="mt-4 text-xl font-extrabold tracking-tight">FULUSY</p>
+    <p class="text-xs text-sky-200 mt-1">Menyiapkan data...</p>
   </div>
 
   <!-- ===================== AUTH SCREEN ===================== -->
@@ -78,7 +72,12 @@
     <div class="w-full max-w-md glass-surface rounded-[32px] shadow-2xl border border-white/70 p-6 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
         <div class="w-24 h-24 rounded-[26px] bg-white shadow-xl ring-4 ring-white/80 flex items-center justify-center overflow-hidden p-1.5">
-          <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')" alt="FULUSY Logo" class="w-full h-full object-contain rounded-[20px]" />
+          <img
+            src="./logo-fulusy.png"
+            onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')"
+            alt="FULUSY Logo"
+            class="w-full h-full object-contain rounded-[20px]"
+          />
           <div id="auth-logo-fallback" class="hidden w-full h-full rounded-[20px] fulusy-hero text-white flex items-center justify-center font-extrabold text-4xl">F</div>
         </div>
         <div>
@@ -89,6 +88,7 @@
 
       <div id="auth-alert" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed"></div>
 
+      <!-- Form Masuk / Daftar -->
       <form id="form-auth-email" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email</label>
@@ -121,6 +121,7 @@
         </div>
       </form>
 
+      <!-- Form Lupa Password -->
       <form id="form-forgot-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Reset Password</label>
@@ -131,6 +132,7 @@
         <button type="button" id="btn-back-login" class="w-full text-xs font-bold text-slate-500 hover:text-slate-900 py-1.5">← Kembali ke Masuk</button>
       </form>
 
+      <!-- Form Password Baru -->
       <form id="form-update-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Baru</label>
@@ -161,6 +163,7 @@
 
   <!-- ===================== APP SHELL ===================== -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Sidebar -->
     <aside class="hidden md:flex md:w-72 bg-white border-r border-slate-200/80 flex-col sticky top-0 h-screen">
       <div class="p-6 flex items-center justify-between border-b border-slate-100">
         <div class="flex items-center gap-3.5">
@@ -193,6 +196,7 @@
       </div>
     </aside>
 
+    <!-- Mobile Sticky Topbar -->
     <header class="md:hidden sticky top-0 z-30 glass-surface border-b border-slate-200/80 pt-safe px-4 pb-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 flex-shrink-0">
@@ -213,6 +217,7 @@
       </div>
     </header>
 
+    <!-- Main Content -->
     <main class="flex-1 px-4 pt-4 pb-safe md:p-8 max-w-6xl mx-auto w-full space-y-5">
       <div class="hidden md:flex items-center justify-between bg-white border border-slate-200/80 rounded-2xl px-5 py-3 shadow-sm">
         <span id="status-bar-desktop" class="text-xs font-semibold text-slate-600">Menyiapkan data...</span>
@@ -241,7 +246,6 @@
             <button type="button" onclick="switchMenu('pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>−</span> Pengeluaran</button>
           </div>
         </div>
-
         <div class="space-y-3">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Aktivitas Terbaru</h2>
@@ -364,6 +368,7 @@
       </section>
     </main>
 
+    <!-- Mobile Bottom Navigation Bar -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] nav-safe px-2 pt-2 grid grid-cols-5 gap-1">
       <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
@@ -411,70 +416,26 @@
       if (el) el.classList.add("is-hidden");
     }
 
-    function buildCenteredIconDataUrl(img, size = 512, paddingRatio = 0.16) {
-      const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-
-      const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, "#0f172a");
-      grad.addColorStop(0.55, "#0369a1");
-      grad.addColorStop(1, "#0284c7");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
-
-      if (img && img.naturalWidth > 0) {
-        const pad = size * paddingRatio;
-        const box = size - pad * 2;
-        const r = box * 0.24;
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(pad, pad, box, box, r);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.clip();
-        const innerPad = box * 0.08;
-        ctx.drawImage(img, pad + innerPad, pad + innerPad, box - innerPad * 2, box - innerPad * 2);
-        ctx.restore();
-      }
-      return canvas.toDataURL("image/png");
-    }
-
     (function setupPWA() {
-      const fallbackHref = new URL("./logo-fulusy.png", location.href).href;
-      const applyManifest = (iconUrl) => {
-        const manifest = {
-          name: "FULUSY - Keuangan Pribadi",
-          short_name: "FULUSY",
-          description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          background_color: "#0f172a",
-          theme_color: "#0f172a",
-          icons: [
-            { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any" }
-          ]
-        };
-        document.getElementById("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-        document.getElementById("apple-touch-icon").href = iconUrl;
+      const iconHref = new URL("./logo-fulusy.png", location.href).href;
+      const manifest = {
+        name: "FULUSY - Keuangan Pribadi",
+        short_name: "FULUSY",
+        description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconHref, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: iconHref, sizes: "512x512", type: "image/png", purpose: "any" }
+        ]
       };
-      applyManifest(fallbackHref);
-
-      const probe = new Image();
-      probe.crossOrigin = "anonymous";
-      probe.onload = () => {
-        try {
-          applyManifest(buildCenteredIconDataUrl(probe, 512, 0.16));
-        } catch (_) {}
-      };
-      probe.src = fallbackHref;
-
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "fulusy-v7";
+          const CACHE = "fulusy-v8";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
