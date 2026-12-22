@@ -57,11 +57,22 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+          <div class="relative">
+            <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-4 pr-11 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+            <button type="button" id="btn-toggle-password" aria-label="Lihat atau sembunyikan password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+              <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="submit" data-mode="signin" class="auth-email-btn bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Masuk</button>
-          <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Daftar Baru</button>
+          <button type="submit" data-mode="signin" class="auth-email-btn bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Masuk</button>
+          <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Daftar Baru</button>
         </div>
       </form>
 
@@ -297,7 +308,7 @@
 
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "fulusy-v1";
+          const CACHE = "fulusy-v2";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
@@ -358,6 +369,15 @@
     bindPreview("in-nominal", "in-preview");
     bindPreview("out-nominal", "out-preview");
 
+    // Toggle lihat / sembunyikan password
+    document.getElementById("btn-toggle-password").addEventListener("click", () => {
+      const inp = document.getElementById("auth-password");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      document.getElementById("eye-open").classList.toggle("hidden", show);
+      document.getElementById("eye-closed").classList.toggle("hidden", !show);
+    });
+
     // ===================== AUTH (EMAIL & NO. HP) =====================
     const tabEmail = document.getElementById("tab-email");
     const tabPhone = document.getElementById("tab-phone");
@@ -385,15 +405,28 @@
 
     formEmail.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const mode = e.submitter?.dataset.mode || emailActionMode || "signin";
       const email = document.getElementById("auth-email").value.trim();
       const password = document.getElementById("auth-password").value;
-      const res = emailActionMode === "signup"
-        ? await sb.auth.signUp({ email, password })
-        : await sb.auth.signInWithPassword({ email, password });
+      const buttons = formEmail.querySelectorAll("button");
 
-      if (res.error) return showAuthAlert(res.error.message, "error");
-      if (emailActionMode === "signup" && !res.data.session) {
-        return showAuthAlert("Pendaftaran berhasil! Silakan cek inbox email Anda untuk verifikasi lalu login.", "success");
+      buttons.forEach(b => (b.disabled = true));
+      try {
+        const res = mode === "signup"
+          ? await sb.auth.signUp({ email, password })
+          : await sb.auth.signInWithPassword({ email, password });
+
+        if (res.error) {
+          return showAuthAlert(
+            mode === "signup" ? `Gagal daftar: ${res.error.message}` : `Gagal masuk: ${res.error.message}`,
+            "error"
+          );
+        }
+        if (mode === "signup" && !res.data.session) {
+          return showAuthAlert("Pendaftaran berhasil! Silakan cek inbox/spam email untuk verifikasi, lalu klik Masuk.", "success");
+        }
+      } finally {
+        buttons.forEach(b => (b.disabled = false));
       }
     });
 
