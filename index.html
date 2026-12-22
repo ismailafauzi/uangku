@@ -84,20 +84,20 @@
     </div>
   </div>
 
-  <!-- ===================== EDIT KANTONG MODAL ===================== -->
+  <!-- ===================== EDIT KANTONG / DOMPET MODAL ===================== -->
   <div id="edit-kantong-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <form id="form-edit-kantong" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Edit Kantong</h3>
+          <h3 id="edit-ktg-title" class="text-lg font-extrabold text-slate-900">Edit Kantong</h3>
           <p class="text-xs text-slate-500 mt-0.5">Perubahan otomatis muncul di semua menu</p>
         </div>
         <button type="button" id="btn-close-edit-kantong" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
       </div>
       <input id="edit-ktg-id" type="hidden" />
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Kantong</label>
-        <input id="edit-ktg-nama" required placeholder="Nama kantong"
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama</label>
+        <input id="edit-ktg-nama" required placeholder="Nama kantong / dompet"
           class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
       </div>
       <div>
@@ -108,6 +108,39 @@
       <button type="submit" id="btn-save-edit-kantong" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/20 transition">
         Simpan Perubahan
       </button>
+    </form>
+  </div>
+
+  <!-- ===================== TRANSAKSI MODAL (DARI DASHBOARD) ===================== -->
+  <div id="trx-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <form id="form-trx-modal" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="trx-modal-title" class="text-lg font-extrabold text-slate-900">Catat Transaksi</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Simpan arus kas ke dompet / kantong</p>
+        </div>
+        <button type="button" id="btn-close-trx-modal" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
+      </div>
+      <input id="trx-modal-tipe" type="hidden" value="Pemasukan" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tanggal & Waktu</label>
+          <input id="trx-modal-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Dompet / Kantong</label>
+          <select id="trx-modal-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs outline-none"></select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan</label>
+        <input id="trx-modal-ket" required placeholder="Contoh: Gaji / Kopi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nominal (Rp)</label>
+        <input id="trx-modal-nominal" type="number" min="1" step="1" required placeholder="50000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-bold tabular-nums outline-none" />
+      </div>
+      <button id="trx-modal-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition">Simpan</button>
     </form>
   </div>
 
@@ -280,8 +313,8 @@
         <button data-menu="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold bg-slate-900 text-white transition">Dashboard</button>
         <button data-menu="kantong" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Kantong</button>
         <button data-menu="total" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Total Uang</button>
-        <button data-menu="pemasukan" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pemasukan</button>
-        <button data-menu="pengeluaran" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Pengeluaran</button>
+        <button data-menu="dompet" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Dompet</button>
+        <button data-menu="piutang" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Piutang</button>
       </nav>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2">
@@ -319,6 +352,7 @@
         <button id="btn-refresh-desktop" type="button" class="text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 px-3.5 py-1.5 rounded-xl transition">↻ Sinkronkan</button>
       </div>
 
+      <!-- DASHBOARD -->
       <section id="view-dashboard" class="view space-y-5">
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
@@ -337,8 +371,8 @@
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3 mt-4">
-            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>+</span> Pemasukan</button>
-            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>−</span> Pengeluaran</button>
+            <button type="button" onclick="openTrxModal('Pemasukan')" class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>+</span> Pemasukan</button>
+            <button type="button" onclick="openTrxModal('Pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>−</span> Pengeluaran</button>
           </div>
         </div>
         <div class="space-y-3">
@@ -371,6 +405,7 @@
         </div>
       </section>
 
+      <!-- KANTONG -->
       <section id="view-kantong" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
@@ -384,6 +419,7 @@
         <div id="kantong-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
+      <!-- TOTAL UANG -->
       <section id="view-total" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
@@ -410,65 +446,66 @@
         </div>
       </section>
 
-      <section id="view-pemasukan" class="view hidden space-y-5">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Catat Pemasukan</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Tambah dana masuk ke kantong pilihan</p>
+      <!-- DOMPET (pengganti Pemasukan) -->
+      <section id="view-dompet" class="view hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Dompet</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kelola dompet keuangan seperti kantong & tambah dompet baru</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Saldo Dompet</p>
+            <p id="dompet-total-saldo" class="text-sm font-extrabold text-slate-900 tabular-nums">Rp 0</p>
+          </div>
         </div>
-        <form id="form-pemasukan" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal & Waktu</label>
-              <input id="in-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kantong</label>
-              <select id="in-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none"></select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keterangan</label>
-            <input id="in-ket" required placeholder="Contoh: Gaji bulanan / Bonus proyek" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-emerald-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal (Rp)</label>
-            <input id="in-nominal" type="number" min="1" step="1" required placeholder="500000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-lg font-bold tabular-nums focus:bg-white focus:border-emerald-500 outline-none" />
-            <p id="in-preview" class="text-xs text-emerald-700 mt-1.5 font-bold tabular-nums">Preview: Rp 0</p>
-          </div>
-          <button class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-4 rounded-2xl text-sm font-extrabold shadow-lg shadow-emerald-600/20 transition">Simpan Pemasukan</button>
+        <form id="form-dompet" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="dmp-nama" required placeholder="Nama dompet (mis. BCA / E-Wallet)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <input id="dmp-kategori" placeholder="Kategori (mis. Kas / Bank)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+          <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Dompet</button>
         </form>
+        <div id="dompet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
-      <section id="view-pengeluaran" class="view hidden space-y-5">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Catat Pengeluaran</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Kurangi saldo dari kantong yang sesuai</p>
+      <!-- PIUTANG (pengganti Pengeluaran) -->
+      <section id="view-piutang" class="view hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Piutang</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Catat & pantau uang yang dipinjamkan ke orang lain</p>
+          </div>
+          <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sisa Piutang Aktif</p>
+            <p id="piutang-total-aktif" class="text-sm font-extrabold text-amber-600 tabular-nums">Rp 0</p>
+          </div>
         </div>
-        <form id="form-pengeluaran" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+        <form id="form-piutang" class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal & Waktu</label>
-              <input id="out-tgl" type="datetime-local" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Penghutang</label>
+              <input id="ptg-nama" required placeholder="Contoh: Budi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kantong</label>
-              <select id="out-kantong" required class="kantong-select w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none"></select>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Jatuh Tempo</label>
+              <input id="ptg-tempo" type="date" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Keterangan</label>
-            <input id="out-ket" required placeholder="Contoh: Belanja harian / Tagihan" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-rose-500 outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal (Rp)</label>
+              <input id="ptg-nominal" type="number" min="1" step="1" required placeholder="250000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base font-bold tabular-nums focus:bg-white focus:border-sky-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Catatan</label>
+              <input id="ptg-catatan" placeholder="Contoh: Talangan transport" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal (Rp)</label>
-            <input id="out-nominal" type="number" min="1" step="1" required placeholder="50000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-lg font-bold tabular-nums focus:bg-white focus:border-rose-500 outline-none" />
-            <p id="out-preview" class="text-xs text-rose-700 mt-1.5 font-bold tabular-nums">Preview: Rp 0</p>
-          </div>
-          <button class="w-full bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white py-4 rounded-2xl text-sm font-extrabold shadow-lg shadow-rose-600/20 transition">Simpan Pengeluaran</button>
+          <button class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-2xl text-sm font-extrabold transition">+ Tambah Piutang</button>
         </form>
+        <div id="piutang-list" class="space-y-2.5"></div>
       </section>
     </main>
 
+    <!-- MOBILE NAV (5 menu: Home, Kantong, Total, Dompet, Piutang) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] nav-safe px-2 pt-2 grid grid-cols-5 gap-1">
       <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
@@ -482,13 +519,13 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.21 0-4 1.34-4 3s1.79 3 4 3 4 1.34 4 3-1.79 3-4 3m0-13v2m0 12v2"/></svg>
         <span>Total</span>
       </button>
-      <button data-menu="pemasukan" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
-        <span>Masuk</span>
+      <button data-menu="dompet" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
+        <span>Dompet</span>
       </button>
-      <button data-menu="pengeluaran" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
-        <span>Keluar</span>
+      <button data-menu="piutang" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
+        <span>Piutang</span>
       </button>
     </nav>
   </div>
@@ -512,9 +549,24 @@
 
     let currentUser = null;
     let isPasswordRecovery = false;
-    let state = { kantong: [], transaksi: [] };
+    let state = { kantong: [], transaksi: [], piutang: [] };
     let deferredPrompt = null;
     let emailActionMode = "signin";
+    let openMenuId = null;
+
+    function piutangStorageKey() {
+      return `fulusy_piutang_${currentUser?.id || "guest"}`;
+    }
+    function loadLocalPiutang() {
+      try {
+        const raw = localStorage.getItem(piutangStorageKey());
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    }
+    function saveLocalPiutang(list) {
+      try { localStorage.setItem(piutangStorageKey(), JSON.stringify(list)); } catch {}
+    }
 
     function hideSplash() {
       const el = document.getElementById("splash-screen");
@@ -564,10 +616,7 @@
 
     document.querySelectorAll(".btn-install-pwa").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (isAppInstalled()) {
-          setInstallButtonsVisible(false);
-          return;
-        }
+        if (isAppInstalled()) return setInstallButtonsVisible(false);
         if (deferredPrompt) {
           await deferredPrompt.prompt();
           await deferredPrompt.userChoice.catch(() => {});
@@ -585,6 +634,56 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    // ===================== POPOVER TITIK TIGA =====================
+    function toggleCardMenu(id, ev) {
+      if (ev) ev.stopPropagation();
+      openMenuId = openMenuId === id ? null : id;
+      document.querySelectorAll(".card-kebab-menu").forEach((el) => {
+        el.classList.toggle("hidden", el.dataset.menuId !== openMenuId);
+      });
+    }
+    document.addEventListener("click", () => {
+      if (!openMenuId) return;
+      openMenuId = null;
+      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
+    });
+
+    // ===================== MODAL TRANSAKSI =====================
+    const trxModal = document.getElementById("trx-modal");
+    function openTrxModal(tipe) {
+      const isIn = tipe === "Pemasukan";
+      document.getElementById("trx-modal-tipe").value = tipe;
+      document.getElementById("trx-modal-title").textContent = isIn ? "Catat Pemasukan" : "Catat Pengeluaran";
+      document.getElementById("trx-modal-tgl").value = toLocalInput();
+      document.getElementById("trx-modal-ket").value = "";
+      document.getElementById("trx-modal-nominal").value = "";
+      const sub = document.getElementById("trx-modal-submit");
+      sub.textContent = isIn ? "Simpan Pemasukan" : "Simpan Pengeluaran";
+      sub.className = isIn
+        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition"
+        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition";
+      trxModal.classList.remove("hidden");
+    }
+    document.getElementById("btn-close-trx-modal").addEventListener("click", () => trxModal.classList.add("hidden"));
+    trxModal.addEventListener("click", (e) => { if (e.target === trxModal) trxModal.classList.add("hidden"); });
+
+    document.getElementById("form-trx-modal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tipe = document.getElementById("trx-modal-tipe").value;
+      const kantong_id = document.getElementById("trx-modal-kantong").value;
+      const nominal = Number(document.getElementById("trx-modal-nominal").value);
+      const keterangan = document.getElementById("trx-modal-ket").value.trim();
+      const tanggal_waktu = new Date(document.getElementById("trx-modal-tgl").value).toISOString();
+      if (!kantong_id) return setStatus("Buat kantong / dompet dulu.", true);
+      if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
+
+      setStatus("Menyimpan...");
+      const { error } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal });
+      if (error) return setStatus("Gagal simpan: " + error.message, true);
+      trxModal.classList.add("hidden");
+      await loadAll();
+    });
+
     // ===================== E-STATEMENT =====================
     const estModal = document.getElementById("estatement-modal");
     const estPeriode = document.getElementById("est-periode");
@@ -597,15 +696,11 @@
       const p = estPeriode.value;
       const kId = estKantong.value;
       const now = new Date();
-
       return state.transaksi.filter((t) => {
         if (kId !== "all" && String(t.kantong_id) !== String(kId)) return false;
         const dt = new Date(t.tanggal_waktu);
         if (Number.isNaN(dt.getTime())) return false;
-
-        if (p === "month") {
-          return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
-        }
+        if (p === "month") return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
         if (p === "7d") {
           const limit = new Date(now);
           limit.setDate(now.getDate() - 7);
@@ -620,8 +715,7 @@
     }
 
     function updateEstPreview() {
-      const rows = getFilteredStatementRows();
-      document.getElementById("est-preview-count").textContent = `${rows.length} transaksi`;
+      document.getElementById("est-preview-count").textContent = `${getFilteredStatementRows().length} transaksi`;
     }
 
     function getEstPeriodLabel() {
@@ -644,7 +738,6 @@
 
     document.getElementById("btn-close-estatement").addEventListener("click", () => estModal.classList.add("hidden"));
     estModal.addEventListener("click", (e) => { if (e.target === estModal) estModal.classList.add("hidden"); });
-
     estPeriode.addEventListener("change", () => {
       estCustom.classList.toggle("hidden", estPeriode.value !== "custom");
       updateEstPreview();
@@ -654,33 +747,25 @@
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = getFilteredStatementRows();
       if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
-
       let totalMasuk = 0, totalKeluar = 0;
-      const lines = [
-        ["Tanggal & Waktu", "Tipe", "Kantong", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")
-      ];
-
+      const kantongSummary = new Map();
+      const lines = [["Tanggal & Waktu", "Tipe", "Kantong", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
       rows.forEach((t) => {
         const isIn = String(t.tipe).toLowerCase() === "pemasukan";
         const nominal = Number(t.nominal) || 0;
-        if (isIn) totalMasuk += nominal;
-        else totalKeluar += nominal;
-
+        if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
+        const kKey = String(t.kantong_id ?? t._kantongNama ?? "lainnya");
+        const kSum = kantongSummary.get(kKey) || { nama: t._kantongNama || "-", masuk: 0, keluar: 0, count: 0 };
+        if (isIn) kSum.masuk += nominal; else kSum.keluar += nominal;
+        kSum.count += 1;
+        kantongSummary.set(kKey, kSum);
         const clean = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        lines.push([
-          clean(fmtDateFull(t.tanggal_waktu)),
-          clean(isIn ? "Pemasukan" : "Pengeluaran"),
-          clean(t._kantongNama || "-"),
-          clean(t.keterangan || "-"),
-          isIn ? nominal : 0,
-          !isIn ? nominal : 0
-        ].join(";"));
+        lines.push([clean(fmtDateFull(t.tanggal_waktu)), clean(isIn ? "Pemasukan" : "Pengeluaran"), clean(t._kantongNama || "-"), clean(t.keterangan || "-"), isIn ? nominal : 0, !isIn ? nominal : 0].join(";"));
       });
-
-      lines.push("");
-      lines.push([`"TOTAL"`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"));
-      lines.push([`"SALDO BERSIH"`, `""`, `""`, `""`, totalMasuk - totalKeluar, ""].join(";"));
-
+      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"), [`"SALDO BERSIH"`, `""`, `""`, `""`, totalMasuk - totalKeluar, ""].join(";"), "", [`"REKAP PER KANTONG"`, `"Jumlah Trx"`, `"Masuk"`, `"Keluar"`, `"Saldo Bersih"`, `""`].join(";"));
+      kantongSummary.forEach((k) => {
+        lines.push([`"${String(k.nama).replace(/"/g, '""')}"`, k.count, k.masuk, k.keluar, k.masuk - k.keluar, `""`].join(";"));
+      });
       const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -696,32 +781,24 @@
     document.getElementById("btn-export-pdf").addEventListener("click", () => {
       const rows = getFilteredStatementRows();
       if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        return alert("Library PDF belum termuat. Pastikan koneksi internet aktif lalu muat ulang.");
-      }
-
+      if (!window.jspdf || !window.jspdf.jsPDF) return alert("Library PDF belum termuat.");
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-
       let totalMasuk = 0, totalKeluar = 0;
+      const kantongSummary = new Map();
       const body = rows.map((t) => {
         const isIn = String(t.tipe).toLowerCase() === "pemasukan";
         const nominal = Number(t.nominal) || 0;
-        if (isIn) totalMasuk += nominal;
-        else totalKeluar += nominal;
-        return [
-          fmtDateFull(t.tanggal_waktu),
-          t._kantongNama || "-",
-          t.keterangan || "-",
-          isIn ? fmtRp(nominal) : "-",
-          !isIn ? fmtRp(nominal) : "-"
-        ];
+        if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
+        const kKey = String(t.kantong_id ?? t._kantongNama ?? "lainnya");
+        const kSum = kantongSummary.get(kKey) || { nama: t._kantongNama || "-", masuk: 0, keluar: 0, count: 0 };
+        if (isIn) kSum.masuk += nominal; else kSum.keluar += nominal;
+        kSum.count += 1;
+        kantongSummary.set(kKey, kSum);
+        return [fmtDateFull(t.tanggal_waktu), t._kantongNama || "-", t.keterangan || "-", isIn ? fmtRp(nominal) : "-", !isIn ? fmtRp(nominal) : "-"];
       });
-
       const saldo = totalMasuk - totalKeluar;
-      const ktgLabel = estKantong.value === "all"
-        ? "Semua Kantong"
-        : (state.kantong.find((k) => String(k.id) === String(estKantong.value))?.nama || "-");
+      const ktgLabel = estKantong.value === "all" ? "Semua Kantong" : (state.kantong.find((k) => String(k.id) === String(estKantong.value))?.nama || "-");
 
       doc.setFillColor(15, 23, 42);
       doc.rect(0, 0, 210, 32, "F");
@@ -743,42 +820,51 @@
 
       doc.autoTable({
         startY: 47,
-        head: [[
-          "Tanggal & Waktu",
-          "Kantong",
-          "Keterangan",
-          { content: "Masuk", styles: { halign: "right" } },
-          { content: "Keluar", styles: { halign: "right" } }
-        ]],
+        head: [["Tanggal & Waktu", "Kantong", "Keterangan", { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }]],
         body,
         theme: "striped",
         styles: { fontSize: 8.5, cellPadding: 3 },
         headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
-        columnStyles: {
-          3: { halign: "right" },
-          4: { halign: "right" }
-        },
+        columnStyles: { 3: { halign: "right" }, 4: { halign: "right" } },
         margin: { left: 14, right: 14 }
       });
 
-      const finalY = doc.lastAutoTable.finalY + 8;
+      const summaryStartY = doc.lastAutoTable.finalY + 9;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      doc.text("Aktivitas Keluar Masuk per Kantong", 14, summaryStartY);
+
+      doc.autoTable({
+        startY: summaryStartY + 3,
+        head: [["Kantong", { content: "Trx", styles: { halign: "center" } }, { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }, { content: "Saldo Bersih", styles: { halign: "right" } }]],
+        body: Array.from(kantongSummary.values()).map((k) => [k.nama, String(k.count), fmtRp(k.masuk), fmtRp(k.keluar), fmtRp(k.masuk - k.keluar)]),
+        theme: "grid",
+        styles: { fontSize: 8.5, cellPadding: 2.8 },
+        headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: "bold" },
+        columnStyles: { 1: { halign: "center" }, 2: { halign: "right" }, 3: { halign: "right" }, 4: { halign: "right" } },
+        margin: { left: 14, right: 14 }
+      });
+
+      const finalY = doc.lastAutoTable.finalY + 7;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(100, 116, 139);
       doc.text(`Dicetak pada ${fmtDateFull(new Date().toISOString())} • Total ${rows.length} transaksi`, 14, Math.min(finalY, 287));
-
       doc.save(`FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.pdf`);
       estModal.classList.add("hidden");
     });
 
-    // ===================== EDIT KANTONG MODAL =====================
+    // ===================== EDIT / HAPUS KANTONG & DOMPET =====================
     const editKantongModal = document.getElementById("edit-kantong-modal");
     document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
     editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
 
-    function bukaEditKantong(id) {
+    function bukaEditKantong(id, label = "Kantong") {
+      openMenuId = null;
       const ktg = state.kantong.find((x) => String(x.id) === String(id));
       if (!ktg) return;
+      document.getElementById("edit-ktg-title").textContent = `Edit ${label}`;
       document.getElementById("edit-ktg-id").value = ktg.id;
       document.getElementById("edit-ktg-nama").value = ktg.nama || "";
       document.getElementById("edit-ktg-kategori").value = ktg.kategori || "";
@@ -792,13 +878,12 @@
       const nama = document.getElementById("edit-ktg-nama").value.trim();
       const kategori = document.getElementById("edit-ktg-kategori").value.trim() || "Umum";
       if (!id || !nama) return;
-
       const btn = document.getElementById("btn-save-edit-kantong");
       btn.disabled = true;
-      setStatus("Menyimpan perubahan kantong...");
+      setStatus("Menyimpan perubahan...");
       try {
         const { error } = await sb.from("kantong").update({ nama, kategori }).eq("id", id);
-        if (error) return setStatus("Gagal edit kantong: " + error.message, true);
+        if (error) return setStatus("Gagal edit: " + error.message, true);
         editKantongModal.classList.add("hidden");
         await loadAll();
       } finally {
@@ -806,28 +891,66 @@
       }
     });
 
-    async function hapusKantong(id) {
+    async function hapusKantong(id, label = "kantong") {
+      openMenuId = null;
       const ktg = state.kantong.find((x) => String(x.id) === String(id));
       const dipakai = state.transaksi.some((t) => String(t.kantong_id) === String(id));
-      if (dipakai) {
-        return setStatus(`Kantong "${ktg?.nama || ""}" masih punya transaksi. Hapus/pindahkan transaksinya dulu.`, true);
-      }
-      if (!confirm(`Hapus kantong "${ktg?.nama || ""}"?`)) return;
-      setStatus("Menghapus kantong...");
+      if (dipakai) return setStatus(`${label} "${ktg?.nama || ""}" masih punya transaksi.`, true);
+      if (!confirm(`Hapus ${label} "${ktg?.nama || ""}"?`)) return;
+      setStatus("Menghapus...");
       const { error } = await sb.from("kantong").delete().eq("id", id);
-      if (error) return setStatus("Gagal hapus kantong: " + error.message, true);
+      if (error) return setStatus("Gagal hapus: " + error.message, true);
       await loadAll();
     }
 
+    // ===================== PIUTANG CRUD =====================
+    document.getElementById("form-piutang").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("ptg-nama").value.trim();
+      const jatuh_tempo = document.getElementById("ptg-tempo").value || "";
+      const nominal = Number(document.getElementById("ptg-nominal").value);
+      const catatan = document.getElementById("ptg-catatan").value.trim();
+      if (!nama || !Number.isFinite(nominal) || nominal <= 0) return;
+
+      const item = {
+        id: String(Date.now()),
+        nama,
+        jatuh_tempo,
+        nominal,
+        catatan,
+        lunas: false,
+        created_at: new Date().toISOString()
+      };
+      const list = [item, ...state.piutang];
+      state.piutang = list;
+      saveLocalPiutang(list);
+      document.getElementById("ptg-nama").value = "";
+      document.getElementById("ptg-tempo").value = "";
+      document.getElementById("ptg-nominal").value = "";
+      document.getElementById("ptg-catatan").value = "";
+      render();
+      setStatus("Piutang tersimpan.");
+    });
+
+    function toggleLunasPiutang(id) {
+      state.piutang = state.piutang.map((p) => String(p.id) === String(id) ? { ...p, lunas: !p.lunas } : p);
+      saveLocalPiutang(state.piutang);
+      render();
+    }
+
+    function hapusPiutang(id) {
+      if (!confirm("Hapus catatan piutang ini?")) return;
+      state.piutang = state.piutang.filter((p) => String(p.id) !== String(id));
+      saveLocalPiutang(state.piutang);
+      render();
+    }
+
+    // ===================== AUTH =====================
     function showAuthAlert(msg, type = "error") {
       const el = document.getElementById("auth-alert");
       el.textContent = msg;
       el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border", "border-rose-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200");
-      el.classList.add(
-        ...(type === "success"
-          ? ["bg-emerald-50", "text-emerald-700", "border", "border-emerald-200"]
-          : ["bg-rose-50", "text-rose-700", "border", "border-rose-200"])
-      );
+      el.classList.add(...(type === "success" ? ["bg-emerald-50", "text-emerald-700", "border", "border-emerald-200"] : ["bg-rose-50", "text-rose-700", "border", "border-rose-200"]));
     }
 
     function setAuthMode(mode) {
@@ -847,19 +970,16 @@
     }
 
     function switchMenu(name) {
+      openMenuId = null;
       document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
       document.getElementById("view-" + name).classList.remove("hidden");
-
       document.querySelectorAll(".nav-btn-desktop").forEach(b => {
         const active = b.dataset.menu === name;
-        b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm transition " +
-          (active ? "font-bold bg-slate-900 text-white" : "font-semibold text-slate-600 hover:bg-slate-100");
+        b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm transition " + (active ? "font-bold bg-slate-900 text-white" : "font-semibold text-slate-600 hover:bg-slate-100");
       });
-
       document.querySelectorAll(".nav-btn-mobile").forEach(b => {
         const active = b.dataset.menu === name;
-        b.className = "nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] transition " +
-          (active ? "font-extrabold text-sky-700 bg-sky-50" : "font-semibold text-slate-500");
+        b.className = "nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] transition " + (active ? "font-extrabold text-sky-700 bg-sky-50" : "font-semibold text-slate-500");
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -867,14 +987,6 @@
     document.querySelectorAll(".nav-btn-desktop, .nav-btn-mobile").forEach(b => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
     document.getElementById("btn-refresh-desktop").addEventListener("click", () => loadAll());
     document.getElementById("btn-refresh-mobile").addEventListener("click", () => loadAll());
-
-    function bindPreview(inputId, previewId) {
-      const inp = document.getElementById(inputId);
-      const prev = document.getElementById(previewId);
-      inp.addEventListener("input", () => { prev.textContent = `Preview: ${fmtRp(inp.value)}`; });
-    }
-    bindPreview("in-nominal", "in-preview");
-    bindPreview("out-nominal", "out-preview");
 
     function bindPasswordToggle(btnId, inputId, openId, closedId) {
       document.getElementById(btnId).addEventListener("click", () => {
@@ -912,9 +1024,7 @@
       const buttons = formEmail.querySelectorAll("button");
       buttons.forEach(b => (b.disabled = true));
       try {
-        const res = mode === "signup"
-          ? await sb.auth.signUp({ email, password })
-          : await sb.auth.signInWithPassword({ email, password });
+        const res = mode === "signup" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
         if (res.error) return showAuthAlert(mode === "signup" ? `Gagal daftar: ${res.error.message}` : `Gagal masuk: ${res.error.message}`, "error");
         if (mode === "signup" && !res.data.session) return showAuthAlert("Pendaftaran berhasil! Cek inbox/spam email untuk verifikasi.", "success");
       } finally {
@@ -976,9 +1086,39 @@
         sb.from("transaksi").select("id, tanggal_waktu, tipe, kantong_id, keterangan, nominal, kantong(nama, kategori)").order("tanggal_waktu", { ascending: false }).limit(500)
       ]);
       if (resK.error || resT.error) return setStatus("Error: " + (resK.error?.message || resT.error?.message), true);
-      state = { kantong: resK.data || [], transaksi: resT.data || [] };
+      state.kantong = resK.data || [];
+      state.transaksi = resT.data || [];
+      state.piutang = loadLocalPiutang();
       render();
       setStatus(`Terhubung • ${state.transaksi.length} transaksi • ${new Date().toLocaleTimeString("id-ID")}`);
+    }
+
+    function renderCardGrid(targetId, rows, label) {
+      const el = document.getElementById(targetId);
+      if (!rows.length) {
+        el.innerHTML = `<p class="text-sm text-slate-400">Belum ada ${esc(label.toLowerCase())}.</p>`;
+        return;
+      }
+      el.innerHTML = rows.map(k => {
+        const menuKey = `${label}-${k.id}`;
+        return `
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm relative">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${esc(k.kategori)}</span>
+              <div class="relative">
+                <button type="button" aria-label="Opsi ${esc(label)}" onclick="toggleCardMenu('${esc(menuKey)}', event)"
+                  class="w-8 h-8 rounded-xl hover:bg-slate-100 text-slate-600 font-extrabold flex items-center justify-center transition">⋮</button>
+                <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-32 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20">
+                  <button type="button" onclick="bukaEditKantong('${esc(k.id)}', '${esc(label)}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Edit</button>
+                  <button type="button" onclick="hapusKantong('${esc(k.id)}', '${esc(label.toLowerCase())}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
+                </div>
+              </div>
+            </div>
+            <h3 class="font-extrabold text-lg mt-3 text-slate-900">${esc(k.nama)}</h3>
+            <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
+          </div>
+        `;
+      }).join("");
     }
 
     function render() {
@@ -1004,6 +1144,7 @@
       document.getElementById("dash-masuk").textContent = fmtRp(masuk);
       document.getElementById("dash-keluar").textContent = fmtRp(keluar);
       document.getElementById("total-saldo").textContent = fmtRp(saldo);
+      document.getElementById("dompet-total-saldo").textContent = fmtRp(saldo);
       document.getElementById("trx-count-badge").textContent = `${state.transaksi.length} transaksi`;
 
       const opts = state.kantong.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
@@ -1014,21 +1155,8 @@
       });
 
       const rows = Array.from(map.values());
-      document.getElementById("kantong-grid").innerHTML = rows.length
-        ? rows.map(k => `
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
-            <div>
-              <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${esc(k.kategori)}</span>
-              <h3 class="font-extrabold text-lg mt-3 text-slate-900">${esc(k.nama)}</h3>
-              <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
-            </div>
-            <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
-              <button type="button" onclick="bukaEditKantong('${esc(k.id)}')" class="flex-1 text-xs font-bold bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 py-2 rounded-xl transition">Edit</button>
-              <button type="button" onclick="hapusKantong('${esc(k.id)}')" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2 rounded-xl transition">Hapus</button>
-            </div>
-          </div>
-        `).join("")
-        : `<p class="text-sm text-slate-400">Belum ada kantong.</p>`;
+      renderCardGrid("kantong-grid", rows, "Kantong");
+      renderCardGrid("dompet-grid", rows, "Dompet");
 
       document.getElementById("total-mobile-list").innerHTML = rows.map(k => `
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between">
@@ -1085,32 +1213,27 @@
             `;
           }).join("")
         : `<tr><td colspan="6" class="py-8 px-5 text-center text-slate-400">Belum ada transaksi tercatat.</td></tr>`;
-    }
 
-    async function simpanTransaksi(e, tipe) {
-      e.preventDefault();
-      const isIn = tipe === "Pemasukan";
-      const kantong_id = document.getElementById(isIn ? "in-kantong" : "out-kantong").value;
-      const nominal = Number(document.getElementById(isIn ? "in-nominal" : "out-nominal").value);
-      if (!kantong_id) return setStatus("Buat kantong terlebih dahulu.", true);
-      if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
-
-      setStatus("Menyimpan...");
-      const { error } = await sb.from("transaksi").insert({
-        tipe,
-        tanggal_waktu: new Date(document.getElementById(isIn ? "in-tgl" : "out-tgl").value).toISOString(),
-        kantong_id,
-        keterangan: document.getElementById(isIn ? "in-ket" : "out-ket").value.trim(),
-        nominal
-      });
-      if (error) return setStatus("Gagal simpan: " + error.message, true);
-
-      document.getElementById(isIn ? "in-ket" : "out-ket").value = "";
-      document.getElementById(isIn ? "in-nominal" : "out-nominal").value = "";
-      document.getElementById(isIn ? "in-tgl" : "out-tgl").value = toLocalInput();
-      document.getElementById(isIn ? "in-preview" : "out-preview").textContent = "Preview: Rp 0";
-      await loadAll();
-      switchMenu("dashboard");
+      const sisaPiutang = state.piutang.filter(p => !p.lunas).reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+      document.getElementById("piutang-total-aktif").textContent = fmtRp(sisaPiutang);
+      document.getElementById("piutang-list").innerHTML = state.piutang.length
+        ? state.piutang.map(p => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="font-extrabold text-sm text-slate-900 ${p.lunas ? "line-through text-slate-400" : ""}">${esc(p.nama)}</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.lunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${p.lunas ? "Lunas" : "Belum Lunas"}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(p.catatan || "-")}${p.jatuh_tempo ? ` • Tempo: ${esc(p.jatuh_tempo)}` : ""}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <p class="font-extrabold text-sm tabular-nums text-slate-900 mr-1">${fmtRp(p.nominal)}</p>
+              <button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl ${p.lunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${p.lunas ? "Batal" : "Tandai Lunas"}</button>
+              <button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="bg-white p-6 rounded-2xl border border-slate-200/80 text-center text-xs text-slate-400">Belum ada catatan piutang.</div>`;
     }
 
     async function hapusTransaksi(id) {
@@ -1121,18 +1244,25 @@
       await loadAll();
     }
 
-    document.getElementById("form-pemasukan").addEventListener("submit", (e) => simpanTransaksi(e, "Pemasukan"));
-    document.getElementById("form-pengeluaran").addEventListener("submit", (e) => simpanTransaksi(e, "Pengeluaran"));
-    document.getElementById("form-kantong").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nama = document.getElementById("ktg-nama").value.trim();
-      const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
-      setStatus("Menambah kantong...");
+    async function tambahKantongAtauDompet(namaInputId, kategoriInputId) {
+      const nama = document.getElementById(namaInputId).value.trim();
+      const kategori = document.getElementById(kategoriInputId).value.trim() || "Umum";
+      if (!nama) return;
+      setStatus("Menambah...");
       const { error } = await sb.from("kantong").insert({ nama, kategori });
-      if (error) return setStatus("Gagal tambah kantong: " + error.message, true);
-      document.getElementById("ktg-nama").value = "";
-      document.getElementById("ktg-kategori").value = "";
+      if (error) return setStatus("Gagal tambah: " + error.message, true);
+      document.getElementById(namaInputId).value = "";
+      document.getElementById(kategoriInputId).value = "";
       await loadAll();
+    }
+
+    document.getElementById("form-kantong").addEventListener("submit", (e) => {
+      e.preventDefault();
+      tambahKantongAtauDompet("ktg-nama", "ktg-kategori");
+    });
+    document.getElementById("form-dompet").addEventListener("submit", (e) => {
+      e.preventDefault();
+      tambahKantongAtauDompet("dmp-nama", "dmp-kategori");
     });
 
     async function applySession(session) {
@@ -1161,9 +1291,6 @@
       }
       hideSplash();
     }
-
-    document.getElementById("in-tgl").value = toLocalInput();
-    document.getElementById("out-tgl").value = toLocalInput();
 
     sb.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") isPasswordRecovery = true;
