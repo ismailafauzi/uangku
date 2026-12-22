@@ -104,15 +104,35 @@
 
   <!-- ===================== MUTASI KANTONG / DOMPET MODAL ===================== -->
   <div id="mutasi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+    <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <p id="mutasi-badge" class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Kantong</p>
           <h3 id="mutasi-title" class="text-lg font-extrabold text-slate-900">Mutasi</h3>
-          <p id="mutasi-saldo" class="text-sm font-extrabold text-slate-700 tabular-nums mt-0.5">Rp 0</p>
+          <p id="mutasi-saldo" class="text-base font-extrabold text-slate-800 tabular-nums mt-0.5">Rp 0</p>
         </div>
         <button type="button" id="btn-close-mutasi" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="mutasi-btn-masuk" onclick="setMutasiFormTipe('Pemasukan')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">+ Pemasukan</button>
+        <button type="button" id="mutasi-btn-keluar" onclick="setMutasiFormTipe('Pengeluaran')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">− Pengeluaran</button>
+      </div>
+
+      <form id="form-mutasi-trx" class="hidden space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+        <input id="mutasi-trx-tipe" type="hidden" value="Pemasukan" />
+        <div class="flex items-center justify-between">
+          <p id="mutasi-form-label" class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">Catat Pemasukan</p>
+          <button type="button" onclick="document.getElementById('form-mutasi-trx').classList.add('hidden')" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">Sembunyikan</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="mutasi-trx-tgl" type="datetime-local" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-sky-500" />
+          <input id="mutasi-trx-nominal" type="text" inputmode="numeric" required placeholder="Nominal (mis. 50.000)" class="rupiah-input w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold tabular-nums outline-none focus:border-sky-500" />
+        </div>
+        <input id="mutasi-trx-ket" required placeholder="Keterangan (mis. Gaji / Kopi)" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
+        <button id="mutasi-trx-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition">Simpan Pemasukan</button>
+      </form>
+
       <div id="mutasi-list" class="space-y-2"></div>
     </div>
   </div>
@@ -483,7 +503,7 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Klik kartu untuk lihat mutasi</p>
+            <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Klik kartu untuk mutasi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
@@ -543,7 +563,7 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Dompet</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Klik kartu untuk lihat mutasi</p>
+            <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Klik kartu untuk mutasi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openEstModal('dompet')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
@@ -680,6 +700,8 @@
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const enc = (s) => encodeURIComponent(String(s ?? ""));
+    const dec = (s) => decodeURIComponent(String(s ?? ""));
 
     document.addEventListener("input", (e) => {
       if (e.target && e.target.classList && e.target.classList.contains("rupiah-input")) {
@@ -704,8 +726,11 @@
     let emailActionMode = "signin";
     let openMenuId = null;
     let hideHeroNumbers = false;
+    let activeMutasi = { bucket: "kantong", id: "" };
 
     const storageKey = (name) => `fulusy_${name}_${currentUser?.id || "guest"}`;
+    const deletedKey = (bucket) => `fulusy_deleted_${bucket}_${currentUser?.id || "guest"}`;
+
     function loadLocal(name) {
       try {
         const parsed = JSON.parse(localStorage.getItem(storageKey(name)) || "[]");
@@ -715,13 +740,72 @@
     function saveLocal(name, list) {
       try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
     }
+    function loadDeletedIds(bucket) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(deletedKey(bucket)) || "[]");
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+      } catch { return []; }
+    }
+    function markDeletedId(bucket, id) {
+      const ids = Array.from(new Set([...loadDeletedIds(bucket), String(id)]));
+      try { localStorage.setItem(deletedKey(bucket), JSON.stringify(ids)); } catch {}
+    }
+    function unmarkDeletedId(bucket, id) {
+      const ids = loadDeletedIds(bucket).filter((x) => String(x) !== String(id));
+      try { localStorage.setItem(deletedKey(bucket), JSON.stringify(ids)); } catch {}
+    }
 
-    // ===================== MUTASI MODAL =====================
+    // ===================== MUTASI MODAL + PEMASUKAN / PENGELUARAN =====================
     const mutasiModal = document.getElementById("mutasi-modal");
     document.getElementById("btn-close-mutasi").addEventListener("click", () => mutasiModal.classList.add("hidden"));
     mutasiModal.addEventListener("click", (e) => { if (e.target === mutasiModal) mutasiModal.classList.add("hidden"); });
 
-    function openMutasiModal(bucket, id) {
+    function setMutasiFormTipe(tipe) {
+      const isIn = tipe === "Pemasukan";
+      document.getElementById("mutasi-trx-tipe").value = tipe;
+      document.getElementById("mutasi-form-label").textContent = isIn ? "Catat Pemasukan" : "Catat Pengeluaran";
+      document.getElementById("mutasi-form-label").className = isIn
+        ? "text-xs font-extrabold text-emerald-700 uppercase tracking-wider"
+        : "text-xs font-extrabold text-rose-700 uppercase tracking-wider";
+      document.getElementById("mutasi-trx-tgl").value = toLocalInput();
+      document.getElementById("mutasi-trx-ket").value = "";
+      document.getElementById("mutasi-trx-nominal").value = "";
+      const sub = document.getElementById("mutasi-trx-submit");
+      sub.textContent = isIn ? "Simpan Pemasukan" : "Simpan Pengeluaran";
+      sub.className = isIn
+        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition"
+        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
+      document.getElementById("form-mutasi-trx").classList.remove("hidden");
+      document.getElementById("mutasi-trx-nominal").focus();
+    }
+
+    document.getElementById("form-mutasi-trx").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const bucket = activeMutasi.bucket === "dompet" ? "dompet" : "kantong";
+      const kantong_id = activeMutasi.id;
+      const tipe = document.getElementById("mutasi-trx-tipe").value;
+      const nominal = parseNominal(document.getElementById("mutasi-trx-nominal").value);
+      const keterangan = document.getElementById("mutasi-trx-ket").value.trim();
+      const tanggal_waktu = new Date(document.getElementById("mutasi-trx-tgl").value).toISOString();
+      if (!kantong_id || nominal <= 0) return;
+
+      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
+      state.transaksi = [newTrx, ...state.transaksi];
+      saveLocal("transaksi", state.transaksi);
+
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
+      if (bucket === "kantong" && isUuid) {
+        await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
+      }
+
+      document.getElementById("form-mutasi-trx").classList.add("hidden");
+      render();
+      openMutasiModal(bucket, kantong_id, true);
+      setStatus(`${tipe} tersimpan.`);
+    });
+
+    function openMutasiModal(bucket, id, keepFormClosed = false) {
+      activeMutasi = { bucket, id: String(id) };
       const list = state[bucket] || [];
       const item = list.find((x) => String(x.id) === String(id));
       if (!item) return;
@@ -740,6 +824,10 @@
       document.getElementById("mutasi-badge").textContent = bucket === "dompet" ? "Mutasi Dompet" : "Mutasi Kantong";
       document.getElementById("mutasi-title").textContent = item.nama || "-";
       document.getElementById("mutasi-saldo").textContent = `Saldo: ${fmtRp(saldo)}`;
+
+      if (!keepFormClosed) {
+        document.getElementById("form-mutasi-trx").classList.add("hidden");
+      }
 
       const listEl = document.getElementById("mutasi-list");
       listEl.innerHTML = rows.length
@@ -878,9 +966,9 @@
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-    function toggleCardMenu(id, ev) {
-      if (ev) ev.stopPropagation();
-      openMenuId = openMenuId === id ? null : id;
+    function toggleCardMenu(menuKey, ev) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      openMenuId = openMenuId === menuKey ? null : menuKey;
       document.querySelectorAll(".card-kebab-menu").forEach((el) => {
         el.classList.toggle("hidden", el.dataset.menuId !== openMenuId);
       });
@@ -909,7 +997,8 @@
       rail.scrollBy({ left: dir * 320, behavior: "smooth" });
     }
 
-    function moveBucketItem(bucket, id, delta) {
+    function moveBucketItem(bucket, encodedId, delta) {
+      const id = dec(encodedId);
       openMenuId = null;
       const list = [...state[bucket]];
       const idx = list.findIndex((x) => String(x.id) === String(id));
@@ -965,13 +1054,12 @@
       if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
 
       const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
-      const localTrx = loadLocal("transaksi");
-      localTrx.unshift(newTrx);
+      const localTrx = [newTrx, ...loadLocal("transaksi")];
       saveLocal("transaksi", localTrx);
       state.transaksi = localTrx;
 
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
-      if (isUuid) {
+      if (bucket === "kantong" && isUuid) {
         await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
       }
 
@@ -1124,8 +1212,10 @@
     document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
     editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
 
-    function bukaEditKantong(id, bucket) {
+    function bukaEditKantong(encodedId, bucket) {
+      const id = dec(encodedId);
       openMenuId = null;
+      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
       const list = state[bucket] || [];
       const item = list.find((x) => String(x.id) === String(id));
       if (!item) return;
@@ -1158,12 +1248,15 @@
       setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} diperbarui.`);
     });
 
-    async function hapusKantong(id, bucket) {
+    async function hapusKantong(encodedId, bucket) {
+      const id = dec(encodedId);
       openMenuId = null;
+      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
       const list = state[bucket] || [];
       const item = list.find((x) => String(x.id) === String(id));
       if (!confirm(`Hapus ${bucket} "${item?.nama || ""}"?`)) return;
 
+      markDeletedId(bucket, id);
       state[bucket] = list.filter((x) => String(x.id) !== String(id));
       saveLocal(bucket, state[bucket]);
 
@@ -1317,8 +1410,11 @@
       if (!currentUser) return;
       setStatus("Menyinkronkan...");
 
-      let ktgLocal = loadLocal("kantong");
-      let dmpLocal = loadLocal("dompet");
+      const deletedKtg = new Set(loadDeletedIds("kantong"));
+      const deletedDmp = new Set(loadDeletedIds("dompet"));
+
+      let ktgLocal = loadLocal("kantong").filter((x) => !deletedKtg.has(String(x.id)));
+      let dmpLocal = loadLocal("dompet").filter((x) => !deletedDmp.has(String(x.id)));
       let trxLocal = loadLocal("transaksi");
 
       const [resK, resT] = await Promise.all([
@@ -1328,10 +1424,10 @@
 
       if (!resK.error && !resT.error) {
         if (!ktgLocal.length && (resK.data || []).length) {
-          ktgLocal = resK.data;
+          ktgLocal = (resK.data || []).filter((x) => !deletedKtg.has(String(x.id)));
           saveLocal("kantong", ktgLocal);
         }
-        if (!dmpLocal.length) {
+        if (!dmpLocal.length && !deletedDmp.has("dompet_tunai")) {
           dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
           saveLocal("dompet", dmpLocal);
         }
@@ -1341,11 +1437,11 @@
         }
       }
 
-      if (!ktgLocal.length) {
+      if (!ktgLocal.length && !deletedKtg.has("kantong_gaji")) {
         ktgLocal = [{ id: "kantong_gaji", nama: "Gaji", kategori: "Penghasilan" }];
         saveLocal("kantong", ktgLocal);
       }
-      if (!dmpLocal.length) {
+      if (!dmpLocal.length && !deletedDmp.has("dompet_tunai")) {
         dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
         saveLocal("dompet", dmpLocal);
       }
@@ -1372,6 +1468,7 @@
 
       el.innerHTML = rowsWithSaldo.map((k, idx) => {
         const menuKey = `${bucket}-${k.id}`;
+        const eid = enc(k.id);
         const canLeft = idx > 0;
         const canRight = idx < rowsWithSaldo.length - 1;
         return `
@@ -1388,12 +1485,12 @@
                 <button type="button" aria-label="Opsi" onclick="toggleCardMenu('${esc(menuKey)}', event)"
                   class="w-8 h-8 rounded-xl font-extrabold flex items-center justify-center transition ${isWondr ? "hover:bg-white/15 text-white" : "hover:bg-slate-100 text-slate-600"}">⋮</button>
                 <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20 text-slate-800">
-                  <button type="button" onclick="bukaEditKantong('${esc(k.id)}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold hover:bg-sky-50 hover:text-sky-700">Edit</button>
+                  <button type="button" onclick="bukaEditKantong('${eid}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold hover:bg-sky-50 hover:text-sky-700">Edit</button>
                   <div class="flex items-center justify-between px-2 py-1 border-y border-slate-100">
-                    <button type="button" ${canLeft ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${esc(k.id)}',-1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">← Kiri</button>
-                    <button type="button" ${canRight ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${esc(k.id)}',1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">Kanan →</button>
+                    <button type="button" ${canLeft ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',-1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">← Kiri</button>
+                    <button type="button" ${canRight ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">Kanan →</button>
                   </div>
-                  <button type="button" onclick="hapusKantong('${esc(k.id)}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
+                  <button type="button" onclick="hapusKantong('${eid}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
                 </div>
               </div>
             </div>
@@ -1436,19 +1533,20 @@
         const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
         const targetMap = bucket === "dompet" ? dmpMap : ktgMap;
         const key = String(t.kantong_id);
-        const row = targetMap.get(key) || { id: key, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", bucket, masuk: 0, keluar: 0, saldo: 0 };
-        if (isIn) {
-          row.masuk += nominal;
-          row.saldo += nominal;
-          if (bucket === "kantong") masukKantong += nominal;
-        } else {
-          row.keluar += nominal;
-          row.saldo -= nominal;
-          if (bucket === "kantong") keluarKantong += nominal;
+        const row = targetMap.get(key);
+        if (row) {
+          if (isIn) {
+            row.masuk += nominal;
+            row.saldo += nominal;
+            if (bucket === "kantong") masukKantong += nominal;
+          } else {
+            row.keluar += nominal;
+            row.saldo -= nominal;
+            if (bucket === "kantong") keluarKantong += nominal;
+          }
+          t._kantongNama = row.nama;
+          t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong";
         }
-        targetMap.set(key, row);
-        t._kantongNama = row.nama;
-        t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong";
       });
 
       const ktgRows = Array.from(ktgMap.values());
@@ -1505,7 +1603,9 @@
       const nama = document.getElementById("ktg-nama").value.trim();
       const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
       if (!nama) return;
-      const item = { id: `ktg_${Date.now()}`, nama, kategori };
+      const id = `ktg_${Date.now()}`;
+      unmarkDeletedId("kantong", id);
+      const item = { id, nama, kategori };
       state.kantong = [...state.kantong, item];
       saveLocal("kantong", state.kantong);
       await sb.from("kantong").insert({ nama, kategori }).catch(() => {});
@@ -1521,7 +1621,9 @@
       const nama = document.getElementById("dmp-nama").value.trim();
       const kategori = document.getElementById("dmp-kategori").value.trim() || "Umum";
       if (!nama) return;
-      const item = { id: `dmp_${Date.now()}`, nama, kategori };
+      const id = `dmp_${Date.now()}`;
+      unmarkDeletedId("dompet", id);
+      const item = { id, nama, kategori };
       state.dompet = [...state.dompet, item];
       saveLocal("dompet", state.dompet);
       document.getElementById("dmp-nama").value = "";
