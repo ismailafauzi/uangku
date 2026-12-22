@@ -102,6 +102,21 @@
     </div>
   </div>
 
+  <!-- ===================== MUTASI KANTONG / DOMPET MODAL ===================== -->
+  <div id="mutasi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="mutasi-badge" class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Kantong</p>
+          <h3 id="mutasi-title" class="text-lg font-extrabold text-slate-900">Mutasi</h3>
+          <p id="mutasi-saldo" class="text-sm font-extrabold text-slate-700 tabular-nums mt-0.5">Rp 0</p>
+        </div>
+        <button type="button" id="btn-close-mutasi" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
+      </div>
+      <div id="mutasi-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <!-- ===================== REIMBURSE MODAL ===================== -->
   <div id="reimburse-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
@@ -400,7 +415,6 @@
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
         <button type="button" class="btn-install-pwa hidden text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
-        <button id="btn-refresh-mobile" type="button" aria-label="Sinkronkan" class="w-9 h-9 flex items-center justify-center text-sm font-bold bg-slate-100 text-slate-700 rounded-xl">↻</button>
         <button type="button" class="btn-logout text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl">Keluar</button>
       </div>
     </header>
@@ -469,9 +483,9 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Drag atau pakai panah untuk pindah kotak</p>
+            <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Klik kartu untuk lihat mutasi</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
               <span>E-Statement</span>
@@ -480,6 +494,10 @@
               <button type="button" id="ktg-mode-wondr" onclick="setBucketViewMode('kantong', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
               <button type="button" id="ktg-mode-grid" onclick="setBucketViewMode('kantong', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
               <button type="button" id="ktg-btn-add" onclick="toggleAddForm('kantong')" aria-label="Tambah Kantong" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Kantong</p>
+              <p id="kantong-total-saldo" class="text-sm font-extrabold text-slate-900 tabular-nums">Rp 0</p>
             </div>
           </div>
         </div>
@@ -502,11 +520,7 @@
       <section id="view-total" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Ringkasan akumulasi Dompet, Kantong, dan selisihnya</p>
-        </div>
-        <div class="fulusy-hero text-white p-6 sm:p-7 rounded-[28px] shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-widest text-sky-200">Akumulasi Seluruh Kantong & Dompet</p>
-          <p id="total-saldo" class="text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums">Rp 0</p>
+          <p class="text-xs sm:text-sm text-slate-500">Ringkasan Dompet, Kantong, dan selisihnya</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
@@ -529,7 +543,7 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Dompet</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Drag atau pakai panah untuk pindah kotak</p>
+            <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Klik kartu untuk lihat mutasi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openEstModal('dompet')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
@@ -625,7 +639,7 @@
         <span>Kantong</span>
       </button>
       <button data-menu="total" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.21 0-4 1.34-4 3s1.79 3 4 3 4 1.34 4 3-1.79 3-4 3m0-13v2m0 12v2"/></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-5 9 5-9 5-9-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5l9 5 9-5"/></svg>
         <span>Total</span>
       </button>
       <button data-menu="dompet" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
@@ -700,6 +714,50 @@
     }
     function saveLocal(name, list) {
       try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
+    }
+
+    // ===================== MUTASI MODAL =====================
+    const mutasiModal = document.getElementById("mutasi-modal");
+    document.getElementById("btn-close-mutasi").addEventListener("click", () => mutasiModal.classList.add("hidden"));
+    mutasiModal.addEventListener("click", (e) => { if (e.target === mutasiModal) mutasiModal.classList.add("hidden"); });
+
+    function openMutasiModal(bucket, id) {
+      const list = state[bucket] || [];
+      const item = list.find((x) => String(x.id) === String(id));
+      if (!item) return;
+
+      const rows = state.transaksi.filter((t) => {
+        const tBucket = t.bucket === "dompet" ? "dompet" : "kantong";
+        return tBucket === bucket && String(t.kantong_id) === String(id);
+      });
+
+      let saldo = 0;
+      rows.forEach((t) => {
+        const nom = Number(t.nominal) || 0;
+        saldo += String(t.tipe).toLowerCase() === "pemasukan" ? nom : -nom;
+      });
+
+      document.getElementById("mutasi-badge").textContent = bucket === "dompet" ? "Mutasi Dompet" : "Mutasi Kantong";
+      document.getElementById("mutasi-title").textContent = item.nama || "-";
+      document.getElementById("mutasi-saldo").textContent = `Saldo: ${fmtRp(saldo)}`;
+
+      const listEl = document.getElementById("mutasi-list");
+      listEl.innerHTML = rows.length
+        ? rows.map((t) => {
+          const isIn = String(t.tipe).toLowerCase() === "pemasukan";
+          return `
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
+                <p class="text-[11px] text-slate-500">${esc(fmtDateFull(t.tanggal_waktu))}</p>
+              </div>
+              <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
+            </div>
+          `;
+        }).join("")
+        : `<p class="text-xs text-slate-400 text-center py-6">Belum ada mutasi transaksi.</p>`;
+
+      mutasiModal.classList.remove("hidden");
     }
 
     function toggleHeroPrivacy() {
@@ -1186,7 +1244,6 @@
 
     document.querySelectorAll(".nav-btn-desktop, .nav-btn-mobile").forEach(b => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
     document.getElementById("btn-refresh-desktop").addEventListener("click", () => loadAll());
-    document.getElementById("btn-refresh-mobile").addEventListener("click", () => loadAll());
 
     function bindPasswordToggle(btnId, inputId, openId, closedId) {
       document.getElementById(btnId).addEventListener("click", () => {
@@ -1319,14 +1376,15 @@
         const canRight = idx < rowsWithSaldo.length - 1;
         return `
           <div draggable="true"
+            onclick="openMutasiModal('${bucket}','${esc(k.id)}')"
             ondragstart="dragInfo={bucket:'${bucket}',id:'${esc(k.id)}'}"
             ondragover="event.preventDefault(); this.classList.add('drag-over')"
             ondragleave="this.classList.remove('drag-over')"
             ondrop="this.classList.remove('drag-over'); handleDropBucket('${bucket}','${esc(k.id)}')"
-            class="${isWondr ? "wondr-card p-6 rounded-[28px] shadow-lg" : "bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm text-slate-900"} relative transition select-none">
+            class="${isWondr ? "wondr-card p-6 rounded-[28px] shadow-lg" : "bg-white p-5 rounded-3xl border border-slate-200/80 hover:border-sky-300 shadow-sm text-slate-900"} relative transition select-none cursor-pointer">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold px-3 py-1 rounded-full ${isWondr ? "bg-white/15 text-sky-100" : "bg-sky-50 text-sky-700"}">${esc(k.kategori)}</span>
-              <div class="relative">
+              <div class="relative" onclick="event.stopPropagation()">
                 <button type="button" aria-label="Opsi" onclick="toggleCardMenu('${esc(menuKey)}', event)"
                   class="w-8 h-8 rounded-xl font-extrabold flex items-center justify-center transition ${isWondr ? "hover:bg-white/15 text-white" : "hover:bg-slate-100 text-slate-600"}">⋮</button>
                 <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20 text-slate-800">
@@ -1398,7 +1456,6 @@
       const ktgSaldo = ktgRows.reduce((a, r) => a + r.saldo, 0);
       const dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
       const selisih = dmpSaldo - ktgSaldo;
-      const totalSaldo = ktgSaldo + dmpSaldo;
 
       const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
@@ -1408,11 +1465,11 @@
       document.getElementById("dash-masuk").textContent = hideHeroNumbers ? mask : fmtRp(masukKantong);
       document.getElementById("dash-keluar").textContent = hideHeroNumbers ? mask : fmtRp(keluarKantong);
 
-      document.getElementById("total-saldo").textContent = fmtRp(totalSaldo);
+      document.getElementById("kantong-total-saldo").textContent = fmtRp(ktgSaldo);
+      document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
       document.getElementById("total-dompet-card").textContent = fmtRp(dmpSaldo);
       document.getElementById("total-kantong-card").textContent = fmtRp(ktgSaldo);
       document.getElementById("total-selisih-card").textContent = fmtRp(selisih);
-      document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
 
       renderBucketCards("kantong", ktgRows);
       renderBucketCards("dompet", dmpRows);
