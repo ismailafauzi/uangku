@@ -19,9 +19,14 @@
           <h1 class="font-bold text-lg text-slate-900">DompetKu</h1>
           <p class="text-xs text-slate-400">Single HTML • Supabase</p>
         </div>
-        <button id="btn-install" class="hidden text-xs bg-blue-600 text-white px-2.5 py-1.5 rounded-lg font-medium">
-          Install
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-refresh" type="button" class="text-xs border border-slate-300 text-slate-700 px-2.5 py-1.5 rounded-lg font-medium hover:bg-slate-50">
+            Sync
+          </button>
+          <button id="btn-install" type="button" class="hidden text-xs bg-blue-600 text-white px-2.5 py-1.5 rounded-lg font-medium">
+            Install
+          </button>
+        </div>
       </div>
       <nav class="flex md:flex-col gap-1.5 overflow-x-auto">
         <button data-menu="dashboard" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-medium text-left whitespace-nowrap bg-blue-600 text-white">Dashboard</button>
@@ -33,7 +38,9 @@
     </aside>
 
     <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full space-y-6">
-      <div id="status-bar" class="text-xs text-slate-500">Menyiapkan koneksi...</div>
+      <div id="status-bar" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
+        Menyiapkan koneksi...
+      </div>
 
       <!-- DASHBOARD -->
       <section id="view-dashboard" class="view space-y-6">
@@ -43,22 +50,22 @@
             <p class="text-sm text-slate-500">Ringkasan masuk dan keluar uang pribadi</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="switchMenu('pemasukan')" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Pemasukan</button>
-            <button onclick="switchMenu('pengeluaran')" class="bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-medium">- Pengeluaran</button>
+            <button type="button" onclick="switchMenu('pemasukan')" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Pemasukan</button>
+            <button type="button" onclick="switchMenu('pengeluaran')" class="bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-medium">- Pengeluaran</button>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-slate-200">
             <p class="text-xs text-slate-400 uppercase font-semibold">Total Saldo</p>
-            <p id="dash-saldo" class="text-2xl font-bold mt-1">Rp 0</p>
+            <p id="dash-saldo" class="text-2xl font-bold mt-1 tabular-nums">Rp 0</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-slate-200">
             <p class="text-xs text-emerald-600 uppercase font-semibold">Total Pemasukan</p>
-            <p id="dash-masuk" class="text-2xl font-bold text-emerald-600 mt-1">Rp 0</p>
+            <p id="dash-masuk" class="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">Rp 0</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-slate-200">
             <p class="text-xs text-rose-600 uppercase font-semibold">Total Pengeluaran</p>
-            <p id="dash-keluar" class="text-2xl font-bold text-rose-600 mt-1">Rp 0</p>
+            <p id="dash-keluar" class="text-2xl font-bold text-rose-600 mt-1 tabular-nums">Rp 0</p>
           </div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
@@ -94,7 +101,7 @@
         <h2 class="text-2xl font-bold">Total Uang</h2>
         <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-6 rounded-2xl">
           <p class="text-sm opacity-80">Akumulasi Seluruh Kantong</p>
-          <p id="total-saldo" class="text-3xl font-bold mt-1">Rp 0</p>
+          <p id="total-saldo" class="text-3xl font-bold mt-1 tabular-nums">Rp 0</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-sm text-left">
@@ -119,7 +126,10 @@
           <input id="in-tgl" type="datetime-local" required class="border rounded-lg px-3 py-2 text-sm" />
           <select id="in-kantong" required class="kantong-select border rounded-lg px-3 py-2 text-sm bg-white"></select>
           <input id="in-ket" required placeholder="Keterangan pemasukan" class="border rounded-lg px-3 py-2 text-sm" />
-          <input id="in-nominal" type="number" min="1" required placeholder="Nominal (Rp)" class="border rounded-lg px-3 py-2 text-sm" />
+          <div>
+            <input id="in-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border rounded-lg px-3 py-2 text-sm" />
+            <p id="in-preview" class="text-xs text-emerald-700 mt-1 font-medium">Preview: Rp 0</p>
+          </div>
           <button class="md:col-span-2 bg-emerald-600 text-white py-2.5 rounded-lg text-sm font-medium">Simpan Pemasukan</button>
         </form>
       </section>
@@ -131,7 +141,10 @@
           <input id="out-tgl" type="datetime-local" required class="border rounded-lg px-3 py-2 text-sm" />
           <select id="out-kantong" required class="kantong-select border rounded-lg px-3 py-2 text-sm bg-white"></select>
           <input id="out-ket" required placeholder="Keterangan pengeluaran" class="border rounded-lg px-3 py-2 text-sm" />
-          <input id="out-nominal" type="number" min="1" required placeholder="Nominal (Rp)" class="border rounded-lg px-3 py-2 text-sm" />
+          <div>
+            <input id="out-nominal" type="number" min="1" step="1" required placeholder="Nominal (Rp)" class="w-full border rounded-lg px-3 py-2 text-sm" />
+            <p id="out-preview" class="text-xs text-rose-700 mt-1 font-medium">Preview: Rp 0</p>
+          </div>
           <button class="md:col-span-2 bg-rose-600 text-white py-2.5 rounded-lg text-sm font-medium">Simpan Pengeluaran</button>
         </form>
       </section>
@@ -142,13 +155,16 @@
     const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaXBubmhnYnp3YXRkemJkbGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMjc3NDIsImV4cCI6MjEwMzkwMzc0Mn0.TviHZ5O25ZSif9DawhcywKD9c3d4bv3yGnLPGk6iMAU";
 
-    const fmtRp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n || 0);
+    const fmtRp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
     const toLocalInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    const fmtDate = (iso) => {
+      const dt = new Date(iso);
+      return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID");
+    };
 
     let state = { kantong: [], transaksi: [] };
     let deferredPrompt = null;
 
-    // Setup PWA manifest & service worker tanpa file tambahan
     (function setupPWA() {
       const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#2563eb"/><text x="64" y="82" font-size="60" text-anchor="middle" fill="#fff" font-family="sans-serif">Rp</text></svg>`);
       const manifest = {
@@ -165,7 +181,7 @@
 
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "dompetku-single-v2";
+          const CACHE = "dompetku-single-v3";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("/rest/v1/")) return;
@@ -195,6 +211,17 @@
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
+    document.getElementById("btn-refresh").addEventListener("click", () => loadAll());
+
+    function bindPreview(inputId, previewId, label) {
+      const inp = document.getElementById(inputId);
+      const prev = document.getElementById(previewId);
+      const update = () => { prev.textContent = `${label}: ${fmtRp(inp.value)}`; };
+      inp.addEventListener("input", update);
+      update();
+    }
+    bindPreview("in-nominal", "in-preview", "Preview");
+    bindPreview("out-nominal", "out-preview", "Preview");
 
     async function sbFetch(path, options = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -211,7 +238,13 @@
       return text ? JSON.parse(text) : null;
     }
 
-    function setStatus(msg) { document.getElementById("status-bar").textContent = msg; }
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("status-bar");
+      el.textContent = msg;
+      el.className = isError
+        ? "rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700 font-medium"
+        : "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600";
+    }
 
     async function loadAll() {
       setStatus("Memuat data dari Supabase...");
@@ -222,9 +255,9 @@
         ]);
         state = { kantong: kantong || [], transaksi: transaksi || [] };
         render();
-        setStatus(`Terhubung • ${state.transaksi.length} transaksi`);
+        setStatus(`Terhubung • ${state.transaksi.length} transaksi • Terakhir sync ${new Date().toLocaleTimeString("id-ID")}`);
       } catch (err) {
-        setStatus("Cek konfigurasi SUPABASE_URL / ANON_KEY atau RLS: " + err.message);
+        setStatus("Error koneksi/RLS: " + err.message, true);
       }
     }
 
@@ -234,9 +267,17 @@
       state.kantong.forEach(k => map.set(k.id, { ...k, masuk: 0, keluar: 0, saldo: 0 }));
 
       state.transaksi.forEach(t => {
+        const nominal = Number(t.nominal) || 0;
         const row = map.get(t.kantong_id) || { id: t.kantong_id, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", masuk: 0, keluar: 0, saldo: 0 };
-        if (t.tipe === "Pemasukan") { masuk += Number(t.nominal); row.masuk += Number(t.nominal); row.saldo += Number(t.nominal); }
-        else { keluar += Number(t.nominal); row.keluar += Number(t.nominal); row.saldo -= Number(t.nominal); }
+        if (String(t.tipe).toLowerCase() === "pemasukan") {
+          masuk += nominal;
+          row.masuk += nominal;
+          row.saldo += nominal;
+        } else {
+          keluar += nominal;
+          row.keluar += nominal;
+          row.saldo -= nominal;
+        }
         map.set(t.kantong_id, row);
       });
 
@@ -258,7 +299,7 @@
         <div class="bg-white p-5 rounded-2xl border border-slate-200">
           <span class="text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full">${k.kategori}</span>
           <h3 class="font-bold text-lg mt-3">${k.nama}</h3>
-          <p class="text-xl font-bold mt-2">${fmtRp(k.saldo)}</p>
+          <p class="text-xl font-bold mt-2 tabular-nums">${fmtRp(k.saldo)}</p>
         </div>
       `).join("");
 
@@ -266,33 +307,44 @@
         <tr>
           <td class="py-3 px-4 font-medium">${k.nama}</td>
           <td class="py-3 px-4 text-slate-500">${k.kategori}</td>
-          <td class="py-3 px-4 text-right text-emerald-600">${fmtRp(k.masuk)}</td>
-          <td class="py-3 px-4 text-right text-rose-600">${fmtRp(k.keluar)}</td>
-          <td class="py-3 px-4 text-right font-bold">${fmtRp(k.saldo)}</td>
+          <td class="py-3 px-4 text-right text-emerald-600 tabular-nums">${fmtRp(k.masuk)}</td>
+          <td class="py-3 px-4 text-right text-rose-600 tabular-nums">${fmtRp(k.keluar)}</td>
+          <td class="py-3 px-4 text-right font-bold tabular-nums">${fmtRp(k.saldo)}</td>
         </tr>
       `).join("");
 
-      document.getElementById("dash-tbody").innerHTML = state.transaksi.map(t => `
-        <tr>
-          <td class="py-3 px-4 whitespace-nowrap text-slate-500">${new Date(t.tanggal_waktu).toLocaleString("id-ID")}</td>
-          <td class="py-3 px-4 font-medium">${t.kantong?.nama || "-"}</td>
-          <td class="py-3 px-4">${t.keterangan}</td>
-          <td class="py-3 px-4 text-right text-emerald-600 font-medium">${t.tipe === "Pemasukan" ? fmtRp(t.nominal) : "-"}</td>
-          <td class="py-3 px-4 text-right text-rose-600 font-medium">${t.tipe === "Pengeluaran" ? fmtRp(t.nominal) : "-"}</td>
-          <td class="py-3 px-4 text-center"><button onclick="hapusTransaksi('${t.id}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
-        </tr>
-      `).join("");
+      document.getElementById("dash-tbody").innerHTML = state.transaksi.length
+        ? state.transaksi.map(t => {
+            const isIn = String(t.tipe).toLowerCase() === "pemasukan";
+            const nominal = Number(t.nominal) || 0;
+            return `
+              <tr>
+                <td class="py-3 px-4 whitespace-nowrap text-slate-500">${fmtDate(t.tanggal_waktu)}</td>
+                <td class="py-3 px-4 font-medium">${t.kantong?.nama || "-"}</td>
+                <td class="py-3 px-4">${t.keterangan || "-"}</td>
+                <td class="py-3 px-4 text-right text-emerald-600 font-medium tabular-nums">${isIn ? fmtRp(nominal) : "-"}</td>
+                <td class="py-3 px-4 text-right text-rose-600 font-medium tabular-nums">${!isIn ? fmtRp(nominal) : "-"}</td>
+                <td class="py-3 px-4 text-center"><button type="button" onclick="hapusTransaksi('${t.id}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
     }
 
     async function simpanTransaksi(e, tipe) {
       e.preventDefault();
       const isIn = tipe === "Pemasukan";
+      const nominal = Number(document.getElementById(isIn ? "in-nominal" : "out-nominal").value);
+      if (!Number.isFinite(nominal) || nominal <= 0) {
+        setStatus("Nominal harus lebih dari 0.", true);
+        return;
+      }
       const payload = {
         tipe,
         tanggal_waktu: new Date(document.getElementById(isIn ? "in-tgl" : "out-tgl").value).toISOString(),
         kantong_id: document.getElementById(isIn ? "in-kantong" : "out-kantong").value,
         keterangan: document.getElementById(isIn ? "in-ket" : "out-ket").value.trim(),
-        nominal: Number(document.getElementById(isIn ? "in-nominal" : "out-nominal").value)
+        nominal
       };
       setStatus("Menyimpan...");
       try {
@@ -304,10 +356,13 @@
         document.getElementById(isIn ? "in-ket" : "out-ket").value = "";
         document.getElementById(isIn ? "in-nominal" : "out-nominal").value = "";
         document.getElementById(isIn ? "in-tgl" : "out-tgl").value = toLocalInput();
+        if (isIn) document.getElementById("in-preview").textContent = "Preview: Rp 0";
+        else document.getElementById("out-preview").textContent = "Preview: Rp 0";
         await loadAll();
         switchMenu("dashboard");
+        setStatus(`Tersimpan • ${tipe} ${fmtRp(nominal)}`);
       } catch (err) {
-        setStatus("Gagal simpan: " + err.message);
+        setStatus("Gagal simpan: " + err.message, true);
       }
     }
 
@@ -320,7 +375,7 @@
         });
         await loadAll();
       } catch (err) {
-        setStatus("Gagal hapus: " + err.message);
+        setStatus("Gagal hapus: " + err.message, true);
       }
     }
 
@@ -341,7 +396,7 @@
         document.getElementById("ktg-kategori").value = "";
         await loadAll();
       } catch (err) {
-        setStatus("Gagal tambah kantong: " + err.message);
+        setStatus("Gagal tambah kantong: " + err.message, true);
       }
     });
 
