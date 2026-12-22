@@ -13,6 +13,8 @@
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -107,6 +109,63 @@
         Simpan Perubahan
       </button>
     </form>
+  </div>
+
+  <!-- ===================== E-STATEMENT MODAL ===================== -->
+  <div id="estatement-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Download E-Statement</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Ekspor laporan transaksi ke PDF atau Spreadsheet (CSV)</p>
+        </div>
+        <button type="button" id="btn-close-estatement" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Periode</label>
+          <select id="est-periode" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:border-sky-500 outline-none">
+            <option value="all">Semua Transaksi</option>
+            <option value="month">Bulan Ini</option>
+            <option value="7d">7 Hari Terakhir</option>
+            <option value="custom">Pilih Rentang Tanggal</option>
+          </select>
+        </div>
+
+        <div id="est-custom-range" class="hidden grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari</label>
+            <input id="est-from" type="date" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs focus:bg-white focus:border-sky-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Sampai</label>
+            <input id="est-to" type="date" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs focus:bg-white focus:border-sky-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Filter Kantong</label>
+          <select id="est-kantong" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:border-sky-500 outline-none">
+            <option value="all">Semua Kantong</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between text-xs">
+        <span class="text-slate-500 font-semibold">Transaksi terpilih:</span>
+        <span id="est-preview-count" class="font-extrabold text-slate-900 tabular-nums">0 transaksi</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" id="btn-export-pdf" class="bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">
+          Download PDF
+        </button>
+        <button type="button" id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">
+          Spreadsheet (CSV)
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ===================== AUTH SCREEN ===================== -->
@@ -283,9 +342,15 @@
           </div>
         </div>
         <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Aktivitas Terbaru</h2>
-            <span id="status-bar-mobile" class="md:hidden text-[11px] font-semibold text-slate-500">Siap</span>
+          <div class="flex items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Aktivitas Terbaru</h2>
+              <span id="status-bar-mobile" class="md:hidden text-[11px] font-semibold text-slate-500">Siap</span>
+            </div>
+            <button type="button" id="btn-open-estatement" class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>E-Statement</span>
+            </button>
           </div>
           <div id="dash-mobile-list" class="md:hidden space-y-2.5"></div>
           <div class="hidden md:block bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -439,6 +504,10 @@
       const dt = new Date(iso);
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     };
+    const fmtDateFull = (iso) => {
+      const dt = new Date(iso);
+      return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     let currentUser = null;
@@ -515,6 +584,186 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    // ===================== E-STATEMENT =====================
+    const estModal = document.getElementById("estatement-modal");
+    const estPeriode = document.getElementById("est-periode");
+    const estCustom = document.getElementById("est-custom-range");
+    const estFrom = document.getElementById("est-from");
+    const estTo = document.getElementById("est-to");
+    const estKantong = document.getElementById("est-kantong");
+
+    function getFilteredStatementRows() {
+      const p = estPeriode.value;
+      const kId = estKantong.value;
+      const now = new Date();
+
+      return state.transaksi.filter((t) => {
+        if (kId !== "all" && String(t.kantong_id) !== String(kId)) return false;
+        const dt = new Date(t.tanggal_waktu);
+        if (Number.isNaN(dt.getTime())) return false;
+
+        if (p === "month") {
+          return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
+        }
+        if (p === "7d") {
+          const limit = new Date(now);
+          limit.setDate(now.getDate() - 7);
+          return dt >= limit;
+        }
+        if (p === "custom") {
+          if (estFrom.value && dt < new Date(estFrom.value + "T00:00:00")) return false;
+          if (estTo.value && dt > new Date(estTo.value + "T23:59:59")) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateEstPreview() {
+      const rows = getFilteredStatementRows();
+      document.getElementById("est-preview-count").textContent = `${rows.length} transaksi`;
+    }
+
+    function getEstPeriodLabel() {
+      const p = estPeriode.value;
+      if (p === "month") return "Bulan Ini";
+      if (p === "7d") return "7 Hari Terakhir";
+      if (p === "custom") return `${estFrom.value || "..."} s/d ${estTo.value || "..."}`;
+      return "Semua Transaksi";
+    }
+
+    document.getElementById("btn-open-estatement").addEventListener("click", () => {
+      estKantong.innerHTML = `<option value="all">Semua Kantong</option>` +
+        state.kantong.map((k) => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (!estFrom.value) estFrom.value = todayStr.slice(0, 8) + "01";
+      if (!estTo.value) estTo.value = todayStr;
+      updateEstPreview();
+      estModal.classList.remove("hidden");
+    });
+
+    document.getElementById("btn-close-estatement").addEventListener("click", () => estModal.classList.add("hidden"));
+    estModal.addEventListener("click", (e) => { if (e.target === estModal) estModal.classList.add("hidden"); });
+
+    estPeriode.addEventListener("change", () => {
+      estCustom.classList.toggle("hidden", estPeriode.value !== "custom");
+      updateEstPreview();
+    });
+    [estFrom, estTo, estKantong].forEach((el) => el.addEventListener("change", updateEstPreview));
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const rows = getFilteredStatementRows();
+      if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
+
+      let totalMasuk = 0, totalKeluar = 0;
+      const lines = [
+        ["Tanggal & Waktu", "Tipe", "Kantong", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")
+      ];
+
+      rows.forEach((t) => {
+        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
+        const nominal = Number(t.nominal) || 0;
+        if (isIn) totalMasuk += nominal;
+        else totalKeluar += nominal;
+
+        const clean = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        lines.push([
+          clean(fmtDateFull(t.tanggal_waktu)),
+          clean(isIn ? "Pemasukan" : "Pengeluaran"),
+          clean(t._kantongNama || "-"),
+          clean(t.keterangan || "-"),
+          isIn ? nominal : 0,
+          !isIn ? nominal : 0
+        ].join(";"));
+      });
+
+      lines.push("");
+      lines.push([`"TOTAL"`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"));
+      lines.push([`"SALDO BERSIH"`, `""`, `""`, `""`, totalMasuk - totalKeluar, ""].join(";"));
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      estModal.classList.add("hidden");
+    });
+
+    document.getElementById("btn-export-pdf").addEventListener("click", () => {
+      const rows = getFilteredStatementRows();
+      if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        return alert("Library PDF belum termuat. Pastikan koneksi internet aktif lalu muat ulang.");
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+      let totalMasuk = 0, totalKeluar = 0;
+      const body = rows.map((t) => {
+        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
+        const nominal = Number(t.nominal) || 0;
+        if (isIn) totalMasuk += nominal;
+        else totalKeluar += nominal;
+        return [
+          fmtDateFull(t.tanggal_waktu),
+          t._kantongNama || "-",
+          t.keterangan || "-",
+          isIn ? fmtRp(nominal) : "-",
+          !isIn ? fmtRp(nominal) : "-"
+        ];
+      });
+
+      const saldo = totalMasuk - totalKeluar;
+      const ktgLabel = estKantong.value === "all"
+        ? "Semua Kantong"
+        : (state.kantong.find((k) => String(k.id) === String(estKantong.value))?.nama || "-");
+
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, 210, 32, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("FULUSY — E-Statement", 14, 15);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(186, 230, 253);
+      doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}  |  Kantong: ${ktgLabel}`, 14, 23);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(9);
+      doc.text(`Total Pemasukan: ${fmtRp(totalMasuk)}`, 14, 41);
+      doc.text(`Total Pengeluaran: ${fmtRp(totalKeluar)}`, 82, 41);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Saldo Bersih: ${fmtRp(saldo)}`, 150, 41);
+
+      doc.autoTable({
+        startY: 47,
+        head: [["Tanggal & Waktu", "Kantong", "Keterangan", "Masuk", "Keluar"]],
+        body,
+        theme: "striped",
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
+        columnStyles: {
+          3: { halign: "right" },
+          4: { halign: "right" }
+        },
+        margin: { left: 14, right: 14 }
+      });
+
+      const finalY = doc.lastAutoTable.finalY + 8;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Dicetak pada ${fmtDateFull(new Date().toISOString())} • Total ${rows.length} transaksi`, 14, Math.min(finalY, 287));
+
+      doc.save(`FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.pdf`);
+      estModal.classList.add("hidden");
+    });
 
     // ===================== EDIT KANTONG MODAL =====================
     const editKantongModal = document.getElementById("edit-kantong-modal");
