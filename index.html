@@ -175,8 +175,8 @@
     <div class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Download E-Statement</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Ekspor laporan transaksi ke PDF atau Spreadsheet (CSV)</p>
+          <h3 id="est-modal-title" class="text-lg font-extrabold text-slate-900">Download E-Statement</h3>
+          <p id="est-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Ekspor laporan transaksi ke PDF atau Spreadsheet (CSV)</p>
         </div>
         <button type="button" id="btn-close-estatement" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
@@ -203,7 +203,7 @@
           </div>
         </div>
 
-        <div>
+        <div id="est-kantong-wrap">
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Filter Kantong / Dompet</label>
           <select id="est-kantong" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:border-sky-500 outline-none">
             <option value="all">Semua Kantong & Dompet</option>
@@ -383,7 +383,7 @@
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Saldo Bersih</span>
-            <button type="button" id="btn-open-estatement" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
+            <button type="button" onclick="openEstModal('all')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
               <span>E-Statement</span>
             </button>
@@ -416,12 +416,19 @@
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kantong</h2>
             <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Drag atau pakai panah untuk pindah kotak</p>
           </div>
-          <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
-            <button type="button" id="ktg-mode-grid" onclick="setBucketViewMode('kantong', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
-            <button type="button" id="ktg-mode-wondr" onclick="setBucketViewMode('kantong', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>E-Statement</span>
+            </button>
+            <div class="flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
+              <button type="button" id="ktg-mode-wondr" onclick="setBucketViewMode('kantong', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
+              <button type="button" id="ktg-mode-grid" onclick="setBucketViewMode('kantong', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
+              <button type="button" id="ktg-btn-add" onclick="toggleAddForm('kantong')" aria-label="Tambah Kantong" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
+            </div>
           </div>
         </div>
-        <form id="form-kantong" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <form id="form-kantong" class="hidden bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="ktg-nama" required placeholder="Nama kantong (mis. Freelance)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <input id="ktg-kategori" placeholder="Kategori (mis. Sampingan)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Kantong</button>
@@ -440,27 +447,25 @@
       <section id="view-total" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Akumulasi bersih seluruh Kantong & Dompet</p>
+          <p class="text-xs sm:text-sm text-slate-500">Ringkasan akumulasi Dompet, Kantong, dan selisihnya</p>
         </div>
         <div class="fulusy-hero text-white p-6 sm:p-7 rounded-[28px] shadow-lg">
           <p class="text-xs font-bold uppercase tracking-widest text-sky-200">Akumulasi Seluruh Kantong & Dompet</p>
           <p id="total-saldo" class="text-3xl sm:text-4xl font-extrabold mt-2 tabular-nums">Rp 0</p>
         </div>
-        <div id="total-mobile-list" class="md:hidden space-y-2.5"></div>
-        <div class="hidden md:block bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
-              <tr>
-                <th class="py-3.5 px-5">Nama</th>
-                <th class="py-3.5 px-5">Jenis</th>
-                <th class="py-3.5 px-5">Kategori</th>
-                <th class="py-3.5 px-5 text-right">Masuk</th>
-                <th class="py-3.5 px-5 text-right">Keluar</th>
-                <th class="py-3.5 px-5 text-right">Saldo</th>
-              </tr>
-            </thead>
-            <tbody id="total-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Total Dompet</p>
+            <p id="total-dompet-card" class="text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Total Kantong</p>
+            <p id="total-kantong-card" class="text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Selisih (Dompet − Kantong)</p>
+            <p id="total-selisih-card" class="text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </div>
         </div>
       </section>
 
@@ -471,10 +476,15 @@
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Dompet</h2>
             <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Drag atau pakai panah untuk pindah kotak</p>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
-              <button type="button" id="dmp-mode-grid" onclick="setBucketViewMode('dompet', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEstModal('dompet')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>E-Statement</span>
+            </button>
+            <div class="flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
               <button type="button" id="dmp-mode-wondr" onclick="setBucketViewMode('dompet', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
+              <button type="button" id="dmp-mode-grid" onclick="setBucketViewMode('dompet', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
+              <button type="button" id="dmp-btn-add" onclick="toggleAddForm('dompet')" aria-label="Tambah Dompet" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Dompet</p>
@@ -482,7 +492,7 @@
             </div>
           </div>
         </div>
-        <form id="form-dompet" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <form id="form-dompet" class="hidden bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="dmp-nama" required placeholder="Nama dompet (mis. BCA / E-Wallet)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <input id="dmp-kategori" placeholder="Kategori (mis. Kas / Bank)" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
           <button class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl px-4 py-3.5 text-sm font-bold shadow-sm transition">+ Tambah Dompet</button>
@@ -613,6 +623,7 @@
     let isPasswordRecovery = false;
     let state = { kantong: [], dompet: [], transaksi: [], piutang: [] };
     let bucketViewMode = { kantong: "grid", dompet: "grid" };
+    let estScope = "all";
     let dragInfo = null;
     let deferredPrompt = null;
     let emailActionMode = "signin";
@@ -627,6 +638,15 @@
     }
     function saveLocal(name, list) {
       try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
+    }
+
+    function toggleAddForm(bucket) {
+      const form = document.getElementById(`form-${bucket}`);
+      const isHidden = form.classList.toggle("hidden");
+      if (!isHidden) {
+        const input = document.getElementById(bucket === "kantong" ? "ktg-nama" : "dmp-nama");
+        if (input) input.focus();
+      }
     }
 
     function hideSplash() {
@@ -675,7 +695,6 @@
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-    // ===================== POPOVER TITIK TIGA =====================
     function toggleCardMenu(id, ev) {
       if (ev) ev.stopPropagation();
       openMenuId = openMenuId === id ? null : id;
@@ -689,7 +708,6 @@
       document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
     });
 
-    // ===================== MODE TAMPILAN WONDER / GRID & PINDAH KOTAK =====================
     function setBucketViewMode(bucket, mode) {
       bucketViewMode[bucket] = mode;
       const isWondr = mode === "wondr";
@@ -721,7 +739,6 @@
       render();
     }
 
-    // ===================== MODAL TRANSAKSI =====================
     const trxModal = document.getElementById("trx-modal");
     const trxBucketSelect = document.getElementById("trx-modal-bucket");
     const trxAccountSelect = document.getElementById("trx-modal-kantong");
@@ -764,21 +781,12 @@
       if (!kantong_id) return setStatus(`Buat ${bucket} dulu.`, true);
       if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
 
-      const newTrx = {
-        id: `local_${Date.now()}`,
-        bucket,
-        kantong_id,
-        tipe,
-        tanggal_waktu,
-        keterangan,
-        nominal
-      };
+      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
       const localTrx = loadLocal("transaksi");
       localTrx.unshift(newTrx);
       saveLocal("transaksi", localTrx);
       state.transaksi = localTrx;
 
-      // Sinkronkan juga ke Supabase jika ID berasal dari tabel kantong Supabase
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
       if (isUuid) {
         await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
@@ -789,7 +797,7 @@
       setStatus(`Tersimpan di ${bucket === "dompet" ? "Dompet" : "Kantong"}.`);
     });
 
-    // ===================== E-STATEMENT =====================
+    // ===================== E-STATEMENT (ALL / KANTONG / DOMPET) =====================
     const estModal = document.getElementById("estatement-modal");
     const estPeriode = document.getElementById("est-periode");
     const estCustom = document.getElementById("est-custom-range");
@@ -802,6 +810,8 @@
       const kId = estKantong.value;
       const now = new Date();
       return state.transaksi.filter((t) => {
+        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
+        if (estScope !== "all" && bucket !== estScope) return false;
         if (kId !== "all" && String(t.kantong_id) !== String(kId)) return false;
         const dt = new Date(t.tanggal_waktu);
         if (Number.isNaN(dt.getTime())) return false;
@@ -830,19 +840,38 @@
       return "Semua Transaksi";
     }
 
-    document.getElementById("btn-open-estatement").addEventListener("click", () => {
-      const allAccounts = [
-        ...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })),
-        ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))
-      ];
-      estKantong.innerHTML = `<option value="all">Semua Kantong & Dompet</option>` +
-        allAccounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
+    function openEstModal(scope = "all") {
+      estScope = scope;
+      const titleEl = document.getElementById("est-modal-title");
+      const subEl = document.getElementById("est-modal-subtitle");
+
+      let accounts = [];
+      if (scope === "kantong") {
+        titleEl.textContent = "E-Statement Total Kantong";
+        subEl.textContent = "Ekspor khusus transaksi pada Kantong";
+        accounts = state.kantong.map((k) => ({ id: k.id, label: k.nama }));
+      } else if (scope === "dompet") {
+        titleEl.textContent = "E-Statement Total Dompet";
+        subEl.textContent = "Ekspor khusus transaksi pada Dompet";
+        accounts = state.dompet.map((d) => ({ id: d.id, label: d.nama }));
+      } else {
+        titleEl.textContent = "Download E-Statement";
+        subEl.textContent = "Ekspor laporan transaksi ke PDF atau Spreadsheet (CSV)";
+        accounts = [
+          ...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })),
+          ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))
+        ];
+      }
+
+      estKantong.innerHTML = `<option value="all">Semua ${scope === "all" ? "Kantong & Dompet" : scope === "dompet" ? "Dompet" : "Kantong"}</option>` +
+        accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
+
       const todayStr = new Date().toISOString().slice(0, 10);
       if (!estFrom.value) estFrom.value = todayStr.slice(0, 8) + "01";
       if (!estTo.value) estTo.value = todayStr;
       updateEstPreview();
       estModal.classList.remove("hidden");
-    });
+    }
 
     document.getElementById("btn-close-estatement").addEventListener("click", () => estModal.classList.add("hidden"));
     estModal.addEventListener("click", (e) => { if (e.target === estModal) estModal.classList.add("hidden"); });
@@ -866,7 +895,8 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.csv`;
+      const tag = estScope === "all" ? "Semua" : estScope === "dompet" ? "Dompet" : "Kantong";
+      a.download = `FULUSY-E-Statement-${tag}-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       estModal.classList.add("hidden");
@@ -885,11 +915,12 @@
         if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
         return [fmtDateFull(t.tanggal_waktu), `${t._bucketLabel || "Kantong"}: ${t._kantongNama || "-"}`, t.keterangan || "-", isIn ? fmtRp(nominal) : "-", !isIn ? fmtRp(nominal) : "-"];
       });
+      const tag = estScope === "all" ? "Semua" : estScope === "dompet" ? "Total Dompet" : "Total Kantong";
       doc.setFillColor(15, 23, 42);
       doc.rect(0, 0, 210, 32, "F");
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold"); doc.setFontSize(18);
-      doc.text("FULUSY — E-Statement", 14, 15);
+      doc.text(`FULUSY — E-Statement (${tag})`, 14, 15);
       doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253);
       doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}`, 14, 23);
       doc.setTextColor(15, 23, 42); doc.setFontSize(9);
@@ -903,11 +934,10 @@
         headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
         margin: { left: 14, right: 14 }
       });
-      doc.save(`FULUSY-E-Statement-${new Date().toISOString().slice(0, 10)}.pdf`);
+      doc.save(`FULUSY-E-Statement-${tag.replace(/\s+/g, "-")}-${new Date().toISOString().slice(0, 10)}.pdf`);
       estModal.classList.add("hidden");
     });
 
-    // ===================== EDIT / HAPUS KANTONG & DOMPET (TERPISAH) =====================
     const editKantongModal = document.getElementById("edit-kantong-modal");
     document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
     editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
@@ -963,7 +993,6 @@
       setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} dihapus.`);
     }
 
-    // ===================== PIUTANG & HUTANG CRUD =====================
     document.getElementById("form-piutang").addEventListener("submit", (e) => {
       e.preventDefault();
       const jenis = document.getElementById("ptg-jenis").value || "piutang";
@@ -996,7 +1025,6 @@
       render();
     }
 
-    // ===================== AUTH & SYNC =====================
     function showAuthAlert(msg, type = "error") {
       const el = document.getElementById("auth-alert");
       el.textContent = msg;
@@ -1239,38 +1267,20 @@
       const dmpRows = Array.from(dmpMap.values());
       const ktgSaldo = ktgRows.reduce((a, r) => a + r.saldo, 0);
       const dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
+      const selisih = dmpSaldo - ktgSaldo;
       const totalSaldo = ktgSaldo + dmpSaldo;
 
       document.getElementById("dash-saldo").textContent = fmtRp(totalSaldo);
       document.getElementById("dash-masuk").textContent = fmtRp(masuk);
       document.getElementById("dash-keluar").textContent = fmtRp(keluar);
       document.getElementById("total-saldo").textContent = fmtRp(totalSaldo);
+      document.getElementById("total-dompet-card").textContent = fmtRp(dmpSaldo);
+      document.getElementById("total-kantong-card").textContent = fmtRp(ktgSaldo);
+      document.getElementById("total-selisih-card").textContent = fmtRp(selisih);
       document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
 
       renderBucketCards("kantong", ktgRows);
       renderBucketCards("dompet", dmpRows);
-
-      const allRows = [...ktgRows, ...dmpRows];
-      document.getElementById("total-mobile-list").innerHTML = allRows.map(k => `
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between">
-          <div>
-            <p class="font-extrabold text-sm text-slate-900">${esc(k.nama)} <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full ml-1">${k.bucket === "dompet" ? "Dompet" : "Kantong"}</span></p>
-            <p class="text-[11px] text-slate-500">+${fmtRp(k.masuk)} • −${fmtRp(k.keluar)}</p>
-          </div>
-          <p class="font-extrabold text-sm tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("total-tbody").innerHTML = allRows.map(k => `
-        <tr class="hover:bg-slate-50/70">
-          <td class="py-3.5 px-5 font-bold text-slate-900">${esc(k.nama)}</td>
-          <td class="py-3.5 px-5"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${k.bucket === "dompet" ? "bg-indigo-50 text-indigo-700" : "bg-sky-50 text-sky-700"}">${k.bucket === "dompet" ? "Dompet" : "Kantong"}</span></td>
-          <td class="py-3.5 px-5 text-slate-500">${esc(k.kategori)}</td>
-          <td class="py-3.5 px-5 text-right text-emerald-600 font-semibold tabular-nums">${fmtRp(k.masuk)}</td>
-          <td class="py-3.5 px-5 text-right text-rose-600 font-semibold tabular-nums">${fmtRp(k.keluar)}</td>
-          <td class="py-3.5 px-5 text-right font-extrabold text-slate-900 tabular-nums">${fmtRp(k.saldo)}</td>
-        </tr>
-      `).join("");
 
       const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
@@ -1311,6 +1321,7 @@
       await sb.from("kantong").insert({ nama, kategori }).catch(() => {});
       document.getElementById("ktg-nama").value = "";
       document.getElementById("ktg-kategori").value = "";
+      document.getElementById("form-kantong").classList.add("hidden");
       render();
       setStatus("Kantong ditambahkan.");
     });
@@ -1325,6 +1336,7 @@
       saveLocal("dompet", state.dompet);
       document.getElementById("dmp-nama").value = "";
       document.getElementById("dmp-kategori").value = "";
+      document.getElementById("form-dompet").classList.add("hidden");
       render();
       setStatus("Dompet ditambahkan.");
     });
