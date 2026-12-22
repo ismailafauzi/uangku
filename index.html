@@ -29,7 +29,7 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- ===================== HALAMAN LOGIN / DAFTAR ===================== -->
+  <!-- ===================== HALAMAN LOGIN / DAFTAR / LUPA PASSWORD ===================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 fulusy-gradient">
     <div class="w-full max-w-md glass-card rounded-3xl shadow-2xl border border-white/40 p-7 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
@@ -41,22 +41,19 @@
         </div>
       </div>
 
-      <!-- Tab Email vs No. HP -->
-      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl text-sm font-semibold">
-        <button type="button" id="tab-email" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Email</button>
-        <button type="button" id="tab-phone" class="py-2 rounded-lg text-slate-500 hover:text-slate-700 transition">No. HP (OTP)</button>
-      </div>
-
       <div id="auth-alert" class="hidden rounded-xl px-4 py-3 text-xs font-medium"></div>
 
-      <!-- Form Email -->
+      <!-- Form Masuk / Daftar Email -->
       <form id="form-auth-email" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">Alamat Email</label>
           <input id="auth-email" type="email" required placeholder="nama@email.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-slate-600">Password</label>
+            <button type="button" id="btn-open-forgot" class="text-xs font-semibold text-sky-600 hover:underline">Lupa password?</button>
+          </div>
           <div class="relative">
             <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-4 pr-11 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
             <button type="button" id="btn-toggle-password" aria-label="Lihat atau sembunyikan password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
@@ -76,18 +73,34 @@
         </div>
       </form>
 
-      <!-- Form No. HP -->
-      <form id="form-auth-phone" class="hidden space-y-4">
+      <!-- Form Kirim Link Lupa Password -->
+      <form id="form-forgot-password" class="hidden space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nomor HP (format internasional)</label>
-          <input id="auth-phone" type="tel" required placeholder="+6281234567890" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Email Akun untuk Reset Password</label>
+          <input id="forgot-email" type="email" required placeholder="nama@email.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
         </div>
-        <div id="otp-box" class="hidden">
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kode OTP (6 digit)</label>
-          <input id="auth-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm tracking-widest font-bold text-center focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+        <button type="submit" id="btn-send-reset" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Kirim Link Reset Password</button>
+        <button type="button" id="btn-back-login" class="w-full text-xs font-semibold text-slate-500 hover:text-slate-800 py-1">← Kembali ke Masuk</button>
+      </form>
+
+      <!-- Form Set Password Baru (saat membuka link recovery dari email) -->
+      <form id="form-update-password" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Password Baru</label>
+          <div class="relative">
+            <input id="new-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-4 pr-11 py-2.5 text-sm focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition" />
+            <button type="button" id="btn-toggle-new-password" aria-label="Lihat atau sembunyikan password baru" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+              <svg id="new-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="new-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <button type="button" id="btn-send-otp" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Kirim Kode OTP</button>
-        <button type="submit" id="btn-verify-otp" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Verifikasi & Masuk</button>
+        <button type="submit" id="btn-save-new-password" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Simpan Password Baru</button>
       </form>
 
       <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
@@ -285,6 +298,7 @@
     };
 
     let currentUser = null;
+    let isPasswordRecovery = false;
     let state = { kantong: [], transaksi: [] };
     let deferredPrompt = null;
     let emailActionMode = "signin";
@@ -308,7 +322,7 @@
 
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "fulusy-v2";
+          const CACHE = "fulusy-v3";
           self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
@@ -340,6 +354,12 @@
       el.textContent = msg;
       el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "bg-emerald-50", "text-emerald-700");
       el.classList.add(type === "success" ? "bg-emerald-50" : "bg-rose-50", type === "success" ? "text-emerald-700" : "text-rose-700");
+    }
+
+    function setAuthMode(mode) {
+      document.getElementById("form-auth-email").classList.toggle("hidden", mode !== "login");
+      document.getElementById("form-forgot-password").classList.toggle("hidden", mode !== "forgot");
+      document.getElementById("form-update-password").classList.toggle("hidden", mode !== "update");
     }
 
     function setStatus(msg, isError = false) {
@@ -378,26 +398,30 @@
       document.getElementById("eye-closed").classList.toggle("hidden", !show);
     });
 
-    // ===================== AUTH (EMAIL & NO. HP) =====================
-    const tabEmail = document.getElementById("tab-email");
-    const tabPhone = document.getElementById("tab-phone");
-    const formEmail = document.getElementById("form-auth-email");
-    const formPhone = document.getElementById("form-auth-phone");
+    document.getElementById("btn-toggle-new-password").addEventListener("click", () => {
+      const inp = document.getElementById("new-password");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      document.getElementById("new-eye-open").classList.toggle("hidden", show);
+      document.getElementById("new-eye-closed").classList.toggle("hidden", !show);
+    });
 
-    tabEmail.onclick = () => {
-      tabEmail.className = "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
-      tabPhone.className = "py-2 rounded-lg text-slate-500 hover:text-slate-700 transition";
-      formEmail.classList.remove("hidden");
-      formPhone.classList.add("hidden");
+    // ===================== AUTH (EMAIL & LUPA PASSWORD) =====================
+    const formEmail = document.getElementById("form-auth-email");
+    const formForgot = document.getElementById("form-forgot-password");
+    const formUpdate = document.getElementById("form-update-password");
+
+    document.getElementById("btn-open-forgot").addEventListener("click", () => {
       document.getElementById("auth-alert").classList.add("hidden");
-    };
-    tabPhone.onclick = () => {
-      tabPhone.className = "py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
-      tabEmail.className = "py-2 rounded-lg text-slate-500 hover:text-slate-700 transition";
-      formPhone.classList.remove("hidden");
-      formEmail.classList.add("hidden");
+      const currentEmail = document.getElementById("auth-email").value.trim();
+      if (currentEmail) document.getElementById("forgot-email").value = currentEmail;
+      setAuthMode("forgot");
+    });
+
+    document.getElementById("btn-back-login").addEventListener("click", () => {
       document.getElementById("auth-alert").classList.add("hidden");
-    };
+      setAuthMode("login");
+    });
 
     document.querySelectorAll(".auth-email-btn").forEach(btn => {
       btn.addEventListener("click", () => { emailActionMode = btn.dataset.mode; });
@@ -430,25 +454,42 @@
       }
     });
 
-    document.getElementById("btn-send-otp").addEventListener("click", async () => {
-      const phone = document.getElementById("auth-phone").value.trim();
-      if (!phone.startsWith("+")) return showAuthAlert("Gunakan kode negara, contoh: +6281234567890", "error");
-      const { error } = await sb.auth.signInWithOtp({ phone });
-      if (error) return showAuthAlert(error.message, "error");
-      document.getElementById("otp-box").classList.remove("hidden");
-      document.getElementById("btn-verify-otp").classList.remove("hidden");
-      showAuthAlert("Kode OTP telah dikirim ke nomor Anda.", "success");
+    formForgot.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("forgot-email").value.trim();
+      const btn = document.getElementById("btn-send-reset");
+      btn.disabled = true;
+      try {
+        const { error } = await sb.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin
+        });
+        if (error) return showAuthAlert(`Gagal kirim reset: ${error.message}`, "error");
+        showAuthAlert("Link reset password sudah dikirim. Cek inbox atau folder spam email Anda.", "success");
+      } finally {
+        btn.disabled = false;
+      }
     });
 
-    formPhone.addEventListener("submit", async (e) => {
+    formUpdate.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const phone = document.getElementById("auth-phone").value.trim();
-      const token = document.getElementById("auth-otp").value.trim();
-      const { error } = await sb.auth.verifyOtp({ phone, token, type: "sms" });
-      if (error) showAuthAlert(error.message, "error");
+      const password = document.getElementById("new-password").value;
+      const btn = document.getElementById("btn-save-new-password");
+      btn.disabled = true;
+      try {
+        const { error } = await sb.auth.updateUser({ password });
+        if (error) return showAuthAlert(`Gagal ubah password: ${error.message}`, "error");
+        isPasswordRecovery = false;
+        document.getElementById("new-password").value = "";
+        showAuthAlert("Password baru berhasil disimpan! Masuk ke aplikasi...", "success");
+        const { data } = await sb.auth.getSession();
+        await applySession(data.session);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
+      isPasswordRecovery = false;
       await sb.auth.signOut();
     });
 
@@ -596,22 +637,36 @@
     // ===================== SESSION LISTENER =====================
     async function applySession(session) {
       currentUser = session?.user || null;
+      if (isPasswordRecovery && currentUser) {
+        document.getElementById("app-screen").classList.add("hidden");
+        document.getElementById("auth-screen").classList.remove("hidden");
+        setAuthMode("update");
+        showAuthAlert("Masukkan password baru Anda untuk menyelesaikan reset password.", "success");
+        return;
+      }
+
       if (currentUser) {
         document.getElementById("auth-screen").classList.add("hidden");
         document.getElementById("app-screen").classList.remove("hidden");
-        document.getElementById("user-label").textContent = currentUser.email || currentUser.phone || "Pengguna";
+        document.getElementById("user-label").textContent = currentUser.email || "Pengguna";
         await seedDefaultPocketIfEmpty();
         await loadAll();
       } else {
         document.getElementById("app-screen").classList.add("hidden");
         document.getElementById("auth-screen").classList.remove("hidden");
+        setAuthMode("login");
       }
     }
 
     document.getElementById("in-tgl").value = toLocalInput();
     document.getElementById("out-tgl").value = toLocalInput();
 
-    sb.auth.onAuthStateChange((_event, session) => applySession(session));
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        isPasswordRecovery = true;
+      }
+      applySession(session);
+    });
     sb.auth.getSession().then(({ data }) => applySession(data.session));
   </script>
 </body>
