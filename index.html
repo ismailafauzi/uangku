@@ -168,7 +168,7 @@
 
       <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
         <span>Terisolasi per akun (RLS)</span>
-        <button type="button" class="btn-install-pwa font-bold text-sky-600 hover:underline">Install Aplikasi</button>
+        <button type="button" class="btn-install-pwa hidden font-bold text-sky-600 hover:underline">Install Aplikasi</button>
       </div>
     </div>
   </div>
@@ -187,7 +187,7 @@
             <p class="text-[11px] font-bold text-sky-600 mt-1">Smart Wallet</p>
           </div>
         </div>
-        <button type="button" class="btn-install-pwa text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
+        <button type="button" class="btn-install-pwa hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
       </div>
 
       <nav class="p-4 space-y-1.5 flex-1">
@@ -221,7 +221,7 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" class="btn-install-pwa text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
+        <button type="button" class="btn-install-pwa hidden text-xs font-extrabold bg-sky-600 text-white px-3 py-2 rounded-xl shadow-sm">Install</button>
         <button id="btn-refresh-mobile" type="button" aria-label="Sinkronkan" class="w-9 h-9 flex items-center justify-center text-sm font-bold bg-slate-100 text-slate-700 rounded-xl">↻</button>
         <button type="button" class="btn-logout text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl">Keluar</button>
       </div>
@@ -424,18 +424,36 @@
       if (el) el.classList.add("is-hidden");
     }
 
+    function isAppInstalled() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function setInstallButtonsVisible(show) {
+      const shouldShow = Boolean(show) && !isAppInstalled();
+      document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.classList.toggle("hidden", !shouldShow));
+    }
+
+    function syncInstallState() {
+      if (isAppInstalled()) {
+        deferredPrompt = null;
+        setInstallButtonsVisible(false);
+      } else if (deferredPrompt) {
+        setInstallButtonsVisible(true);
+      }
+    }
+
     const installModal = document.getElementById("install-modal");
     document.getElementById("btn-close-install-modal").addEventListener("click", () => installModal.classList.add("hidden"));
     installModal.addEventListener("click", (e) => { if (e.target === installModal) installModal.classList.add("hidden"); });
 
-    function setInstallButtonsVisible(show) {
-      document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.classList.toggle("hidden", !show));
-    }
-
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      setInstallButtonsVisible(true);
+      syncInstallState();
     });
 
     window.addEventListener("appinstalled", () => {
@@ -443,8 +461,16 @@
       setInstallButtonsVisible(false);
     });
 
+    const standaloneMedia = window.matchMedia("(display-mode: standalone)");
+    if (standaloneMedia.addEventListener) standaloneMedia.addEventListener("change", syncInstallState);
+    syncInstallState();
+
     document.querySelectorAll(".btn-install-pwa").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        if (isAppInstalled()) {
+          setInstallButtonsVisible(false);
+          return;
+        }
         if (deferredPrompt) {
           await deferredPrompt.prompt();
           await deferredPrompt.userChoice.catch(() => {});
@@ -452,13 +478,15 @@
           setInstallButtonsVisible(false);
           return;
         }
-        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-        document.getElementById("install-guide-text").innerHTML = isStandalone
-          ? "Aplikasi FULUSY sudah ter-install dan berjalan dalam mode aplikasi."
-          : "Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.";
+        document.getElementById("install-guide-text").innerHTML =
+          "Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.";
         installModal.classList.remove("hidden");
       });
     });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
     function showAuthAlert(msg, type = "error") {
       const el = document.getElementById("auth-alert");
@@ -766,6 +794,7 @@
     });
 
     async function applySession(session) {
+      syncInstallState();
       currentUser = session?.user || null;
       if (isPasswordRecovery && currentUser) {
         document.getElementById("app-screen").classList.add("hidden");
