@@ -82,6 +82,33 @@
     </div>
   </div>
 
+  <!-- ===================== EDIT KANTONG MODAL ===================== -->
+  <div id="edit-kantong-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <form id="form-edit-kantong" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Edit Kantong</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Perubahan otomatis muncul di semua menu</p>
+        </div>
+        <button type="button" id="btn-close-edit-kantong" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
+      </div>
+      <input id="edit-ktg-id" type="hidden" />
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Kantong</label>
+        <input id="edit-ktg-nama" required placeholder="Nama kantong"
+          class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kategori</label>
+        <input id="edit-ktg-kategori" placeholder="Kategori"
+          class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+      </div>
+      <button type="submit" id="btn-save-edit-kantong" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/20 transition">
+        Simpan Perubahan
+      </button>
+    </form>
+  </div>
+
   <!-- ===================== AUTH SCREEN ===================== -->
   <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 fulusy-brand-bg">
     <div class="w-full max-w-md glass-surface rounded-[32px] shadow-2xl border border-white/70 p-6 sm:p-8 space-y-6">
@@ -412,6 +439,7 @@
       const dt = new Date(iso);
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     let currentUser = null;
     let isPasswordRecovery = false;
@@ -486,6 +514,54 @@
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // ===================== EDIT KANTONG MODAL =====================
+    const editKantongModal = document.getElementById("edit-kantong-modal");
+    document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
+    editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
+
+    function bukaEditKantong(id) {
+      const ktg = state.kantong.find((x) => String(x.id) === String(id));
+      if (!ktg) return;
+      document.getElementById("edit-ktg-id").value = ktg.id;
+      document.getElementById("edit-ktg-nama").value = ktg.nama || "";
+      document.getElementById("edit-ktg-kategori").value = ktg.kategori || "";
+      editKantongModal.classList.remove("hidden");
+      document.getElementById("edit-ktg-nama").focus();
+    }
+
+    document.getElementById("form-edit-kantong").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-ktg-id").value;
+      const nama = document.getElementById("edit-ktg-nama").value.trim();
+      const kategori = document.getElementById("edit-ktg-kategori").value.trim() || "Umum";
+      if (!id || !nama) return;
+
+      const btn = document.getElementById("btn-save-edit-kantong");
+      btn.disabled = true;
+      setStatus("Menyimpan perubahan kantong...");
+      try {
+        const { error } = await sb.from("kantong").update({ nama, kategori }).eq("id", id);
+        if (error) return setStatus("Gagal edit kantong: " + error.message, true);
+        editKantongModal.classList.add("hidden");
+        await loadAll();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function hapusKantong(id) {
+      const ktg = state.kantong.find((x) => String(x.id) === String(id));
+      const dipakai = state.transaksi.some((t) => String(t.kantong_id) === String(id));
+      if (dipakai) {
+        return setStatus(`Kantong "${ktg?.nama || ""}" masih punya transaksi. Hapus/pindahkan transaksinya dulu.`, true);
+      }
+      if (!confirm(`Hapus kantong "${ktg?.nama || ""}"?`)) return;
+      setStatus("Menghapus kantong...");
+      const { error } = await sb.from("kantong").delete().eq("id", id);
+      if (error) return setStatus("Gagal hapus kantong: " + error.message, true);
+      await loadAll();
     }
 
     function showAuthAlert(msg, type = "error") {
@@ -657,7 +733,12 @@
 
       state.transaksi.forEach(t => {
         const nominal = Number(t.nominal) || 0;
-        const row = map.get(t.kantong_id) || { id: t.kantong_id, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", masuk: 0, keluar: 0, saldo: 0 };
+        const ktgLatest = state.kantong.find(k => String(k.id) === String(t.kantong_id));
+        const namaKtg = ktgLatest?.nama || t.kantong?.nama || "Lainnya";
+        const katKtg = ktgLatest?.kategori || t.kantong?.kategori || "Lainnya";
+        t._kantongNama = namaKtg;
+
+        const row = map.get(t.kantong_id) || { id: t.kantong_id, nama: namaKtg, kategori: katKtg, masuk: 0, keluar: 0, saldo: 0 };
         if (String(t.tipe).toLowerCase() === "pemasukan") { masuk += nominal; row.masuk += nominal; row.saldo += nominal; }
         else { keluar += nominal; row.keluar += nominal; row.saldo -= nominal; }
         map.set(t.kantong_id, row);
@@ -670,20 +751,26 @@
       document.getElementById("total-saldo").textContent = fmtRp(saldo);
       document.getElementById("trx-count-badge").textContent = `${state.transaksi.length} transaksi`;
 
-      const opts = state.kantong.map(k => `<option value="${k.id}">${k.nama}</option>`).join("");
+      const opts = state.kantong.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
       document.querySelectorAll(".kantong-select").forEach(sel => {
         const prev = sel.value;
         sel.innerHTML = opts || `<option value="">Buat kantong dulu</option>`;
-        if (prev && state.kantong.some(k => k.id === prev)) sel.value = prev;
+        if (prev && state.kantong.some(k => String(k.id) === String(prev))) sel.value = prev;
       });
 
       const rows = Array.from(map.values());
       document.getElementById("kantong-grid").innerHTML = rows.length
         ? rows.map(k => `
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${k.kategori}</span>
-            <h3 class="font-extrabold text-lg mt-3 text-slate-900">${k.nama}</h3>
-            <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold bg-sky-50 text-sky-700 px-3 py-1 rounded-full">${esc(k.kategori)}</span>
+              <h3 class="font-extrabold text-lg mt-3 text-slate-900">${esc(k.nama)}</h3>
+              <p class="text-2xl font-extrabold mt-1.5 tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+              <button type="button" onclick="bukaEditKantong('${esc(k.id)}')" class="flex-1 text-xs font-bold bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-700 py-2 rounded-xl transition">Edit</button>
+              <button type="button" onclick="hapusKantong('${esc(k.id)}')" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-2 rounded-xl transition">Hapus</button>
+            </div>
           </div>
         `).join("")
         : `<p class="text-sm text-slate-400">Belum ada kantong.</p>`;
@@ -691,7 +778,7 @@
       document.getElementById("total-mobile-list").innerHTML = rows.map(k => `
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between">
           <div>
-            <p class="font-extrabold text-sm text-slate-900">${k.nama}</p>
+            <p class="font-extrabold text-sm text-slate-900">${esc(k.nama)}</p>
             <p class="text-[11px] text-slate-500">+${fmtRp(k.masuk)} • −${fmtRp(k.keluar)}</p>
           </div>
           <p class="font-extrabold text-sm tabular-nums text-slate-900">${fmtRp(k.saldo)}</p>
@@ -700,8 +787,8 @@
 
       document.getElementById("total-tbody").innerHTML = rows.map(k => `
         <tr class="hover:bg-slate-50/70">
-          <td class="py-3.5 px-5 font-bold text-slate-900">${k.nama}</td>
-          <td class="py-3.5 px-5 text-slate-500">${k.kategori}</td>
+          <td class="py-3.5 px-5 font-bold text-slate-900">${esc(k.nama)}</td>
+          <td class="py-3.5 px-5 text-slate-500">${esc(k.kategori)}</td>
           <td class="py-3.5 px-5 text-right text-emerald-600 font-semibold tabular-nums">${fmtRp(k.masuk)}</td>
           <td class="py-3.5 px-5 text-right text-rose-600 font-semibold tabular-nums">${fmtRp(k.keluar)}</td>
           <td class="py-3.5 px-5 text-right font-extrabold text-slate-900 tabular-nums">${fmtRp(k.saldo)}</td>
@@ -715,12 +802,12 @@
             return `
               <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="font-bold text-sm text-slate-900 truncate">${t.keterangan || "-"}</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">${t.kantong?.nama || "-"} • ${fmtDate(t.tanggal_waktu)}</p>
+                  <p class="font-bold text-sm text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${esc(t._kantongNama || "-")} • ${fmtDate(t.tanggal_waktu)}</p>
                 </div>
                 <div class="text-right flex-shrink-0">
                   <p class="font-extrabold text-sm tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"}${fmtRp(nominal)}</p>
-                  <button type="button" onclick="hapusTransaksi('${t.id}')" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 mt-0.5">Hapus</button>
+                  <button type="button" onclick="hapusTransaksi('${esc(t.id)}')" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 mt-0.5">Hapus</button>
                 </div>
               </div>
             `;
@@ -734,11 +821,11 @@
             return `
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3.5 px-5 whitespace-nowrap text-slate-500">${fmtDate(t.tanggal_waktu)}</td>
-                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${t.kantong?.nama || "-"}</span></td>
-                <td class="py-3.5 px-5 font-semibold text-slate-800">${t.keterangan || "-"}</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${esc(t._kantongNama || "-")}</span></td>
+                <td class="py-3.5 px-5 font-semibold text-slate-800">${esc(t.keterangan || "-")}</td>
                 <td class="py-3.5 px-5 text-right text-emerald-600 font-bold tabular-nums">${isIn ? fmtRp(nominal) : "-"}</td>
                 <td class="py-3.5 px-5 text-right text-rose-600 font-bold tabular-nums">${!isIn ? fmtRp(nominal) : "-"}</td>
-                <td class="py-3.5 px-5 text-center"><button type="button" onclick="hapusTransaksi('${t.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button></td>
+                <td class="py-3.5 px-5 text-center"><button type="button" onclick="hapusTransaksi('${esc(t.id)}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button></td>
               </tr>
             `;
           }).join("")
