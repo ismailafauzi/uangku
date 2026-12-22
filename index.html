@@ -114,10 +114,14 @@
       </div>
 
       <form id="form-reimburse" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan / Divisi</label>
-            <input id="rmb-ket" required placeholder="Contoh: Parkir / Operasional" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Tanggal</label>
+            <input id="rmb-tanggal" type="date" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan</label>
+            <input id="rmb-ket" required placeholder="Contoh: Parkir" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nominal (Rp)</label>
@@ -412,10 +416,16 @@
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Kantong</span>
-            <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
-              <span>E-Statement</span>
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleHeroPrivacy()" aria-label="Sembunyikan atau tampilkan angka" class="inline-flex items-center justify-center w-8 h-8 bg-white/15 hover:bg-white/25 text-white rounded-full transition">
+                <svg id="hero-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="hero-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076"/></svg>
+              </button>
+              <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+                <span>E-Statement</span>
+              </button>
+            </div>
           </div>
           <p id="dash-saldo" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 tabular-nums">Rp 0</p>
           <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
@@ -435,26 +445,22 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <button type="button" onclick="switchMenu('kantong')" class="text-left bg-white hover:border-sky-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Kantong</p>
-            <p id="dash-box-kantong" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          <button type="button" onclick="switchMenu('kantong')" class="text-left bg-white hover:border-sky-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
           </button>
-          <button type="button" onclick="switchMenu('dompet')" class="text-left bg-white hover:border-indigo-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Dompet</p>
-            <p id="dash-box-dompet" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          <button type="button" onclick="switchMenu('dompet')" class="text-left bg-white hover:border-indigo-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
           </button>
-          <button type="button" onclick="switchMenu('piutang')" class="text-left bg-white hover:border-amber-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Piutang</p>
-            <p id="dash-box-piutang" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          <button type="button" onclick="switchMenu('piutang')" class="text-left bg-white hover:border-amber-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
           </button>
-          <button type="button" onclick="openReimburseModal()" class="text-left bg-white hover:border-emerald-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Reimburse</p>
-            <p id="dash-box-reimburse" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          <button type="button" onclick="openReimburseModal()" class="text-left bg-white hover:border-emerald-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
           </button>
         </div>
 
         <div class="md:hidden flex items-center justify-between px-1 text-xs text-slate-500">
-          <span id="status-bar-mobile" class="font-semibold">Siap</span>
+          <span id="status-bar-mobile" class="font-semibold"></span>
         </div>
       </section>
 
@@ -649,6 +655,12 @@
       return digits ? Number(digits) : 0;
     };
     const toLocalInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    const toDateInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const fmtDateOnly = (iso) => {
+      if (!iso) return "-";
+      const dt = new Date(`${iso}T00:00:00`);
+      return Number.isNaN(dt.getTime()) ? String(iso) : dt.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    };
     const fmtDateFull = (iso) => {
       const dt = new Date(iso);
       return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -677,6 +689,7 @@
     let deferredPrompt = null;
     let emailActionMode = "signin";
     let openMenuId = null;
+    let hideHeroNumbers = false;
 
     const storageKey = (name) => `fulusy_${name}_${currentUser?.id || "guest"}`;
     function loadLocal(name) {
@@ -689,9 +702,18 @@
       try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
     }
 
+    function toggleHeroPrivacy() {
+      hideHeroNumbers = !hideHeroNumbers;
+      document.getElementById("hero-eye-open").classList.toggle("hidden", hideHeroNumbers);
+      document.getElementById("hero-eye-closed").classList.toggle("hidden", !hideHeroNumbers);
+      render();
+    }
+
     // ===================== REIMBURSE MODAL =====================
     const rmbModal = document.getElementById("reimburse-modal");
     function openReimburseModal() {
+      const tglInput = document.getElementById("rmb-tanggal");
+      if (!tglInput.value) tglInput.value = toDateInput();
       renderReimburseList();
       rmbModal.classList.remove("hidden");
     }
@@ -700,10 +722,11 @@
 
     document.getElementById("form-reimburse").addEventListener("submit", (e) => {
       e.preventDefault();
+      const tanggal = document.getElementById("rmb-tanggal").value || toDateInput();
       const ket = document.getElementById("rmb-ket").value.trim();
       const nominal = parseNominal(document.getElementById("rmb-nominal").value);
       if (!ket || nominal <= 0) return;
-      state.reimburse = [{ id: String(Date.now()), ket, nominal, cair: false }, ...state.reimburse];
+      state.reimburse = [{ id: String(Date.now()), tanggal, ket, nominal, cair: false }, ...state.reimburse];
       saveLocal("reimburse", state.reimburse);
       document.getElementById("rmb-ket").value = "";
       document.getElementById("rmb-nominal").value = "";
@@ -730,7 +753,8 @@
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-2">
             <div>
               <p class="text-sm font-bold text-slate-900 ${r.cair ? "line-through text-slate-400" : ""}">${esc(r.ket)}</p>
-              <p class="text-xs font-extrabold tabular-nums text-emerald-700">${fmtRp(r.nominal)}</p>
+              <p class="text-[11px] text-slate-500">${esc(fmtDateOnly(r.tanggal))}</p>
+              <p class="text-xs font-extrabold tabular-nums text-emerald-700 mt-0.5">${fmtRp(r.nominal)}</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="toggleReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${r.cair ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${r.cair ? "Batal" : "Cair"}</button>
@@ -966,7 +990,7 @@
       estKantong.innerHTML = `<option value="all">Semua ${scope === "all" ? "Kantong & Dompet" : scope === "dompet" ? "Dompet" : "Kantong"}</option>` +
         accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
 
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = toDateInput();
       if (!estFrom.value) estFrom.value = todayStr.slice(0, 8) + "01";
       if (!estTo.value) estTo.value = todayStr;
       updateEstPreview();
@@ -996,7 +1020,7 @@
       const a = document.createElement("a");
       a.href = url;
       const tag = estScope === "all" ? "Semua" : estScope === "dompet" ? "Dompet" : "Kantong";
-      a.download = `FULUSY-E-Statement-${tag}-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `FULUSY-E-Statement-${tag}-${toDateInput()}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       estModal.classList.add("hidden");
@@ -1034,7 +1058,7 @@
         headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
         margin: { left: 14, right: 14 }
       });
-      doc.save(`FULUSY-E-Statement-${tag.replace(/\s+/g, "-")}-${new Date().toISOString().slice(0, 10)}.pdf`);
+      doc.save(`FULUSY-E-Statement-${tag.replace(/\s+/g, "-")}-${toDateInput()}.pdf`);
       estModal.classList.add("hidden");
     });
 
@@ -1141,7 +1165,7 @@
       const m = document.getElementById("status-bar-mobile");
       const dot = document.getElementById("status-dot");
       if (d) { d.textContent = msg; d.className = isError ? "text-xs font-bold text-rose-600" : "text-xs font-semibold text-slate-600"; }
-      if (m) m.textContent = isError ? "Error" : "Sync OK";
+      if (m) m.textContent = isError ? "Error" : "";
       if (dot) dot.className = isError ? "w-2 h-2 rounded-full bg-rose-500" : "w-2 h-2 rounded-full bg-emerald-500";
     }
 
@@ -1347,18 +1371,23 @@
       state.kantong.forEach((k) => ktgMap.set(String(k.id), { ...k, bucket: "kantong", masuk: 0, keluar: 0, saldo: 0 }));
       state.dompet.forEach((d) => dmpMap.set(String(d.id), { ...d, bucket: "dompet", masuk: 0, keluar: 0, saldo: 0 }));
 
-      let masuk = 0, keluar = 0;
+      let masukKantong = 0, keluarKantong = 0;
       state.transaksi.forEach((t) => {
         const nominal = Number(t.nominal) || 0;
         const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-        if (isIn) masuk += nominal; else keluar += nominal;
-
         const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
         const targetMap = bucket === "dompet" ? dmpMap : ktgMap;
         const key = String(t.kantong_id);
         const row = targetMap.get(key) || { id: key, nama: t.kantong?.nama || "Lainnya", kategori: t.kantong?.kategori || "Lainnya", bucket, masuk: 0, keluar: 0, saldo: 0 };
-        if (isIn) { row.masuk += nominal; row.saldo += nominal; }
-        else { row.keluar += nominal; row.saldo -= nominal; }
+        if (isIn) {
+          row.masuk += nominal;
+          row.saldo += nominal;
+          if (bucket === "kantong") masukKantong += nominal;
+        } else {
+          row.keluar += nominal;
+          row.saldo -= nominal;
+          if (bucket === "kantong") keluarKantong += nominal;
+        }
         targetMap.set(key, row);
         t._kantongNama = row.nama;
         t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong";
@@ -1373,15 +1402,11 @@
 
       const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
-      const totalReimburse = state.reimburse.filter(r => !r.cair).reduce((acc, r) => acc + (Number(r.nominal) || 0), 0);
 
-      document.getElementById("dash-saldo").textContent = fmtRp(ktgSaldo);
-      document.getElementById("dash-masuk").textContent = fmtRp(masuk);
-      document.getElementById("dash-keluar").textContent = fmtRp(keluar);
-      document.getElementById("dash-box-kantong").textContent = fmtRp(ktgSaldo);
-      document.getElementById("dash-box-dompet").textContent = fmtRp(dmpSaldo);
-      document.getElementById("dash-box-piutang").textContent = fmtRp(sisaPiutang);
-      document.getElementById("dash-box-reimburse").textContent = fmtRp(totalReimburse);
+      const mask = "Rp •••••••";
+      document.getElementById("dash-saldo").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
+      document.getElementById("dash-masuk").textContent = hideHeroNumbers ? mask : fmtRp(masukKantong);
+      document.getElementById("dash-keluar").textContent = hideHeroNumbers ? mask : fmtRp(keluarKantong);
 
       document.getElementById("total-saldo").textContent = fmtRp(totalSaldo);
       document.getElementById("total-dompet-card").textContent = fmtRp(dmpSaldo);
