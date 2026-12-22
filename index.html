@@ -102,6 +102,35 @@
     </div>
   </div>
 
+  <!-- ===================== REIMBURSE MODAL ===================== -->
+  <div id="reimburse-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Reimburse</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Catat & pantau klaim penggantian dana</p>
+        </div>
+        <button type="button" id="btn-close-reimburse" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
+      </div>
+
+      <form id="form-reimburse" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keterangan / Divisi</label>
+            <input id="rmb-ket" required placeholder="Contoh: Parkir / Operasional" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Nominal (Rp)</label>
+            <input id="rmb-nominal" type="text" inputmode="numeric" required placeholder="50.000" class="rupiah-input w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm transition">+ Tambah Reimburse</button>
+      </form>
+
+      <div id="reimburse-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <!-- ===================== EDIT KANTONG / DOMPET MODAL ===================== -->
   <div id="edit-kantong-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <form id="form-edit-kantong" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
@@ -382,8 +411,8 @@
       <section id="view-dashboard" class="view space-y-5">
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Saldo Bersih</span>
-            <button type="button" onclick="openEstModal('all')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200">Total Kantong</span>
+            <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
               <span>E-Statement</span>
             </button>
@@ -404,6 +433,26 @@
             <button type="button" onclick="openTrxModal('Pengeluaran')" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-[0.99] font-extrabold py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-1.5"><span>−</span> Pengeluaran</button>
           </div>
         </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button type="button" onclick="switchMenu('kantong')" class="text-left bg-white hover:border-sky-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Kantong</p>
+            <p id="dash-box-kantong" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </button>
+          <button type="button" onclick="switchMenu('dompet')" class="text-left bg-white hover:border-indigo-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Dompet</p>
+            <p id="dash-box-dompet" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </button>
+          <button type="button" onclick="switchMenu('piutang')" class="text-left bg-white hover:border-amber-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Piutang</p>
+            <p id="dash-box-piutang" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </button>
+          <button type="button" onclick="openReimburseModal()" class="text-left bg-white hover:border-emerald-300 p-5 rounded-3xl border border-slate-200/80 shadow-sm transition">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Reimburse</p>
+            <p id="dash-box-reimburse" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 tabular-nums">Rp 0</p>
+          </button>
+        </div>
+
         <div class="md:hidden flex items-center justify-between px-1 text-xs text-slate-500">
           <span id="status-bar-mobile" class="font-semibold">Siap</span>
         </div>
@@ -621,7 +670,7 @@
 
     let currentUser = null;
     let isPasswordRecovery = false;
-    let state = { kantong: [], dompet: [], transaksi: [], piutang: [] };
+    let state = { kantong: [], dompet: [], transaksi: [], piutang: [], reimburse: [] };
     let bucketViewMode = { kantong: "grid", dompet: "grid" };
     let estScope = "all";
     let dragInfo = null;
@@ -638,6 +687,58 @@
     }
     function saveLocal(name, list) {
       try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
+    }
+
+    // ===================== REIMBURSE MODAL =====================
+    const rmbModal = document.getElementById("reimburse-modal");
+    function openReimburseModal() {
+      renderReimburseList();
+      rmbModal.classList.remove("hidden");
+    }
+    document.getElementById("btn-close-reimburse").addEventListener("click", () => rmbModal.classList.add("hidden"));
+    rmbModal.addEventListener("click", (e) => { if (e.target === rmbModal) rmbModal.classList.add("hidden"); });
+
+    document.getElementById("form-reimburse").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ket = document.getElementById("rmb-ket").value.trim();
+      const nominal = parseNominal(document.getElementById("rmb-nominal").value);
+      if (!ket || nominal <= 0) return;
+      state.reimburse = [{ id: String(Date.now()), ket, nominal, cair: false }, ...state.reimburse];
+      saveLocal("reimburse", state.reimburse);
+      document.getElementById("rmb-ket").value = "";
+      document.getElementById("rmb-nominal").value = "";
+      render();
+      renderReimburseList();
+    });
+
+    function toggleReimburse(id) {
+      state.reimburse = state.reimburse.map((r) => String(r.id) === String(id) ? { ...r, cair: !r.cair } : r);
+      saveLocal("reimburse", state.reimburse);
+      render();
+      renderReimburseList();
+    }
+    function hapusReimburse(id) {
+      state.reimburse = state.reimburse.filter((r) => String(r.id) !== String(id));
+      saveLocal("reimburse", state.reimburse);
+      render();
+      renderReimburseList();
+    }
+    function renderReimburseList() {
+      const el = document.getElementById("reimburse-list");
+      el.innerHTML = state.reimburse.length
+        ? state.reimburse.map((r) => `
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-900 ${r.cair ? "line-through text-slate-400" : ""}">${esc(r.ket)}</p>
+              <p class="text-xs font-extrabold tabular-nums text-emerald-700">${fmtRp(r.nominal)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${r.cair ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${r.cair ? "Batal" : "Cair"}</button>
+              <button type="button" onclick="hapusReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p class="text-xs text-slate-400 text-center py-4">Belum ada catatan reimburse.</p>`;
     }
 
     function toggleAddForm(bucket) {
@@ -797,7 +898,6 @@
       setStatus(`Tersimpan di ${bucket === "dompet" ? "Dompet" : "Kantong"}.`);
     });
 
-    // ===================== E-STATEMENT (ALL / KANTONG / DOMPET) =====================
     const estModal = document.getElementById("estatement-modal");
     const estPeriode = document.getElementById("est-periode");
     const estCustom = document.getElementById("est-custom-range");
@@ -1173,6 +1273,7 @@
       state.dompet = dmpLocal;
       state.transaksi = trxLocal;
       state.piutang = loadLocal("piutang");
+      state.reimburse = loadLocal("reimburse");
 
       render();
       setStatus(`Terhubung • ${state.transaksi.length} transaksi • ${new Date().toLocaleTimeString("id-ID")}`);
@@ -1270,9 +1371,18 @@
       const selisih = dmpSaldo - ktgSaldo;
       const totalSaldo = ktgSaldo + dmpSaldo;
 
-      document.getElementById("dash-saldo").textContent = fmtRp(totalSaldo);
+      const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+      const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+      const totalReimburse = state.reimburse.filter(r => !r.cair).reduce((acc, r) => acc + (Number(r.nominal) || 0), 0);
+
+      document.getElementById("dash-saldo").textContent = fmtRp(ktgSaldo);
       document.getElementById("dash-masuk").textContent = fmtRp(masuk);
       document.getElementById("dash-keluar").textContent = fmtRp(keluar);
+      document.getElementById("dash-box-kantong").textContent = fmtRp(ktgSaldo);
+      document.getElementById("dash-box-dompet").textContent = fmtRp(dmpSaldo);
+      document.getElementById("dash-box-piutang").textContent = fmtRp(sisaPiutang);
+      document.getElementById("dash-box-reimburse").textContent = fmtRp(totalReimburse);
+
       document.getElementById("total-saldo").textContent = fmtRp(totalSaldo);
       document.getElementById("total-dompet-card").textContent = fmtRp(dmpSaldo);
       document.getElementById("total-kantong-card").textContent = fmtRp(ktgSaldo);
@@ -1282,8 +1392,6 @@
       renderBucketCards("kantong", ktgRows);
       renderBucketCards("dompet", dmpRows);
 
-      const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
-      const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       document.getElementById("piutang-total-aktif").textContent = fmtRp(sisaPiutang);
       document.getElementById("hutang-total-aktif").textContent = fmtRp(sisaHutang);
 
