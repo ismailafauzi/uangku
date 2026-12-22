@@ -411,7 +411,7 @@
       if (el) el.classList.add("is-hidden");
     }
 
-    function buildCenteredIconDataUrl(img, size = 512, paddingRatio = 0.2) {
+    function buildCenteredIconDataUrl(img, size = 512, paddingRatio = 0.16) {
       const canvas = document.createElement("canvas");
       canvas.width = size;
       canvas.height = size;
@@ -448,14 +448,14 @@
           name: "FULUSY - Keuangan Pribadi",
           short_name: "FULUSY",
           description: "Aplikasi pencatatan masuk & keluar uang pribadi multi-kantong",
-          start_url: "/",
+          start_url: "./",
+          scope: "./",
           display: "standalone",
           background_color: "#0f172a",
           theme_color: "#0f172a",
           icons: [
             { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any" },
-            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "maskable" }
+            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any" }
           ]
         };
         document.getElementById("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
@@ -474,8 +474,8 @@
 
       if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = "fulusy-v6";
-          self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/"]))); self.skipWaiting(); });
+          const CACHE = "fulusy-v7";
+          self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"]))); self.skipWaiting(); });
           self.addEventListener("fetch", e => {
             if (e.request.method !== "GET" || e.request.url.includes("supabase.co")) return;
             e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
