@@ -968,6 +968,11 @@
     });
 
     const estModal = document.getElementById("estatement-modal"), estPeriode = document.getElementById("est-periode"), estCustom = document.getElementById("est-custom-range"), estFrom = document.getElementById("est-from"), estTo = document.getElementById("est-to"), estKantong = document.getElementById("est-kantong");
+    function getEstScopeLabel() {
+      if (estScope === "kantong") return "Total Kantong";
+      if (estScope === "dompet") return "Total Dompet";
+      return "Semua Akun";
+    }
     function getFilteredStatementRows() {
       const p = estPeriode.value, kId = estKantong.value, now = new Date();
       return state.transaksi.filter((t) => {
@@ -985,6 +990,7 @@
     function getEstPeriodLabel() { const p = estPeriode.value; return p === "month" ? "Bulan Ini" : p === "7d" ? "7 Hari Terakhir" : p === "custom" ? `${estFrom.value || "..."} s/d ${estTo.value || "..."}` : "Semua Transaksi"; }
     function openEstModal(scope = "all") {
       estScope = scope;
+      document.getElementById("est-modal-title").textContent = `Download E-Statement (${getEstScopeLabel()})`;
       const accounts = scope === "kantong" ? state.kantong.map((k) => ({ id: k.id, label: k.nama })) : scope === "dompet" ? state.dompet.map((d) => ({ id: d.id, label: d.nama })) : [...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })), ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))];
       estKantong.innerHTML = `<option value="all">Semua</option>` + accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
       const today = toDateInput(); if (!estFrom.value) estFrom.value = today.slice(0, 8) + "01"; if (!estTo.value) estTo.value = today;
@@ -998,9 +1004,19 @@
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = getFilteredStatementRows(); if (!rows.length) return alert("Tidak ada transaksi.");
       let m = 0, k = 0;
-      const lines = [["Tanggal & Waktu", "Tipe", "Jenis", "Nama", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
+      const lines = [
+        [`"FULUSY — E-Statement (${getEstScopeLabel()})"`].join(";"),
+        [`"Akun: ${currentUser?.email || "-"} | Periode: ${getEstPeriodLabel()}"`].join(";"),
+        ["Tanggal & Waktu", "Tipe", "Jenis", "Nama", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")
+      ];
       rows.forEach((t) => { const isIn = String(t.tipe).toLowerCase() === "pemasukan", nom = Number(t.nominal) || 0; if (isIn) m += nom; else k += nom; const c = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`; lines.push([c(fmtDateFull(t.tanggal_waktu)), c(isIn ? "Pemasukan" : "Pengeluaran"), c(t._bucketLabel || "Kantong"), c(t._kantongNama || "-"), c(t.keterangan || "-"), isIn ? nom : 0, !isIn ? nom : 0].join(";")); });
-      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, `""`, m, k].join(";"));
+      const saldo = m - k;
+      lines.push(
+        "",
+        [`"TOTAL PEMASUKAN"`, "", "", "", "", m, 0].join(";"),
+        [`"TOTAL PENGELUARAN"`, "", "", "", "", 0, k].join(";"),
+        [`"SALDO"`, "", "", "", "", saldo, 0].join(";")
+      );
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" })); a.download = `FULUSY-E-Statement-${toDateInput()}.csv`; document.body.appendChild(a); a.click(); a.remove(); estModal.classList.add("hidden");
     });
 
@@ -1009,9 +1025,24 @@
       const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       let m = 0, k = 0;
       const body = rows.map((t) => { const isIn = String(t.tipe).toLowerCase() === "pemasukan", nom = Number(t.nominal) || 0; if (isIn) m += nom; else k += nom; return [fmtDateFull(t.tanggal_waktu), `${t._bucketLabel || "Kantong"}: ${t._kantongNama || "-"}`, t.keterangan || "-", isIn ? fmtRp(nom) : "-", !isIn ? fmtRp(nom) : "-"]; });
-      doc.setFillColor(15, 23, 42); doc.rect(0, 0, 210, 32, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("FULUSY — E-Statement", 14, 15);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253); doc.text(`Akun: ${currentUser?.email || "-"} | Periode: ${getEstPeriodLabel()}`, 14, 23);
-      doc.autoTable({ startY: 42, head: [["Tanggal", "Akun", "Keterangan", "Masuk", "Keluar"]], body, styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [2, 132, 199] } });
+      const saldo = m - k;
+      doc.setFillColor(10, 18, 34); doc.rect(0, 0, 210, 34, "F");
+      doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(17);
+      doc.text(`FULUSY — E-Statement (${getEstScopeLabel()})`, 14, 15);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253);
+      doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}`, 14, 25);
+      doc.setFillColor(255, 255, 255); doc.rect(0, 34, 210, 13, "F");
+      doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+      doc.text(`Masuk: ${fmtRp(m)}  |  Keluar: ${fmtRp(k)}  |  Saldo: ${fmtRp(saldo)}`, 14, 42.5);
+      doc.autoTable({
+        startY: 50,
+        head: [["Tanggal", "Akun", "Keterangan", "Masuk", "Keluar"]],
+        body,
+        foot: [["", "", "TOTAL / SALDO", fmtRp(m), fmtRp(k)]],
+        styles: { fontSize: 8.5, cellPadding: 3 },
+        headStyles: { fillColor: [2, 132, 199] },
+        footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: "bold" }
+      });
       doc.save(`FULUSY-E-Statement-${toDateInput()}.pdf`); estModal.classList.add("hidden");
     });
 
