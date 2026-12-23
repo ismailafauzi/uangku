@@ -111,6 +111,34 @@
     </div>
   </div>
 
+  <!-- ===================== MODAL BAYAR CICIL PIUTANG / HUTANG ===================== -->
+  <div id="cicil-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <form id="form-cicil-piutang" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="cicil-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Bayar Cicil</p>
+          <h3 id="cicil-title" class="text-lg font-extrabold text-slate-900">Nama</h3>
+          <p id="cicil-sisa" class="text-xs font-bold text-slate-500 mt-0.5 tabular-nums">Sisa: Rp 0</p>
+        </div>
+        <button type="button" id="btn-close-cicil" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Batal</button>
+      </div>
+      <input id="cicil-ptg-id" type="hidden" />
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Bayar Cicil</label>
+        <input id="cicil-tanggal" type="date" required class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:bg-white focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nominal Cicilan (Rp)</label>
+        <input id="cicil-nominal" type="text" inputmode="numeric" required placeholder="50.000" class="rupiah-input w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base font-bold tabular-nums outline-none focus:bg-white focus:border-sky-500" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Catatan (Opsional)</label>
+        <input id="cicil-catatan" placeholder="Contoh: Transfer BCA / Tunai" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:bg-white focus:border-sky-500" />
+      </div>
+      <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition">Simpan Cicilan</button>
+    </form>
+  </div>
+
   <!-- ===================== MUTASI PEMASUKAN / PENGELUARAN (DASHBOARD) ===================== -->
   <div id="mutasi-tipe-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
@@ -522,38 +550,34 @@
           </div>
         </div>
 
-        <!-- 4 KARTU PINTASAN: 2x2 DI HP, 4 KOLOM DI DESKTOP, RATA TENGAH -->
+        <!-- 4 KARTU PINTASAN: 2x2 DI HP, TANPA ANGKA NOMINAL -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
             </div>
-            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
-            <p id="dash-ktg-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
           </button>
 
-          <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
             </div>
-            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
-            <p id="dash-dmp-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
           </button>
 
-          <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
             </div>
-            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
-            <p id="dash-ptg-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
           </button>
 
-          <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             </div>
-            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
-            <p id="dash-rmb-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
           </button>
         </div>
 
@@ -665,7 +689,7 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Piutang & Hutang</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Catat uang yang dipinjamkan & pinjaman ke orang lain</p>
+            <p class="text-xs sm:text-sm text-slate-500">Catat pinjaman, bayar cicil, & pantau riwayat tanggalnya</p>
           </div>
           <div class="flex items-center gap-2">
             <div class="bg-white border border-slate-200/80 rounded-2xl px-3.5 py-2 text-right shadow-sm">
@@ -708,7 +732,7 @@
           </div>
           <button id="ptg-submit-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 rounded-2xl text-sm font-extrabold transition">+ Tambah Piutang</button>
         </form>
-        <div id="piutang-list" class="space-y-2.5"></div>
+        <div id="piutang-list" class="space-y-3"></div>
       </section>
     </main>
 
@@ -854,6 +878,81 @@
       const list = state[bucket === "dompet" ? "dompet" : "kantong"] || [];
       const found = list.find((x) => String(x.id) === String(id));
       return found?.nama || (bucket === "dompet" ? "Dompet" : "Kantong");
+    }
+
+    // ===================== CICILAN PIUTANG / HUTANG =====================
+    const cicilModal = document.getElementById("cicil-modal");
+    document.getElementById("btn-close-cicil").addEventListener("click", () => cicilModal.classList.add("hidden"));
+    cicilModal.addEventListener("click", (e) => { if (e.target === cicilModal) cicilModal.classList.add("hidden"); });
+
+    function getPiutangMetrics(p) {
+      const pokok = Number(p.nominal) || 0;
+      const cicilan = Array.isArray(p.cicilan) ? p.cicilan : [];
+      const terbayar = cicilan.reduce((acc, c) => acc + (Number(c.nominal) || 0), 0);
+      const sisa = Math.max(0, pokok - terbayar);
+      const isLunas = Boolean(p.lunas) || sisa === 0;
+      return { pokok, terbayar, sisa, isLunas, cicilan };
+    }
+
+    function openCicilModal(encodedId) {
+      const id = dec(encodedId);
+      const p = state.piutang.find((x) => String(x.id) === String(id));
+      if (!p) return;
+      const m = getPiutangMetrics(p);
+      const isHutang = p.jenis === "hutang";
+
+      document.getElementById("cicil-ptg-id").value = p.id;
+      document.getElementById("cicil-badge").textContent = isHutang ? "Bayar Cicil Hutang" : "Terima Cicil Piutang";
+      document.getElementById("cicil-title").textContent = p.nama || "-";
+      document.getElementById("cicil-sisa").textContent = `Pokok: ${fmtRp(m.pokok)} • Sisa: ${fmtRp(m.sisa)}`;
+      document.getElementById("cicil-tanggal").value = toDateInput();
+      document.getElementById("cicil-nominal").value = "";
+      document.getElementById("cicil-catatan").value = "";
+      cicilModal.classList.remove("hidden");
+      document.getElementById("cicil-nominal").focus();
+    }
+
+    document.getElementById("form-cicil-piutang").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("cicil-ptg-id").value;
+      const tanggal = document.getElementById("cicil-tanggal").value || toDateInput();
+      const nominal = parseNominal(document.getElementById("cicil-nominal").value);
+      const catatan = document.getElementById("cicil-catatan").value.trim();
+      if (!id || nominal <= 0) return showToast("Nominal cicilan harus lebih dari 0.", "error");
+
+      state.piutang = state.piutang.map((p) => {
+        if (String(p.id) !== String(id)) return p;
+        const cicilanLama = Array.isArray(p.cicilan) ? p.cicilan : [];
+        const cicilanBaru = [
+          { id: `c_${Date.now()}`, tanggal, nominal, catatan },
+          ...cicilanLama
+        ];
+        const terbayar = cicilanBaru.reduce((acc, c) => acc + (Number(c.nominal) || 0), 0);
+        const sisa = Math.max(0, (Number(p.nominal) || 0) - terbayar);
+        return { ...p, cicilan: cicilanBaru, lunas: sisa === 0 };
+      });
+
+      saveLocal("piutang", state.piutang);
+      cicilModal.classList.add("hidden");
+      render();
+      setStatus("Cicilan tersimpan.");
+      showToast(`Berhasil! Cicilan ${fmtRp(nominal)} (${fmtDateOnly(tanggal)}) tersimpan.`);
+    });
+
+    function hapusCicilan(encodedPtgId, encodedCicilId) {
+      const ptgId = dec(encodedPtgId);
+      const cicilId = dec(encodedCicilId);
+      if (!confirm("Hapus riwayat cicilan ini?")) return;
+      state.piutang = state.piutang.map((p) => {
+        if (String(p.id) !== String(ptgId)) return p;
+        const cicilanBaru = (Array.isArray(p.cicilan) ? p.cicilan : []).filter((c) => String(c.id) !== String(cicilId));
+        const terbayar = cicilanBaru.reduce((acc, c) => acc + (Number(c.nominal) || 0), 0);
+        const sisa = Math.max(0, (Number(p.nominal) || 0) - terbayar);
+        return { ...p, cicilan: cicilanBaru, lunas: sisa === 0 };
+      });
+      saveLocal("piutang", state.piutang);
+      render();
+      showToast("Riwayat cicilan dihapus.");
     }
 
     async function hapusTransaksi(encodedId, source = "") {
@@ -1512,7 +1611,7 @@
       const catatan = document.getElementById("ptg-catatan").value.trim();
       if (!nama || !Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
 
-      const item = { id: String(Date.now()), jenis, nama, jatuh_tempo, nominal, catatan, lunas: false, created_at: new Date().toISOString() };
+      const item = { id: String(Date.now()), jenis, nama, jatuh_tempo, nominal, catatan, cicilan: [], lunas: false, created_at: new Date().toISOString() };
       state.piutang = [item, ...state.piutang];
       saveLocal("piutang", state.piutang);
       document.getElementById("ptg-nama").value = "";
@@ -1797,19 +1896,17 @@
       const dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
       const selisih = dmpSaldo - ktgSaldo;
 
-      const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
-      const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
-      const sisaReimburse = state.reimburse.filter(r => !r.cair).reduce((acc, r) => acc + (Number(r.nominal) || 0), 0);
+      const sisaPiutang = state.piutang
+        .filter(p => p.jenis !== "hutang")
+        .reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
+      const sisaHutang = state.piutang
+        .filter(p => p.jenis === "hutang")
+        .reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
 
       const mask = "Rp •••••••";
       document.getElementById("dash-saldo").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
       document.getElementById("dash-masuk").textContent = hideHeroNumbers ? mask : fmtRp(masukKantong);
       document.getElementById("dash-keluar").textContent = hideHeroNumbers ? mask : fmtRp(keluarKantong);
-
-      document.getElementById("dash-ktg-val").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
-      document.getElementById("dash-dmp-val").textContent = hideHeroNumbers ? mask : fmtRp(dmpSaldo);
-      document.getElementById("dash-ptg-val").textContent = hideHeroNumbers ? mask : fmtRp(sisaPiutang);
-      document.getElementById("dash-rmb-val").textContent = hideHeroNumbers ? mask : fmtRp(sisaReimburse);
 
       document.getElementById("kantong-total-saldo").textContent = fmtRp(ktgSaldo);
       document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
@@ -1826,21 +1923,45 @@
       document.getElementById("piutang-list").innerHTML = state.piutang.length
         ? state.piutang.map(p => {
           const isHutang = p.jenis === "hutang";
+          const m = getPiutangMetrics(p);
+          const eid = enc(p.id);
+          const cicilanHtml = m.cicilan.length
+            ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Riwayat Cicilan (${m.cicilan.length})</p>
+                ${m.cicilan.map(c => `
+                  <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
+                    <div class="min-w-0">
+                      <span class="font-bold text-slate-700">${esc(fmtDateOnly(c.tanggal))}</span>
+                      ${c.catatan ? `<span class="text-slate-500"> • ${esc(c.catatan)}</span>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                      <span class="font-extrabold text-emerald-700 tabular-nums">${fmtRp(c.nominal)}</span>
+                      <button type="button" onclick="hapusCicilan('${eid}','${enc(c.id)}')" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>`
+            : "";
+
           return `
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <p class="font-extrabold text-sm text-slate-900 ${p.lunas ? "line-through text-slate-400" : ""}">${esc(p.nama)}</p>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isHutang ? "bg-rose-50 text-rose-700" : "bg-sky-50 text-sky-700"}">${isHutang ? "Hutang (Pinjam)" : "Piutang"}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.lunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${p.lunas ? "Lunas" : "Belum Lunas"}</span>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <p class="font-extrabold text-sm text-slate-900 ${m.isLunas ? "line-through text-slate-400" : ""}">${esc(p.nama)}</p>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isHutang ? "bg-rose-50 text-rose-700" : "bg-sky-50 text-sky-700"}">${isHutang ? "Hutang" : "Piutang"}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${m.isLunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${m.isLunas ? "Lunas" : "Belum Lunas"}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${esc(p.catatan || "-")}${p.jatuh_tempo ? ` • Tempo: ${esc(fmtDateOnly(p.jatuh_tempo))}` : ""}</p>
+                <p class="text-xs font-bold text-slate-700 mt-1 tabular-nums">Pokok: ${fmtRp(m.pokok)} • Terbayar: ${fmtRp(m.terbayar)} • <span class="${isHutang ? "text-rose-600" : "text-amber-600"}">Sisa: ${fmtRp(m.sisa)}</span></p>
               </div>
-              <p class="text-xs text-slate-500 mt-0.5">${esc(p.catatan || "-")}${p.jatuh_tempo ? ` • Tempo: ${esc(p.jatuh_tempo)}` : ""}</p>
+              <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 flex-shrink-0">
+                ${!m.isLunas ? `<button type="button" onclick="openCicilModal('${eid}')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">Bayar Cicil</button>` : ""}
+                <button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${m.isLunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${m.isLunas ? "Batal" : "Lunas"}</button>
+                <button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <p class="font-extrabold text-sm tabular-nums ${isHutang ? "text-rose-600" : "text-slate-900"} mr-1">${fmtRp(p.nominal)}</p>
-              <button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl ${p.lunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${p.lunas ? "Batal" : "Tandai Lunas"}</button>
-              <button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
-            </div>
+            ${cicilanHtml}
           </div>`;
         }).join("")
         : `<div class="bg-white p-6 rounded-2xl border border-slate-200/80 text-center text-xs text-slate-400">Belum ada catatan piutang atau hutang.</div>`;
