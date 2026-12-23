@@ -17,76 +17,33 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    html, body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .fulusy-hero {
-      background:
-        radial-gradient(110% 120% at 100% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0) 60%),
-        linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #0284c7 100%);
-    }
-    .fulusy-brand-bg {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.45), transparent 50%),
-        linear-gradient(160deg, #0f172a 0%, #0369a1 60%, #0284c7 100%);
-    }
-    .wondr-rail {
-      display: flex;
-      gap: 0.875rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 0.5rem;
-      scrollbar-width: none;
-    }
+    :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    html, body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #0f172a; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .fulusy-hero { background: radial-gradient(110% 120% at 100% 0%, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0) 60%), linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #0284c7 100%); }
+    .fulusy-brand-bg { background: radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.35), transparent 45%), radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.45), transparent 50%), linear-gradient(160deg, #0f172a 0%, #0369a1 60%, #0284c7 100%); }
+    .wondr-rail { display: flex; gap: 0.875rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; scrollbar-width: none; }
     .wondr-rail::-webkit-scrollbar { display: none; }
-    .wondr-card {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-      background: linear-gradient(145deg, #0f172a 0%, #0c4a6e 60%, #0369a1 100%);
-      color: #fff;
-    }
+    .wondr-card { flex: 0 0 82%; scroll-snap-align: start; background: linear-gradient(145deg, #0f172a 0%, #0c4a6e 60%, #0369a1 100%); color: #fff; }
     @media (min-width: 640px) { .wondr-card { flex: 0 0 46%; } }
     @media (min-width: 1024px) { .wondr-card { flex: 0 0 32%; } }
     .drag-over { outline: 2px dashed #0284c7; outline-offset: 2px; }
-    .glass-surface {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
+    .glass-surface { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .pb-safe { padding-bottom: calc(6.75rem + var(--safe-bottom)); }
     .pt-safe { padding-top: calc(0.85rem + var(--safe-top)); }
     .nav-safe { padding-bottom: calc(0.65rem + var(--safe-bottom)); }
-    #splash-screen {
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    #splash-screen.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #toast-notif {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+    #splash-screen { transition: opacity 0.3s ease, visibility 0.3s ease; }
+    #splash-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #toast-notif { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
 </head>
 <body class="min-h-screen bg-[#eef2f6] selection:bg-sky-200 selection:text-sky-950">
 
-  <!-- ===================== TOAST NOTIFIKASI BERHASIL ===================== -->
   <div id="toast-notif" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none opacity-0 -translate-y-2 max-w-[92vw]">
     <span id="toast-icon" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0">✓</span>
     <span id="toast-text" class="truncate">Berhasil disimpan!</span>
   </div>
 
-  <!-- ===================== SPLASH OVERLAY ===================== -->
   <div id="splash-screen" class="fixed inset-0 z-50 fulusy-brand-bg flex flex-col items-center justify-center px-6 text-white">
     <div class="w-24 h-24 rounded-[28px] bg-white shadow-2xl ring-4 ring-white/25 flex items-center justify-center overflow-hidden p-1.5">
       <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('splash-fb').classList.remove('hidden')" alt="FULUSY" class="w-full h-full object-contain rounded-2xl" />
@@ -96,22 +53,18 @@
     <p class="text-xs text-sky-200 mt-1">Menyiapkan data...</p>
   </div>
 
-  <!-- ===================== INSTALL GUIDE MODAL ===================== -->
   <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900">Install FULUSY di HP</h3>
-          <p id="install-guide-text" class="text-xs text-slate-600 mt-1 leading-relaxed">
-            Jika prompt install otomatis tidak muncul, buka menu browser (<b>⋮</b> di Chrome Android atau <b>Bagikan</b> di Safari iPhone) lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.
-          </p>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Buka menu browser lalu pilih <b>Tambahkan ke Layar Utama / Install Aplikasi</b>.</p>
         </div>
         <button type="button" id="btn-close-install-modal" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================== MODAL BAYAR CICIL PIUTANG / HUTANG ===================== -->
   <div id="cicil-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <form id="form-cicil-piutang" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -139,7 +92,6 @@
     </form>
   </div>
 
-  <!-- ===================== MUTASI PEMASUKAN / PENGELUARAN (DASHBOARD) ===================== -->
   <div id="mutasi-tipe-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
@@ -150,7 +102,6 @@
         </div>
         <button type="button" id="btn-close-mutasi-tipe" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
-
       <form id="form-mutasi-tipe-trx" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
         <input id="mutasi-tipe-value" type="hidden" value="Pemasukan" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -163,12 +114,10 @@
         </div>
         <button id="mutasi-tipe-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition">+ Tambah Pemasukan</button>
       </form>
-
       <div id="mutasi-tipe-list" class="space-y-2"></div>
     </div>
   </div>
 
-  <!-- ===================== MUTASI KANTONG / DOMPET MODAL ===================== -->
   <div id="mutasi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
@@ -179,12 +128,10 @@
         </div>
         <button type="button" id="btn-close-mutasi" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
-
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" id="mutasi-btn-masuk" onclick="setMutasiFormTipe('Pemasukan')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">+ Pemasukan</button>
-        <button type="button" id="mutasi-btn-keluar" onclick="setMutasiFormTipe('Pengeluaran')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">− Pengeluaran</button>
+        <button type="button" onclick="setMutasiFormTipe('Pemasukan')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">+ Pemasukan</button>
+        <button type="button" onclick="setMutasiFormTipe('Pengeluaran')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm transition">− Pengeluaran</button>
       </div>
-
       <form id="form-mutasi-trx" class="hidden space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
         <input id="mutasi-trx-tipe" type="hidden" value="Pemasukan" />
         <div class="flex items-center justify-between">
@@ -198,12 +145,10 @@
         <input id="mutasi-trx-ket" required placeholder="Keterangan (mis. Gaji / Kopi)" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
         <button id="mutasi-trx-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition">Simpan Pemasukan</button>
       </form>
-
       <div id="mutasi-list" class="space-y-2"></div>
     </div>
   </div>
 
-  <!-- ===================== REIMBURSE MODAL ===================== -->
   <div id="reimburse-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
@@ -213,7 +158,6 @@
         </div>
         <button type="button" id="btn-close-reimburse" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
-
       <form id="form-reimburse" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
@@ -231,12 +175,10 @@
         </div>
         <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm transition">+ Tambah Reimburse</button>
       </form>
-
       <div id="reimburse-list" class="space-y-2"></div>
     </div>
   </div>
 
-  <!-- ===================== EDIT KANTONG / DOMPET MODAL ===================== -->
   <div id="edit-kantong-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <form id="form-edit-kantong" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -250,21 +192,16 @@
       <input id="edit-ktg-bucket" type="hidden" value="kantong" />
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama</label>
-        <input id="edit-ktg-nama" required placeholder="Nama kantong / dompet"
-          class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+        <input id="edit-ktg-nama" required placeholder="Nama kantong / dompet" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
       </div>
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kategori</label>
-        <input id="edit-ktg-kategori" placeholder="Kategori"
-          class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
+        <input id="edit-ktg-kategori" placeholder="Kategori" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base sm:text-sm focus:bg-white focus:border-sky-500 outline-none" />
       </div>
-      <button type="submit" id="btn-save-edit-kantong" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/20 transition">
-        Simpan Perubahan
-      </button>
+      <button type="submit" id="btn-save-edit-kantong" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/20 transition">Simpan Perubahan</button>
     </form>
   </div>
 
-  <!-- ===================== TRANSAKSI MODAL (DARI DASHBOARD) ===================== -->
   <div id="trx-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <form id="form-trx-modal" class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -304,7 +241,6 @@
     </form>
   </div>
 
-  <!-- ===================== E-STATEMENT MODAL ===================== -->
   <div id="estatement-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-[28px] p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
@@ -314,7 +250,6 @@
         </div>
         <button type="button" id="btn-close-estatement" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
       </div>
-
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Periode</label>
@@ -325,7 +260,6 @@
             <option value="custom">Pilih Rentang Tanggal</option>
           </select>
         </div>
-
         <div id="est-custom-range" class="hidden grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-500 mb-1">Dari</label>
@@ -336,7 +270,6 @@
             <input id="est-to" type="date" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs focus:bg-white focus:border-sky-500 outline-none" />
           </div>
         </div>
-
         <div id="est-kantong-wrap">
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Filter Kantong / Dompet</label>
           <select id="est-kantong" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:bg-white focus:border-sky-500 outline-none">
@@ -344,34 +277,22 @@
           </select>
         </div>
       </div>
-
       <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between text-xs">
         <span class="text-slate-500 font-semibold">Transaksi terpilih:</span>
         <span id="est-preview-count" class="font-extrabold text-slate-900 tabular-nums">0 transaksi</span>
       </div>
-
       <div class="grid grid-cols-2 gap-3 pt-1">
-        <button type="button" id="btn-export-pdf" class="bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">
-          Download PDF
-        </button>
-        <button type="button" id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">
-          Spreadsheet (CSV)
-        </button>
+        <button type="button" id="btn-export-pdf" class="bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">Download PDF</button>
+        <button type="button" id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-3.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">Spreadsheet (CSV)</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================== AUTH SCREEN ===================== -->
   <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 fulusy-brand-bg">
     <div class="w-full max-w-md glass-surface rounded-[32px] shadow-2xl border border-white/70 p-6 sm:p-8 space-y-6">
       <div class="flex flex-col items-center text-center space-y-3">
         <div class="w-24 h-24 rounded-[26px] bg-white shadow-xl ring-4 ring-white/80 flex items-center justify-center overflow-hidden p-1.5">
-          <img
-            src="./logo-fulusy.png"
-            onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')"
-            alt="FULUSY Logo"
-            class="w-full h-full object-contain rounded-[20px]"
-          />
+          <img src="./logo-fulusy.png" onerror="this.style.display='none'; document.getElementById('auth-logo-fallback').classList.remove('hidden')" alt="FULUSY Logo" class="w-full h-full object-contain rounded-[20px]" />
           <div id="auth-logo-fallback" class="hidden w-full h-full rounded-[20px] fulusy-hero text-white flex items-center justify-center font-extrabold text-4xl">F</div>
         </div>
         <div>
@@ -379,14 +300,11 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-1">Arus kas pribadi, kantong terpisah, instan di HP</p>
         </div>
       </div>
-
       <div id="auth-alert" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed"></div>
-
       <form id="form-auth-email" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email</label>
-          <input id="auth-email" type="email" autocomplete="email" required placeholder="nama@email.com"
-            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -394,17 +312,10 @@
             <button type="button" id="btn-open-forgot" class="text-xs font-bold text-sky-600 hover:text-sky-700">Lupa password?</button>
           </div>
           <div class="relative">
-            <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter"
-              class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
-            <button type="button" id="btn-toggle-password" aria-label="Lihat atau sembunyikan password"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
-              <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" />
-              </svg>
+            <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+            <button type="button" id="btn-toggle-password" aria-label="Lihat atau sembunyikan password" class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
+              <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><circle cx="12" cy="12" r="3" /></svg>
+              <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" /></svg>
             </button>
           </div>
         </div>
@@ -413,38 +324,27 @@
           <button type="submit" data-mode="signup" class="auth-email-btn bg-slate-900 hover:bg-slate-800 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm transition">Daftar Baru</button>
         </div>
       </form>
-
       <form id="form-forgot-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Reset Password</label>
-          <input id="forgot-email" type="email" required placeholder="nama@email.com"
-            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+          <input id="forgot-email" type="email" required placeholder="nama@email.com" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
         </div>
         <button type="submit" id="btn-send-reset" class="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg shadow-sky-600/25 transition">Kirim Link Reset</button>
         <button type="button" id="btn-back-login" class="w-full text-xs font-bold text-slate-500 hover:text-slate-900 py-1.5">← Kembali ke Masuk</button>
       </form>
-
       <form id="form-update-password" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Baru</label>
           <div class="relative">
-            <input id="new-password" type="password" required minlength="6" placeholder="Minimal 6 karakter"
-              class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
-            <button type="button" id="btn-toggle-new-password" aria-label="Lihat atau sembunyikan password baru"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
-              <svg id="new-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <svg id="new-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" />
-              </svg>
+            <input id="new-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-2xl border border-slate-200 bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition" />
+            <button type="button" id="btn-toggle-new-password" aria-label="Lihat atau sembunyikan password baru" class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-slate-400 hover:text-slate-700">
+              <svg id="new-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><circle cx="12" cy="12" r="3" /></svg>
+              <svg id="new-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.414 13.42M9.88 4.24A9.94 9.94 0 0112 4c4.478 0 8.268 2.943 9.542 7a10.05 10.05 0 01-4.132 5.411M6.228 6.228A10.048 10.048 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.958 9.958 0 004.512-1.076" /></svg>
             </button>
           </div>
         </div>
         <button type="submit" id="btn-save-new-password" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-sm transition">Simpan Password Baru</button>
       </form>
-
       <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
         <span>Terisolasi per akun (RLS)</span>
         <button type="button" class="btn-install-pwa hidden font-bold text-sky-600 hover:underline">Install Aplikasi</button>
@@ -452,7 +352,6 @@
     </div>
   </div>
 
-  <!-- ===================== APP SHELL ===================== -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col md:flex-row">
     <aside class="hidden md:flex md:w-72 bg-white border-r border-slate-200/80 flex-col sticky top-0 h-screen">
       <div class="p-6 flex items-center justify-between border-b border-slate-100">
@@ -468,7 +367,6 @@
         </div>
         <button type="button" class="btn-install-pwa hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl font-bold hover:bg-sky-100">Install</button>
       </div>
-
       <nav class="p-4 space-y-1.5 flex-1">
         <button data-menu="dashboard" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold bg-slate-900 text-white transition">Dashboard</button>
         <button data-menu="kantong" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Kantong</button>
@@ -476,7 +374,6 @@
         <button data-menu="dompet" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Dompet</button>
         <button data-menu="piutang" class="nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Piutang</button>
       </nav>
-
       <div class="p-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2">
         <div class="min-w-0">
           <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Akun</p>
@@ -511,7 +408,6 @@
         <button id="btn-refresh-desktop" type="button" class="text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 px-3.5 py-1.5 rounded-xl transition">↻ Sinkronkan</button>
       </div>
 
-      <!-- DASHBOARD -->
       <section id="view-dashboard" class="view space-y-5">
         <div class="fulusy-hero text-white rounded-[28px] p-5 sm:p-7 shadow-xl shadow-sky-950/15 relative overflow-hidden">
           <div class="flex items-center justify-between gap-2">
@@ -550,7 +446,6 @@
           </div>
         </div>
 
-        <!-- 4 KARTU PINTASAN: 2x2 DI HP, TANPA ANGKA NOMINAL -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
             <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
@@ -558,21 +453,18 @@
             </div>
             <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
           </button>
-
           <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
             <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
             </div>
             <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
           </button>
-
           <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
             <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
             </div>
             <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
           </button>
-
           <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[104px] sm:min-h-[120px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -586,7 +478,6 @@
         </div>
       </section>
 
-      <!-- KANTONG -->
       <section id="view-kantong" class="view hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -594,14 +485,11 @@
             <p class="text-xs sm:text-sm text-slate-500">Pisahkan sumber penghasilan & alokasi dana • Klik kartu untuk mutasi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
-              <span>E-Statement</span>
-            </button>
+            <button type="button" onclick="openEstModal('kantong')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition"><span>E-Statement</span></button>
             <div class="flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
               <button type="button" id="ktg-mode-wondr" onclick="setBucketViewMode('kantong', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
               <button type="button" id="ktg-mode-grid" onclick="setBucketViewMode('kantong', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
-              <button type="button" id="ktg-btn-add" onclick="toggleAddForm('kantong')" aria-label="Tambah Kantong" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
+              <button type="button" onclick="toggleAddForm('kantong')" aria-label="Tambah Kantong" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Kantong</p>
@@ -624,7 +512,6 @@
         <div id="kantong-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
-      <!-- TOTAL UANG -->
       <section id="view-total" class="view hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Total Uang</h2>
@@ -646,7 +533,6 @@
         </div>
       </section>
 
-      <!-- DOMPET -->
       <section id="view-dompet" class="view hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -654,14 +540,11 @@
             <p class="text-xs sm:text-sm text-slate-500">Terpisah dari Kantong • Klik kartu untuk mutasi</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="openEstModal('dompet')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
-              <span>E-Statement</span>
-            </button>
+            <button type="button" onclick="openEstModal('dompet')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl shadow-sm transition"><span>E-Statement</span></button>
             <div class="flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-sm">
               <button type="button" id="dmp-mode-wondr" onclick="setBucketViewMode('dompet', 'wondr')" class="text-xs font-bold px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100">wondr</button>
               <button type="button" id="dmp-mode-grid" onclick="setBucketViewMode('dompet', 'grid')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-900 text-white">Grid</button>
-              <button type="button" id="dmp-btn-add" onclick="toggleAddForm('dompet')" aria-label="Tambah Dompet" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
+              <button type="button" onclick="toggleAddForm('dompet')" aria-label="Tambah Dompet" class="w-8 h-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold flex items-center justify-center transition">+</button>
             </div>
             <div class="bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-right shadow-sm">
               <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saldo Dompet</p>
@@ -684,7 +567,6 @@
         <div id="dompet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
-      <!-- PIUTANG & HUTANG -->
       <section id="view-piutang" class="view hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -736,28 +618,12 @@
       </section>
     </main>
 
-    <!-- MOBILE NAV -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.06)] nav-safe px-2 pt-2 grid grid-cols-5 gap-1">
-      <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-        <span>Home</span>
-      </button>
-      <button data-menu="kantong" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span>Kantong</span>
-      </button>
-      <button data-menu="total" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-5 9 5-9 5-9-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5l9 5 9-5"/></svg>
-        <span>Total</span>
-      </button>
-      <button data-menu="dompet" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
-        <span>Dompet</span>
-      </button>
-      <button data-menu="piutang" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
-        <span>Piutang</span>
-      </button>
+      <button data-menu="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-extrabold text-sky-700 bg-sky-50 transition"><span>Home</span></button>
+      <button data-menu="kantong" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition"><span>Kantong</span></button>
+      <button data-menu="total" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition"><span>Total</span></button>
+      <button data-menu="dompet" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition"><span>Dompet</span></button>
+      <button data-menu="piutang" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] font-semibold text-slate-500 transition"><span>Piutang</span></button>
     </nav>
   </div>
 
@@ -767,26 +633,12 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const fmtRp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
-    const fmtRibuan = (val) => {
-      const digits = String(val ?? "").replace(/\D/g, "");
-      if (!digits) return "";
-      return Number(digits).toLocaleString("id-ID");
-    };
-    const parseNominal = (val) => {
-      const digits = String(val ?? "").replace(/\D/g, "");
-      return digits ? Number(digits) : 0;
-    };
+    const fmtRibuan = (val) => { const d = String(val ?? "").replace(/\D/g, ""); return d ? Number(d).toLocaleString("id-ID") : ""; };
+    const parseNominal = (val) => { const d = String(val ?? "").replace(/\D/g, ""); return d ? Number(d) : 0; };
     const toLocalInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     const toDateInput = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const fmtDateOnly = (iso) => {
-      if (!iso) return "-";
-      const dt = new Date(`${iso}T00:00:00`);
-      return Number.isNaN(dt.getTime()) ? String(iso) : dt.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
-    };
-    const fmtDateFull = (iso) => {
-      const dt = new Date(iso);
-      return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-    };
+    const fmtDateOnly = (iso) => { if (!iso) return "-"; const dt = new Date(`${iso}T00:00:00`); return Number.isNaN(dt.getTime()) ? String(iso) : dt.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }); };
+    const fmtDateFull = (iso) => { const dt = new Date(iso); return Number.isNaN(dt.getTime()) ? String(iso || "-") : dt.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const enc = (s) => encodeURIComponent(String(s ?? ""));
     const dec = (s) => decodeURIComponent(String(s ?? ""));
@@ -794,38 +646,21 @@
 
     let toastTimer = null;
     function showToast(msg, type = "success") {
-      const el = document.getElementById("toast-notif");
-      const icon = document.getElementById("toast-icon");
-      const text = document.getElementById("toast-text");
+      const el = document.getElementById("toast-notif"), icon = document.getElementById("toast-icon"), text = document.getElementById("toast-text");
       if (!el || !icon || !text) return;
-
       text.textContent = msg;
-      if (type === "error") {
-        el.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-rose-600 border-rose-500 text-white";
-        icon.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-white/20 text-white";
-        icon.textContent = "!";
-      } else {
-        el.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-emerald-600 border-emerald-500 text-white";
-        icon.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-white/20 text-white";
-        icon.textContent = "✓";
-      }
-
+      el.className = type === "error"
+        ? "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-rose-600 border-rose-500 text-white"
+        : "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-emerald-600 border-emerald-500 text-white";
+      icon.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-white/20 text-white";
+      icon.textContent = type === "error" ? "!" : "✓";
       el.classList.remove("hidden", "opacity-0", "-translate-y-2");
       el.classList.add("opacity-100", "translate-y-0");
-
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove("opacity-100", "translate-y-0");
-        el.classList.add("opacity-0", "-translate-y-2");
-        setTimeout(() => el.classList.add("hidden"), 250);
-      }, 2800);
+      toastTimer = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "-translate-y-2"); setTimeout(() => el.classList.add("hidden"), 250); }, 2800);
     }
 
-    document.addEventListener("input", (e) => {
-      if (e.target && e.target.classList && e.target.classList.contains("rupiah-input")) {
-        e.target.value = fmtRibuan(e.target.value);
-      }
-    });
+    document.addEventListener("input", (e) => { if (e.target?.classList?.contains("rupiah-input")) e.target.value = fmtRibuan(e.target.value); });
 
     const ptgJenisEl = document.getElementById("ptg-jenis");
     ptgJenisEl.addEventListener("change", () => {
@@ -834,56 +669,32 @@
       document.getElementById("ptg-submit-btn").textContent = isHutang ? "+ Tambah Hutang" : "+ Tambah Piutang";
     });
 
-    let currentUser = null;
-    let isPasswordRecovery = false;
+    let currentUser = null, isPasswordRecovery = false;
     let state = { kantong: [], dompet: [], transaksi: [], piutang: [], reimburse: [] };
     let bucketViewMode = { kantong: "grid", dompet: "grid" };
-    let estScope = "all";
-    let dragInfo = null;
-    let deferredPrompt = null;
-    let emailActionMode = "signin";
-    let openMenuId = null;
-    let hideHeroNumbers = false;
-    let activeMutasi = { bucket: "kantong", id: "" };
-    let activeMutasiTipe = "Pemasukan";
+    let estScope = "all", dragInfo = null, deferredPrompt = null, emailActionMode = "signin", openMenuId = null, hideHeroNumbers = false;
+    let activeMutasi = { bucket: "kantong", id: "" }, activeMutasiTipe = "Pemasukan";
 
     const storageKey = (name) => `fulusy_${name}_${currentUser?.id || "guest"}`;
-    const deletedKey = (bucket) => `fulusy_deleted_${bucket}_${currentUser?.id || "guest"}`;
+    const loadLocal = (name) => { try { const p = JSON.parse(localStorage.getItem(storageKey(name)) || "[]"); return Array.isArray(p) ? p : []; } catch { return []; } };
+    const saveLocal = (name, list) => { try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {} };
 
-    function loadLocal(name) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(storageKey(name)) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch { return []; }
-    }
-    function saveLocal(name, list) {
-      try { localStorage.setItem(storageKey(name), JSON.stringify(list)); } catch {}
-    }
-    function loadDeletedIds(bucket) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(deletedKey(bucket)) || "[]");
-        return Array.isArray(parsed) ? parsed.map(String) : [];
-      } catch { return []; }
-    }
-    function markDeletedId(bucket, id) {
-      const ids = Array.from(new Set([...loadDeletedIds(bucket), String(id)]));
-      try { localStorage.setItem(deletedKey(bucket), JSON.stringify(ids)); } catch {}
-    }
-    function unmarkDeletedId(bucket, id) {
-      const ids = loadDeletedIds(bucket).filter((x) => String(x) !== String(id));
-      try { localStorage.setItem(deletedKey(bucket), JSON.stringify(ids)); } catch {}
+    function mergeServerFirst(serverRows, localRows, idKey = "id") {
+      const serverList = Array.isArray(serverRows) ? serverRows : [];
+      const localList = Array.isArray(localRows) ? localRows : [];
+      const serverIds = new Set(serverList.map((r) => String(r[idKey])));
+      const pendingLocal = localList.filter((r) => {
+        const id = String(r?.[idKey] || "");
+        const isTemp = id.startsWith("local_") || id.startsWith("ktg_");
+        return (r?.pendingSync === true || isTemp) && !serverIds.has(id);
+      });
+      return [...serverList, ...pendingLocal];
     }
 
     function getAccountName(bucket, id) {
       const list = state[bucket === "dompet" ? "dompet" : "kantong"] || [];
-      const found = list.find((x) => String(x.id) === String(id));
-      return found?.nama || (bucket === "dompet" ? "Dompet" : "Kantong");
+      return list.find((x) => String(x.id) === String(id))?.nama || (bucket === "dompet" ? "Dompet" : "Kantong");
     }
-
-    // ===================== CICILAN PIUTANG / HUTANG =====================
-    const cicilModal = document.getElementById("cicil-modal");
-    document.getElementById("btn-close-cicil").addEventListener("click", () => cicilModal.classList.add("hidden"));
-    cicilModal.addEventListener("click", (e) => { if (e.target === cicilModal) cicilModal.classList.add("hidden"); });
 
     function getPiutangMetrics(p) {
       const pokok = Number(p.nominal) || 0;
@@ -894,15 +705,16 @@
       return { pokok, terbayar, sisa, isLunas, cicilan };
     }
 
+    const cicilModal = document.getElementById("cicil-modal");
+    document.getElementById("btn-close-cicil").addEventListener("click", () => cicilModal.classList.add("hidden"));
+    cicilModal.addEventListener("click", (e) => { if (e.target === cicilModal) cicilModal.classList.add("hidden"); });
+
     function openCicilModal(encodedId) {
-      const id = dec(encodedId);
-      const p = state.piutang.find((x) => String(x.id) === String(id));
+      const p = state.piutang.find((x) => String(x.id) === String(dec(encodedId)));
       if (!p) return;
       const m = getPiutangMetrics(p);
-      const isHutang = p.jenis === "hutang";
-
       document.getElementById("cicil-ptg-id").value = p.id;
-      document.getElementById("cicil-badge").textContent = isHutang ? "Bayar Cicil Hutang" : "Terima Cicil Piutang";
+      document.getElementById("cicil-badge").textContent = p.jenis === "hutang" ? "Bayar Cicil Hutang" : "Terima Cicil Piutang";
       document.getElementById("cicil-title").textContent = p.nama || "-";
       document.getElementById("cicil-sisa").textContent = `Pokok: ${fmtRp(m.pokok)} • Sisa: ${fmtRp(m.sisa)}`;
       document.getElementById("cicil-tanggal").value = toDateInput();
@@ -919,29 +731,21 @@
       const nominal = parseNominal(document.getElementById("cicil-nominal").value);
       const catatan = document.getElementById("cicil-catatan").value.trim();
       if (!id || nominal <= 0) return showToast("Nominal cicilan harus lebih dari 0.", "error");
-
       state.piutang = state.piutang.map((p) => {
         if (String(p.id) !== String(id)) return p;
-        const cicilanLama = Array.isArray(p.cicilan) ? p.cicilan : [];
-        const cicilanBaru = [
-          { id: `c_${Date.now()}`, tanggal, nominal, catatan },
-          ...cicilanLama
-        ];
+        const cicilanBaru = [{ id: `c_${Date.now()}`, tanggal, nominal, catatan }, ...(Array.isArray(p.cicilan) ? p.cicilan : [])];
         const terbayar = cicilanBaru.reduce((acc, c) => acc + (Number(c.nominal) || 0), 0);
         const sisa = Math.max(0, (Number(p.nominal) || 0) - terbayar);
         return { ...p, cicilan: cicilanBaru, lunas: sisa === 0 };
       });
-
       saveLocal("piutang", state.piutang);
       cicilModal.classList.add("hidden");
       render();
-      setStatus("Cicilan tersimpan.");
       showToast(`Berhasil! Cicilan ${fmtRp(nominal)} (${fmtDateOnly(tanggal)}) tersimpan.`);
     });
 
     function hapusCicilan(encodedPtgId, encodedCicilId) {
-      const ptgId = dec(encodedPtgId);
-      const cicilId = dec(encodedCicilId);
+      const ptgId = dec(encodedPtgId), cicilId = dec(encodedCicilId);
       if (!confirm("Hapus riwayat cicilan ini?")) return;
       state.piutang = state.piutang.map((p) => {
         if (String(p.id) !== String(ptgId)) return p;
@@ -959,27 +763,16 @@
       const id = dec(encodedId);
       const trx = state.transaksi.find((t) => String(t.id) === String(id));
       if (!trx) return;
-      if (!confirm(`Hapus transaksi "${trx.keterangan || trx.tipe}" (${fmtRp(trx.nominal)})? Transaksi yang dihapus tidak akan masuk ke riwayat E-Statement.`)) return;
-
-      markDeletedId("transaksi", id);
+      if (!confirm(`Hapus transaksi "${trx.keterangan || trx.tipe}" (${fmtRp(trx.nominal)})?`)) return;
       state.transaksi = state.transaksi.filter((t) => String(t.id) !== String(id));
       saveLocal("transaksi", state.transaksi);
-
-      if (isUuid(id)) {
-        await sb.from("transaksi").delete().eq("id", id).catch(() => {});
-      }
-
+      if (isUuid(id)) await sb.from("transaksi").delete().eq("id", id).catch(() => {});
       render();
-      if (source === "tipe") {
-        openMutasiTipeModal(activeMutasiTipe);
-      } else if (source === "akun") {
-        openMutasiModal(activeMutasi.bucket, activeMutasi.id, true);
-      }
-      setStatus("Transaksi dihapus & dikeluarkan dari E-Statement.");
+      if (source === "tipe") openMutasiTipeModal(activeMutasiTipe);
+      else if (source === "akun") openMutasiModal(activeMutasi.bucket, activeMutasi.id, true);
       showToast("Transaksi berhasil dihapus!");
     }
 
-    // ===================== MUTASI TIPE (DASHBOARD PEMASUKAN / PENGELUARAN) =====================
     const mutasiTipeModal = document.getElementById("mutasi-tipe-modal");
     document.getElementById("btn-close-mutasi-tipe").addEventListener("click", () => mutasiTipeModal.classList.add("hidden"));
     mutasiTipeModal.addEventListener("click", (e) => { if (e.target === mutasiTipeModal) mutasiTipeModal.classList.add("hidden"); });
@@ -987,54 +780,23 @@
     function openMutasiTipeModal(tipe) {
       activeMutasiTipe = tipe === "Pengeluaran" ? "Pengeluaran" : "Pemasukan";
       const isIn = activeMutasiTipe === "Pemasukan";
-      const deletedTrx = new Set(loadDeletedIds("transaksi"));
-
-      document.getElementById("mutasi-tipe-badge").textContent = "Dashboard Utama";
-      document.getElementById("mutasi-tipe-badge").className = isIn
-        ? "text-[11px] font-bold uppercase tracking-wider text-emerald-600"
-        : "text-[11px] font-bold uppercase tracking-wider text-rose-600";
+      document.getElementById("mutasi-tipe-badge").className = isIn ? "text-[11px] font-bold uppercase tracking-wider text-emerald-600" : "text-[11px] font-bold uppercase tracking-wider text-rose-600";
       document.getElementById("mutasi-tipe-title").textContent = isIn ? "Mutasi Pemasukan" : "Mutasi Pengeluaran";
       document.getElementById("mutasi-tipe-value").value = activeMutasiTipe;
       document.getElementById("mutasi-tipe-tgl").value = toLocalInput();
       document.getElementById("mutasi-tipe-ket").value = "";
       document.getElementById("mutasi-tipe-nominal").value = "";
-
-      const kantongSelect = document.getElementById("mutasi-tipe-kantong");
-      kantongSelect.innerHTML = state.kantong.length
+      document.getElementById("mutasi-tipe-kantong").innerHTML = state.kantong.length
         ? state.kantong.map((k) => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("")
         : `<option value="">Buat kantong dulu</option>`;
-
       const sub = document.getElementById("mutasi-tipe-submit");
       sub.textContent = isIn ? "+ Tambah Pemasukan" : "− Tambah Pengeluaran";
-      sub.className = isIn
-        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition"
-        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
-
-      const rows = state.transaksi.filter((t) => {
-        if (deletedTrx.has(String(t.id))) return false;
-        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
-        return bucket === "kantong" && String(t.tipe).toLowerCase() === activeMutasiTipe.toLowerCase();
-      });
-
-      const total = rows.reduce((acc, t) => acc + (Number(t.nominal) || 0), 0);
-      document.getElementById("mutasi-tipe-total").textContent = `Total: ${fmtRp(total)}`;
-
-      const listEl = document.getElementById("mutasi-tipe-list");
-      listEl.innerHTML = rows.length
-        ? rows.map((t) => `
-          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
-              <p class="text-[11px] text-slate-500">${esc(t._kantongNama || getAccountName("kantong", t.kantong_id))} • ${esc(fmtDateFull(t.tanggal_waktu))}</p>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
-              <button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'tipe')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>
-            </div>
-          </div>
-        `).join("")
+      sub.className = isIn ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition" : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
+      const rows = state.transaksi.filter((t) => (t.bucket || "kantong") === "kantong" && String(t.tipe).toLowerCase() === activeMutasiTipe.toLowerCase());
+      document.getElementById("mutasi-tipe-total").textContent = `Total: ${fmtRp(rows.reduce((a, t) => a + (Number(t.nominal) || 0), 0))}`;
+      document.getElementById("mutasi-tipe-list").innerHTML = rows.length
+        ? rows.map((t) => `<div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p><p class="text-[11px] text-slate-500">${esc(t._kantongNama || getAccountName("kantong", t.kantong_id))} • ${esc(fmtDateFull(t.tanggal_waktu))}</p></div><div class="flex items-center gap-2 flex-shrink-0"><p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p><button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'tipe')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button></div></div>`).join("")
         : `<p class="text-xs text-slate-400 text-center py-6">Belum ada mutasi ${activeMutasiTipe.toLowerCase()}.</p>`;
-
       mutasiTipeModal.classList.remove("hidden");
     }
 
@@ -1045,28 +807,22 @@
       const tanggal_waktu = new Date(document.getElementById("mutasi-tipe-tgl").value).toISOString();
       const keterangan = document.getElementById("mutasi-tipe-ket").value.trim();
       const nominal = parseNominal(document.getElementById("mutasi-tipe-nominal").value);
-      if (!kantong_id) return setStatus("Buat kantong dulu.", true);
-      if (nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
-
-      const newTrx = { id: `local_${Date.now()}`, bucket: "kantong", kantong_id, tipe, tanggal_waktu, keterangan, nominal };
+      if (!kantong_id || nominal <= 0) return showToast("Lengkapi data transaksi.", "error");
+      const newTrx = { id: `local_${Date.now()}`, bucket: "kantong", kantong_id, tipe, tanggal_waktu, keterangan, nominal, pendingSync: true };
       state.transaksi = [newTrx, ...state.transaksi];
       saveLocal("transaksi", state.transaksi);
-
       if (isUuid(kantong_id)) {
         const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
         if (data?.id) {
-          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
+          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...data, bucket: "kantong", pendingSync: false } : t));
           saveLocal("transaksi", state.transaksi);
         }
       }
-
       render();
       openMutasiTipeModal(tipe);
-      setStatus(`${tipe} tersimpan.`);
       showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
-    // ===================== MUTASI MODAL + PEMASUKAN / PENGELUARAN =====================
     const mutasiModal = document.getElementById("mutasi-modal");
     document.getElementById("btn-close-mutasi").addEventListener("click", () => mutasiModal.classList.add("hidden"));
     mutasiModal.addEventListener("click", (e) => { if (e.target === mutasiModal) mutasiModal.classList.add("hidden"); });
@@ -1075,274 +831,109 @@
       const isIn = tipe === "Pemasukan";
       document.getElementById("mutasi-trx-tipe").value = tipe;
       document.getElementById("mutasi-form-label").textContent = isIn ? "Catat Pemasukan" : "Catat Pengeluaran";
-      document.getElementById("mutasi-form-label").className = isIn
-        ? "text-xs font-extrabold text-emerald-700 uppercase tracking-wider"
-        : "text-xs font-extrabold text-rose-700 uppercase tracking-wider";
+      document.getElementById("mutasi-form-label").className = isIn ? "text-xs font-extrabold text-emerald-700 uppercase tracking-wider" : "text-xs font-extrabold text-rose-700 uppercase tracking-wider";
       document.getElementById("mutasi-trx-tgl").value = toLocalInput();
       document.getElementById("mutasi-trx-ket").value = "";
       document.getElementById("mutasi-trx-nominal").value = "";
       const sub = document.getElementById("mutasi-trx-submit");
       sub.textContent = isIn ? "Simpan Pemasukan" : "Simpan Pengeluaran";
-      sub.className = isIn
-        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition"
-        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
+      sub.className = isIn ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition" : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
       document.getElementById("form-mutasi-trx").classList.remove("hidden");
       document.getElementById("mutasi-trx-nominal").focus();
     }
 
     document.getElementById("form-mutasi-trx").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const bucket = activeMutasi.bucket === "dompet" ? "dompet" : "kantong";
-      const kantong_id = activeMutasi.id;
-      const tipe = document.getElementById("mutasi-trx-tipe").value;
-      const nominal = parseNominal(document.getElementById("mutasi-trx-nominal").value);
-      const keterangan = document.getElementById("mutasi-trx-ket").value.trim();
-      const tanggal_waktu = new Date(document.getElementById("mutasi-trx-tgl").value).toISOString();
+      const bucket = activeMutasi.bucket === "dompet" ? "dompet" : "kantong", kantong_id = activeMutasi.id;
+      const tipe = document.getElementById("mutasi-trx-tipe").value, nominal = parseNominal(document.getElementById("mutasi-trx-nominal").value);
+      const keterangan = document.getElementById("mutasi-trx-ket").value.trim(), tanggal_waktu = new Date(document.getElementById("mutasi-trx-tgl").value).toISOString();
       if (!kantong_id || nominal <= 0) return;
-
-      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
+      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal, pendingSync: true };
       state.transaksi = [newTrx, ...state.transaksi];
       saveLocal("transaksi", state.transaksi);
-
       if (bucket === "kantong" && isUuid(kantong_id)) {
         const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
         if (data?.id) {
-          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
+          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...data, bucket: "kantong", pendingSync: false } : t));
           saveLocal("transaksi", state.transaksi);
         }
       }
-
       document.getElementById("form-mutasi-trx").classList.add("hidden");
       render();
       openMutasiModal(bucket, kantong_id, true);
-      setStatus(`${tipe} tersimpan.`);
       showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
     function openMutasiModal(bucket, id, keepFormClosed = false) {
       activeMutasi = { bucket, id: String(id) };
-      const list = state[bucket] || [];
-      const item = list.find((x) => String(x.id) === String(id));
+      const item = (state[bucket] || []).find((x) => String(x.id) === String(id));
       if (!item) return;
-
-      const deletedTrx = new Set(loadDeletedIds("transaksi"));
-      const rows = state.transaksi.filter((t) => {
-        if (deletedTrx.has(String(t.id))) return false;
-        const tBucket = t.bucket === "dompet" ? "dompet" : "kantong";
-        return tBucket === bucket && String(t.kantong_id) === String(id);
-      });
-
+      const rows = state.transaksi.filter((t) => (t.bucket || "kantong") === bucket && String(t.kantong_id) === String(id));
       let saldo = 0;
-      rows.forEach((t) => {
-        const nom = Number(t.nominal) || 0;
-        saldo += String(t.tipe).toLowerCase() === "pemasukan" ? nom : -nom;
-      });
-
+      rows.forEach((t) => { saldo += String(t.tipe).toLowerCase() === "pemasukan" ? (Number(t.nominal) || 0) : -(Number(t.nominal) || 0); });
       document.getElementById("mutasi-badge").textContent = bucket === "dompet" ? "Mutasi Dompet" : "Mutasi Kantong";
       document.getElementById("mutasi-title").textContent = item.nama || "-";
       document.getElementById("mutasi-saldo").textContent = `Saldo: ${fmtRp(saldo)}`;
-
-      if (!keepFormClosed) {
-        document.getElementById("form-mutasi-trx").classList.add("hidden");
-      }
-
-      const listEl = document.getElementById("mutasi-list");
-      listEl.innerHTML = rows.length
-        ? rows.map((t) => {
-          const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-          return `
-            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
-                <p class="text-[11px] text-slate-500">${esc(fmtDateFull(t.tanggal_waktu))}</p>
-              </div>
-              <div class="flex items-center gap-2 flex-shrink-0">
-                <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
-                <button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'akun')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>
-              </div>
-            </div>
-          `;
-        }).join("")
+      if (!keepFormClosed) document.getElementById("form-mutasi-trx").classList.add("hidden");
+      document.getElementById("mutasi-list").innerHTML = rows.length
+        ? rows.map((t) => { const isIn = String(t.tipe).toLowerCase() === "pemasukan"; return `<div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3"><div class="min-w-0"><p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p><p class="text-[11px] text-slate-500">${esc(fmtDateFull(t.tanggal_waktu))}</p></div><div class="flex items-center gap-2 flex-shrink-0"><p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p><button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'akun')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button></div></div>`; }).join("")
         : `<p class="text-xs text-slate-400 text-center py-6">Belum ada mutasi transaksi.</p>`;
-
       mutasiModal.classList.remove("hidden");
     }
 
-    function toggleHeroPrivacy() {
-      hideHeroNumbers = !hideHeroNumbers;
-      document.getElementById("hero-eye-open").classList.toggle("hidden", hideHeroNumbers);
-      document.getElementById("hero-eye-closed").classList.toggle("hidden", !hideHeroNumbers);
-      render();
-    }
+    function toggleHeroPrivacy() { hideHeroNumbers = !hideHeroNumbers; document.getElementById("hero-eye-open").classList.toggle("hidden", hideHeroNumbers); document.getElementById("hero-eye-closed").classList.toggle("hidden", !hideHeroNumbers); render(); }
 
-    // ===================== REIMBURSE MODAL =====================
     const rmbModal = document.getElementById("reimburse-modal");
-    function openReimburseModal() {
-      const tglInput = document.getElementById("rmb-tanggal");
-      if (!tglInput.value) tglInput.value = toDateInput();
-      renderReimburseList();
-      rmbModal.classList.remove("hidden");
-    }
+    function openReimburseModal() { const inp = document.getElementById("rmb-tanggal"); if (!inp.value) inp.value = toDateInput(); renderReimburseList(); rmbModal.classList.remove("hidden"); }
     document.getElementById("btn-close-reimburse").addEventListener("click", () => rmbModal.classList.add("hidden"));
     rmbModal.addEventListener("click", (e) => { if (e.target === rmbModal) rmbModal.classList.add("hidden"); });
-
     document.getElementById("form-reimburse").addEventListener("submit", (e) => {
       e.preventDefault();
-      const tanggal = document.getElementById("rmb-tanggal").value || toDateInput();
-      const ket = document.getElementById("rmb-ket").value.trim();
-      const nominal = parseNominal(document.getElementById("rmb-nominal").value);
+      const tanggal = document.getElementById("rmb-tanggal").value || toDateInput(), ket = document.getElementById("rmb-ket").value.trim(), nominal = parseNominal(document.getElementById("rmb-nominal").value);
       if (!ket || nominal <= 0) return;
       state.reimburse = [{ id: String(Date.now()), tanggal, ket, nominal, cair: false }, ...state.reimburse];
       saveLocal("reimburse", state.reimburse);
-      document.getElementById("rmb-ket").value = "";
-      document.getElementById("rmb-nominal").value = "";
-      render();
-      renderReimburseList();
-      showToast("Berhasil! Reimburse tersimpan.");
+      document.getElementById("rmb-ket").value = ""; document.getElementById("rmb-nominal").value = "";
+      render(); renderReimburseList(); showToast("Berhasil! Reimburse tersimpan.");
     });
-
-    function toggleReimburse(id) {
-      state.reimburse = state.reimburse.map((r) => String(r.id) === String(id) ? { ...r, cair: !r.cair } : r);
-      saveLocal("reimburse", state.reimburse);
-      render();
-      renderReimburseList();
-    }
-    function hapusReimburse(id) {
-      state.reimburse = state.reimburse.filter((r) => String(r.id) !== String(id));
-      saveLocal("reimburse", state.reimburse);
-      render();
-      renderReimburseList();
-    }
+    function toggleReimburse(id) { state.reimburse = state.reimburse.map((r) => String(r.id) === String(id) ? { ...r, cair: !r.cair } : r); saveLocal("reimburse", state.reimburse); render(); renderReimburseList(); }
+    function hapusReimburse(id) { state.reimburse = state.reimburse.filter((r) => String(r.id) !== String(id)); saveLocal("reimburse", state.reimburse); render(); renderReimburseList(); }
     function renderReimburseList() {
-      const el = document.getElementById("reimburse-list");
-      el.innerHTML = state.reimburse.length
-        ? state.reimburse.map((r) => `
-          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-sm font-bold text-slate-900 ${r.cair ? "line-through text-slate-400" : ""}">${esc(r.ket)}</p>
-              <p class="text-[11px] text-slate-500">${esc(fmtDateOnly(r.tanggal))}</p>
-              <p class="text-xs font-extrabold tabular-nums text-emerald-700 mt-0.5">${fmtRp(r.nominal)}</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${r.cair ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${r.cair ? "Batal" : "Cair"}</button>
-              <button type="button" onclick="hapusReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
-            </div>
-          </div>
-        `).join("")
+      document.getElementById("reimburse-list").innerHTML = state.reimburse.length
+        ? state.reimburse.map((r) => `<div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-2"><div><p class="text-sm font-bold text-slate-900 ${r.cair ? "line-through text-slate-400" : ""}">${esc(r.ket)}</p><p class="text-[11px] text-slate-500">${esc(fmtDateOnly(r.tanggal))}</p><p class="text-xs font-extrabold tabular-nums text-emerald-700 mt-0.5">${fmtRp(r.nominal)}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick="toggleReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${r.cair ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${r.cair ? "Batal" : "Cair"}</button><button type="button" onclick="hapusReimburse('${esc(r.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button></div></div>`).join("")
         : `<p class="text-xs text-slate-400 text-center py-4">Belum ada catatan reimburse.</p>`;
     }
 
-    function toggleAddForm(bucket) {
-      const form = document.getElementById(`form-${bucket}`);
-      const isHidden = form.classList.toggle("hidden");
-      if (!isHidden) {
-        const input = document.getElementById(bucket === "kantong" ? "ktg-nama" : "dmp-nama");
-        if (input) input.focus();
-      }
-    }
-
-    function hideSplash() {
-      const el = document.getElementById("splash-screen");
-      if (el) el.classList.add("is-hidden");
-    }
-
-    function isAppInstalled() {
-      return (
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.matchMedia("(display-mode: fullscreen)").matches ||
-        window.navigator.standalone === true
-      );
-    }
-    function setInstallButtonsVisible(show) {
-      const shouldShow = Boolean(show) && !isAppInstalled();
-      document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.classList.toggle("hidden", !shouldShow));
-    }
-    function syncInstallState() {
-      if (isAppInstalled()) { deferredPrompt = null; setInstallButtonsVisible(false); }
-      else if (deferredPrompt) { setInstallButtonsVisible(true); }
-    }
+    function toggleAddForm(bucket) { const f = document.getElementById(`form-${bucket}`); if (!f.classList.toggle("hidden")) document.getElementById(bucket === "kantong" ? "ktg-nama" : "dmp-nama")?.focus(); }
+    function hideSplash() { document.getElementById("splash-screen")?.classList.add("is-hidden"); }
+    function isAppInstalled() { return window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone === true; }
+    function setInstallButtonsVisible(show) { const s = Boolean(show) && !isAppInstalled(); document.querySelectorAll(".btn-install-pwa").forEach((b) => b.classList.toggle("hidden", !s)); }
+    function syncInstallState() { if (isAppInstalled()) { deferredPrompt = null; setInstallButtonsVisible(false); } else if (deferredPrompt) setInstallButtonsVisible(true); }
 
     const installModal = document.getElementById("install-modal");
     document.getElementById("btn-close-install-modal").addEventListener("click", () => installModal.classList.add("hidden"));
     installModal.addEventListener("click", (e) => { if (e.target === installModal) installModal.classList.add("hidden"); });
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; syncInstallState(); });
     window.addEventListener("appinstalled", () => { deferredPrompt = null; setInstallButtonsVisible(false); });
-    const standaloneMedia = window.matchMedia("(display-mode: standalone)");
-    if (standaloneMedia.addEventListener) standaloneMedia.addEventListener("change", syncInstallState);
     syncInstallState();
-
-    document.querySelectorAll(".btn-install-pwa").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        if (isAppInstalled()) return setInstallButtonsVisible(false);
-        if (deferredPrompt) {
-          await deferredPrompt.prompt();
-          await deferredPrompt.userChoice.catch(() => {});
-          deferredPrompt = null;
-          setInstallButtonsVisible(false);
-          return;
-        }
-        installModal.classList.remove("hidden");
-      });
-    });
-
+    document.querySelectorAll(".btn-install-pwa").forEach((btn) => btn.addEventListener("click", async () => { if (isAppInstalled()) return setInstallButtonsVisible(false); if (deferredPrompt) { await deferredPrompt.prompt(); await deferredPrompt.userChoice.catch(() => {}); deferredPrompt = null; setInstallButtonsVisible(false); return; } installModal.classList.remove("hidden"); }));
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-    function toggleCardMenu(menuKey, ev) {
-      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-      openMenuId = openMenuId === menuKey ? null : menuKey;
-      document.querySelectorAll(".card-kebab-menu").forEach((el) => {
-        el.classList.toggle("hidden", el.dataset.menuId !== openMenuId);
-      });
-    }
-    document.addEventListener("click", () => {
-      if (!openMenuId) return;
-      openMenuId = null;
-      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
-    });
+    function toggleCardMenu(menuKey, ev) { if (ev) { ev.stopPropagation(); ev.preventDefault(); } openMenuId = openMenuId === menuKey ? null : menuKey; document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.toggle("hidden", el.dataset.menuId !== openMenuId)); }
+    document.addEventListener("click", () => { if (!openMenuId) return; openMenuId = null; document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden")); });
 
     function setBucketViewMode(bucket, mode) {
-      bucketViewMode[bucket] = mode;
-      const isWondr = mode === "wondr";
-      const prefix = bucket === "kantong" ? "ktg" : "dmp";
-      const gridBtn = document.getElementById(`${prefix}-mode-grid`);
-      const wondrBtn = document.getElementById(`${prefix}-mode-wondr`);
-      gridBtn.className = `text-xs font-bold px-3 py-1.5 rounded-xl ${!isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
-      wondrBtn.className = `text-xs font-bold px-3 py-1.5 rounded-xl ${isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      bucketViewMode[bucket] = mode; const isWondr = mode === "wondr", p = bucket === "kantong" ? "ktg" : "dmp";
+      document.getElementById(`${p}-mode-grid`).className = `text-xs font-bold px-3 py-1.5 rounded-xl ${!isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      document.getElementById(`${p}-mode-wondr`).className = `text-xs font-bold px-3 py-1.5 rounded-xl ${isWondr ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
       document.getElementById(`${bucket}-wondr-controls`).classList.toggle("hidden", !isWondr);
       render();
     }
+    function scrollBucketRail(bucket, dir) { document.getElementById(`${bucket}-grid`)?.scrollBy({ left: dir * 320, behavior: "smooth" }); }
+    function moveBucketItem(bucket, eid, delta) { const id = dec(eid); openMenuId = null; const list = [...state[bucket]]; const i = list.findIndex((x) => String(x.id) === String(id)), t = i + delta; if (i < 0 || t < 0 || t >= list.length) return; const [item] = list.splice(i, 1); list.splice(t, 0, item); state[bucket] = list; saveLocal(bucket, list); render(); }
 
-    function scrollBucketRail(bucket, dir) {
-      const rail = document.getElementById(`${bucket}-grid`);
-      if (!rail) return;
-      rail.scrollBy({ left: dir * 320, behavior: "smooth" });
-    }
-
-    function moveBucketItem(bucket, encodedId, delta) {
-      const id = dec(encodedId);
-      openMenuId = null;
-      const list = [...state[bucket]];
-      const idx = list.findIndex((x) => String(x.id) === String(id));
-      const target = idx + delta;
-      if (idx < 0 || target < 0 || target >= list.length) return;
-      const [item] = list.splice(idx, 1);
-      list.splice(target, 0, item);
-      state[bucket] = list;
-      saveLocal(bucket, list);
-      render();
-    }
-
-    const trxModal = document.getElementById("trx-modal");
-    const trxBucketSelect = document.getElementById("trx-modal-bucket");
-    const trxAccountSelect = document.getElementById("trx-modal-kantong");
-
-    function populateTrxAccountOptions() {
-      const bucket = trxBucketSelect.value || "kantong";
-      const list = state[bucket] || [];
-      trxAccountSelect.innerHTML = list.length
-        ? list.map((x) => `<option value="${esc(x.id)}">${esc(x.nama)}</option>`).join("")
-        : `<option value="">Buat ${bucket} dulu</option>`;
-    }
+    const trxModal = document.getElementById("trx-modal"), trxBucketSelect = document.getElementById("trx-modal-bucket"), trxAccountSelect = document.getElementById("trx-modal-kantong");
+    function populateTrxAccountOptions() { const b = trxBucketSelect.value || "kantong", list = state[b] || []; trxAccountSelect.innerHTML = list.length ? list.map((x) => `<option value="${esc(x.id)}">${esc(x.nama)}</option>`).join("") : `<option value="">Buat ${b} dulu</option>`; }
     trxBucketSelect.addEventListener("change", populateTrxAccountOptions);
 
     function openTrxModal(tipe) {
@@ -1355,9 +946,7 @@
       populateTrxAccountOptions();
       const sub = document.getElementById("trx-modal-submit");
       sub.textContent = isIn ? "Simpan Pemasukan" : "Simpan Pengeluaran";
-      sub.className = isIn
-        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition"
-        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition";
+      sub.className = isIn ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition" : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-3.5 rounded-2xl text-sm transition";
       trxModal.classList.remove("hidden");
     }
     document.getElementById("btn-close-trx-modal").addEventListener("click", () => trxModal.classList.add("hidden"));
@@ -1365,679 +954,273 @@
 
     document.getElementById("form-trx-modal").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const tipe = document.getElementById("trx-modal-tipe").value;
-      const bucket = trxBucketSelect.value || "kantong";
-      const kantong_id = trxAccountSelect.value;
-      const nominal = parseNominal(document.getElementById("trx-modal-nominal").value);
-      const keterangan = document.getElementById("trx-modal-ket").value.trim();
-      const tanggal_waktu = new Date(document.getElementById("trx-modal-tgl").value).toISOString();
-      if (!kantong_id) {
-        setStatus(`Buat ${bucket} dulu.`, true);
-        showToast(`Buat ${bucket} terlebih dahulu.`, "error");
-        return;
-      }
-      if (!Number.isFinite(nominal) || nominal <= 0) {
-        setStatus("Nominal harus lebih dari 0.", true);
-        showToast("Nominal harus lebih dari 0.", "error");
-        return;
-      }
-
-      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
+      const tipe = document.getElementById("trx-modal-tipe").value, bucket = trxBucketSelect.value || "kantong", kantong_id = trxAccountSelect.value;
+      const nominal = parseNominal(document.getElementById("trx-modal-nominal").value), keterangan = document.getElementById("trx-modal-ket").value.trim(), tanggal_waktu = new Date(document.getElementById("trx-modal-tgl").value).toISOString();
+      if (!kantong_id || nominal <= 0) return showToast("Lengkapi sumber & nominal.", "error");
+      const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal, pendingSync: true };
       const localTrx = [newTrx, ...loadLocal("transaksi")];
-      saveLocal("transaksi", localTrx);
-      state.transaksi = localTrx;
-
+      saveLocal("transaksi", localTrx); state.transaksi = localTrx;
       if (bucket === "kantong" && isUuid(kantong_id)) {
         const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
-        if (data?.id) {
-          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
-          saveLocal("transaksi", state.transaksi);
-        }
+        if (data?.id) { state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...data, bucket: "kantong", pendingSync: false } : t)); saveLocal("transaksi", state.transaksi); }
       }
-
-      trxModal.classList.add("hidden");
-      render();
-      setStatus(`Tersimpan di ${bucket === "dompet" ? "Dompet" : "Kantong"}.`);
-      showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
+      trxModal.classList.add("hidden"); render(); showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
-    const estModal = document.getElementById("estatement-modal");
-    const estPeriode = document.getElementById("est-periode");
-    const estCustom = document.getElementById("est-custom-range");
-    const estFrom = document.getElementById("est-from");
-    const estTo = document.getElementById("est-to");
-    const estKantong = document.getElementById("est-kantong");
-
+    const estModal = document.getElementById("estatement-modal"), estPeriode = document.getElementById("est-periode"), estCustom = document.getElementById("est-custom-range"), estFrom = document.getElementById("est-from"), estTo = document.getElementById("est-to"), estKantong = document.getElementById("est-kantong");
     function getFilteredStatementRows() {
-      const p = estPeriode.value;
-      const kId = estKantong.value;
-      const now = new Date();
-      const deletedTrx = new Set(loadDeletedIds("transaksi"));
+      const p = estPeriode.value, kId = estKantong.value, now = new Date();
       return state.transaksi.filter((t) => {
-        if (deletedTrx.has(String(t.id))) return false;
-        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
-        if (estScope !== "all" && bucket !== estScope) return false;
+        const b = t.bucket || "kantong";
+        if (estScope !== "all" && b !== estScope) return false;
         if (kId !== "all" && String(t.kantong_id) !== String(kId)) return false;
-        const dt = new Date(t.tanggal_waktu);
-        if (Number.isNaN(dt.getTime())) return false;
+        const dt = new Date(t.tanggal_waktu); if (Number.isNaN(dt.getTime())) return false;
         if (p === "month") return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
-        if (p === "7d") {
-          const limit = new Date(now);
-          limit.setDate(now.getDate() - 7);
-          return dt >= limit;
-        }
-        if (p === "custom") {
-          if (estFrom.value && dt < new Date(estFrom.value + "T00:00:00")) return false;
-          if (estTo.value && dt > new Date(estTo.value + "T23:59:59")) return false;
-        }
+        if (p === "7d") { const l = new Date(now); l.setDate(now.getDate() - 7); return dt >= l; }
+        if (p === "custom") { if (estFrom.value && dt < new Date(estFrom.value + "T00:00:00")) return false; if (estTo.value && dt > new Date(estTo.value + "T23:59:59")) return false; }
         return true;
       });
     }
-
-    function updateEstPreview() {
-      document.getElementById("est-preview-count").textContent = `${getFilteredStatementRows().length} transaksi`;
-    }
-    function getEstPeriodLabel() {
-      const p = estPeriode.value;
-      if (p === "month") return "Bulan Ini";
-      if (p === "7d") return "7 Hari Terakhir";
-      if (p === "custom") return `${estFrom.value || "..."} s/d ${estTo.value || "..."}`;
-      return "Semua Transaksi";
-    }
-
+    function updateEstPreview() { document.getElementById("est-preview-count").textContent = `${getFilteredStatementRows().length} transaksi`; }
+    function getEstPeriodLabel() { const p = estPeriode.value; return p === "month" ? "Bulan Ini" : p === "7d" ? "7 Hari Terakhir" : p === "custom" ? `${estFrom.value || "..."} s/d ${estTo.value || "..."}` : "Semua Transaksi"; }
     function openEstModal(scope = "all") {
       estScope = scope;
-      const titleEl = document.getElementById("est-modal-title");
-      const subEl = document.getElementById("est-modal-subtitle");
-
-      let accounts = [];
-      if (scope === "kantong") {
-        titleEl.textContent = "E-Statement Total Kantong";
-        subEl.textContent = "Ekspor khusus transaksi aktif pada Kantong";
-        accounts = state.kantong.map((k) => ({ id: k.id, label: k.nama }));
-      } else if (scope === "dompet") {
-        titleEl.textContent = "E-Statement Total Dompet";
-        subEl.textContent = "Ekspor khusus transaksi aktif pada Dompet";
-        accounts = state.dompet.map((d) => ({ id: d.id, label: d.nama }));
-      } else {
-        titleEl.textContent = "Download E-Statement";
-        subEl.textContent = "Ekspor laporan transaksi aktif ke PDF atau Spreadsheet (CSV)";
-        accounts = [
-          ...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })),
-          ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))
-        ];
-      }
-
-      estKantong.innerHTML = `<option value="all">Semua ${scope === "all" ? "Kantong & Dompet" : scope === "dompet" ? "Dompet" : "Kantong"}</option>` +
-        accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
-
-      const todayStr = toDateInput();
-      if (!estFrom.value) estFrom.value = todayStr.slice(0, 8) + "01";
-      if (!estTo.value) estTo.value = todayStr;
-      updateEstPreview();
-      estModal.classList.remove("hidden");
+      const accounts = scope === "kantong" ? state.kantong.map((k) => ({ id: k.id, label: k.nama })) : scope === "dompet" ? state.dompet.map((d) => ({ id: d.id, label: d.nama })) : [...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })), ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))];
+      estKantong.innerHTML = `<option value="all">Semua</option>` + accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
+      const today = toDateInput(); if (!estFrom.value) estFrom.value = today.slice(0, 8) + "01"; if (!estTo.value) estTo.value = today;
+      updateEstPreview(); estModal.classList.remove("hidden");
     }
-
     document.getElementById("btn-close-estatement").addEventListener("click", () => estModal.classList.add("hidden"));
     estModal.addEventListener("click", (e) => { if (e.target === estModal) estModal.classList.add("hidden"); });
     estPeriode.addEventListener("change", () => { estCustom.classList.toggle("hidden", estPeriode.value !== "custom"); updateEstPreview(); });
     [estFrom, estTo, estKantong].forEach((el) => el.addEventListener("change", updateEstPreview));
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const rows = getFilteredStatementRows();
-      if (!rows.length) return alert("Tidak ada transaksi aktif pada filter ini.");
-      let totalMasuk = 0, totalKeluar = 0;
+      const rows = getFilteredStatementRows(); if (!rows.length) return alert("Tidak ada transaksi.");
+      let m = 0, k = 0;
       const lines = [["Tanggal & Waktu", "Tipe", "Jenis", "Nama", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
-      rows.forEach((t) => {
-        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-        const nominal = Number(t.nominal) || 0;
-        if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
-        const clean = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        lines.push([clean(fmtDateFull(t.tanggal_waktu)), clean(isIn ? "Pemasukan" : "Pengeluaran"), clean(t._bucketLabel || "Kantong"), clean(t._kantongNama || "-"), clean(t.keterangan || "-"), isIn ? nominal : 0, !isIn ? nominal : 0].join(";"));
-      });
-      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, `""`, totalMasuk, totalKeluar].join(";"));
-      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const tag = estScope === "all" ? "Semua" : estScope === "dompet" ? "Dompet" : "Kantong";
-      a.download = `FULUSY-E-Statement-${tag}-${toDateInput()}.csv`;
-      document.body.appendChild(a); a.click(); a.remove();
-      URL.revokeObjectURL(url);
-      estModal.classList.add("hidden");
+      rows.forEach((t) => { const isIn = String(t.tipe).toLowerCase() === "pemasukan", nom = Number(t.nominal) || 0; if (isIn) m += nom; else k += nom; const c = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`; lines.push([c(fmtDateFull(t.tanggal_waktu)), c(isIn ? "Pemasukan" : "Pengeluaran"), c(t._bucketLabel || "Kantong"), c(t._kantongNama || "-"), c(t.keterangan || "-"), isIn ? nom : 0, !isIn ? nom : 0].join(";")); });
+      lines.push("", [`"TOTAL"`, `""`, `""`, `""`, `""`, m, k].join(";"));
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" })); a.download = `FULUSY-E-Statement-${toDateInput()}.csv`; document.body.appendChild(a); a.click(); a.remove(); estModal.classList.add("hidden");
     });
 
     document.getElementById("btn-export-pdf").addEventListener("click", () => {
-      const rows = getFilteredStatementRows();
-      if (!rows.length) return alert("Tidak ada transaksi aktif pada filter ini.");
-      if (!window.jspdf || !window.jspdf.jsPDF) return alert("Library PDF belum termuat.");
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      let totalMasuk = 0, totalKeluar = 0;
-      const body = rows.map((t) => {
-        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-        const nominal = Number(t.nominal) || 0;
-        if (isIn) totalMasuk += nominal; else totalKeluar += nominal;
-        return [fmtDateFull(t.tanggal_waktu), `${t._bucketLabel || "Kantong"}: ${t._kantongNama || "-"}`, t.keterangan || "-", isIn ? fmtRp(nominal) : "-", !isIn ? fmtRp(nominal) : "-"];
-      });
-      const tag = estScope === "all" ? "Semua" : estScope === "dompet" ? "Total Dompet" : "Total Kantong";
-      doc.setFillColor(15, 23, 42);
-      doc.rect(0, 0, 210, 32, "F");
-      doc.setTextColor(255, 255, 255);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(18);
-      doc.text(`FULUSY — E-Statement (${tag})`, 14, 15);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253);
-      doc.text(`Akun: ${currentUser?.email || "-"}  |  Periode: ${getEstPeriodLabel()}`, 14, 23);
-      doc.setTextColor(15, 23, 42); doc.setFontSize(9);
-      doc.text(`Masuk: ${fmtRp(totalMasuk)}  |  Keluar: ${fmtRp(totalKeluar)}  |  Saldo: ${fmtRp(totalMasuk - totalKeluar)}`, 14, 41);
-      doc.autoTable({
-        startY: 47,
-        head: [["Tanggal & Waktu", "Akun", "Keterangan", { content: "Masuk", styles: { halign: "right" } }, { content: "Keluar", styles: { halign: "right" } }]],
-        body,
-        theme: "striped",
-        styles: { fontSize: 8.5, cellPadding: 3 },
-        headStyles: { fillColor: [2, 132, 199], textColor: 255, fontStyle: "bold" },
-        margin: { left: 14, right: 14 }
-      });
-      doc.save(`FULUSY-E-Statement-${tag.replace(/\s+/g, "-")}-${toDateInput()}.pdf`);
-      estModal.classList.add("hidden");
+      const rows = getFilteredStatementRows(); if (!rows.length) return alert("Tidak ada transaksi.");
+      const { jsPDF } = window.jspdf, doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      let m = 0, k = 0;
+      const body = rows.map((t) => { const isIn = String(t.tipe).toLowerCase() === "pemasukan", nom = Number(t.nominal) || 0; if (isIn) m += nom; else k += nom; return [fmtDateFull(t.tanggal_waktu), `${t._bucketLabel || "Kantong"}: ${t._kantongNama || "-"}`, t.keterangan || "-", isIn ? fmtRp(nom) : "-", !isIn ? fmtRp(nom) : "-"]; });
+      doc.setFillColor(15, 23, 42); doc.rect(0, 0, 210, 32, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("FULUSY — E-Statement", 14, 15);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(186, 230, 253); doc.text(`Akun: ${currentUser?.email || "-"} | Periode: ${getEstPeriodLabel()}`, 14, 23);
+      doc.autoTable({ startY: 42, head: [["Tanggal", "Akun", "Keterangan", "Masuk", "Keluar"]], body, styles: { fontSize: 8.5, cellPadding: 3 }, headStyles: { fillColor: [2, 132, 199] } });
+      doc.save(`FULUSY-E-Statement-${toDateInput()}.pdf`); estModal.classList.add("hidden");
     });
 
     const editKantongModal = document.getElementById("edit-kantong-modal");
     document.getElementById("btn-close-edit-kantong").addEventListener("click", () => editKantongModal.classList.add("hidden"));
     editKantongModal.addEventListener("click", (e) => { if (e.target === editKantongModal) editKantongModal.classList.add("hidden"); });
-
-    function bukaEditKantong(encodedId, bucket) {
-      const id = dec(encodedId);
-      openMenuId = null;
-      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
-      const list = state[bucket] || [];
-      const item = list.find((x) => String(x.id) === String(id));
-      if (!item) return;
+    function bukaEditKantong(eid, bucket) {
+      const item = (state[bucket] || []).find((x) => String(x.id) === String(dec(eid))); if (!item) return;
       document.getElementById("edit-ktg-title").textContent = `Edit ${bucket === "dompet" ? "Dompet" : "Kantong"}`;
-      document.getElementById("edit-ktg-id").value = item.id;
-      document.getElementById("edit-ktg-bucket").value = bucket;
-      document.getElementById("edit-ktg-nama").value = item.nama || "";
-      document.getElementById("edit-ktg-kategori").value = item.kategori || "";
+      document.getElementById("edit-ktg-id").value = item.id; document.getElementById("edit-ktg-bucket").value = bucket;
+      document.getElementById("edit-ktg-nama").value = item.nama || ""; document.getElementById("edit-ktg-kategori").value = item.kategori || "";
       editKantongModal.classList.remove("hidden");
-      document.getElementById("edit-ktg-nama").focus();
     }
-
     document.getElementById("form-edit-kantong").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = document.getElementById("edit-ktg-id").value;
-      const bucket = document.getElementById("edit-ktg-bucket").value || "kantong";
-      const nama = document.getElementById("edit-ktg-nama").value.trim();
-      const kategori = document.getElementById("edit-ktg-kategori").value.trim() || "Umum";
-      if (!id || !nama) return;
-
+      const id = document.getElementById("edit-ktg-id").value, bucket = document.getElementById("edit-ktg-bucket").value || "kantong", nama = document.getElementById("edit-ktg-nama").value.trim(), kategori = document.getElementById("edit-ktg-kategori").value.trim() || "Umum";
       state[bucket] = state[bucket].map((x) => String(x.id) === String(id) ? { ...x, nama, kategori } : x);
       saveLocal(bucket, state[bucket]);
-
-      if (bucket === "kantong" && isUuid(id)) {
-        await sb.from("kantong").update({ nama, kategori }).eq("id", id).catch(() => {});
-      }
-      editKantongModal.classList.add("hidden");
-      render();
-      setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} diperbarui.`);
-      showToast(`${bucket === "dompet" ? "Dompet" : "Kantong"} berhasil diperbarui.`);
+      if (bucket === "kantong" && isUuid(id)) await sb.from("kantong").update({ nama, kategori }).eq("id", id).catch(() => {});
+      editKantongModal.classList.add("hidden"); render(); showToast("Berhasil diperbarui.");
     });
-
-    async function hapusKantong(encodedId, bucket) {
-      const id = dec(encodedId);
-      openMenuId = null;
-      document.querySelectorAll(".card-kebab-menu").forEach((el) => el.classList.add("hidden"));
-      const list = state[bucket] || [];
-      const item = list.find((x) => String(x.id) === String(id));
-      if (!confirm(`Hapus ${bucket} "${item?.nama || ""}"?`)) return;
-
-      markDeletedId(bucket, id);
-      state[bucket] = list.filter((x) => String(x.id) !== String(id));
-      saveLocal(bucket, state[bucket]);
-
-      if (bucket === "kantong" && isUuid(id)) {
-        await sb.from("kantong").delete().eq("id", id).catch(() => {});
-      }
+    async function hapusKantong(eid, bucket) {
+      const id = dec(eid); if (!confirm(`Hapus ${bucket} ini?`)) return;
+      state[bucket] = state[bucket].filter((x) => String(x.id) !== String(id)); saveLocal(bucket, state[bucket]);
+      if (bucket === "kantong" && isUuid(id)) await sb.from("kantong").delete().eq("id", id).catch(() => {});
       render();
-      setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} dihapus.`);
     }
 
     document.getElementById("form-piutang").addEventListener("submit", (e) => {
       e.preventDefault();
-      const jenis = document.getElementById("ptg-jenis").value || "piutang";
-      const nama = document.getElementById("ptg-nama").value.trim();
-      const jatuh_tempo = document.getElementById("ptg-tempo").value || "";
-      const nominal = parseNominal(document.getElementById("ptg-nominal").value);
-      const catatan = document.getElementById("ptg-catatan").value.trim();
-      if (!nama || !Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
-
-      const item = { id: String(Date.now()), jenis, nama, jatuh_tempo, nominal, catatan, cicilan: [], lunas: false, created_at: new Date().toISOString() };
-      state.piutang = [item, ...state.piutang];
+      const jenis = document.getElementById("ptg-jenis").value || "piutang", nama = document.getElementById("ptg-nama").value.trim(), jatuh_tempo = document.getElementById("ptg-tempo").value || "", nominal = parseNominal(document.getElementById("ptg-nominal").value), catatan = document.getElementById("ptg-catatan").value.trim();
+      if (!nama || nominal <= 0) return;
+      state.piutang = [{ id: String(Date.now()), jenis, nama, jatuh_tempo, nominal, catatan, cicilan: [], lunas: false }, ...state.piutang];
       saveLocal("piutang", state.piutang);
-      document.getElementById("ptg-nama").value = "";
-      document.getElementById("ptg-tempo").value = "";
-      document.getElementById("ptg-nominal").value = "";
-      document.getElementById("ptg-catatan").value = "";
-      render();
-      setStatus(jenis === "hutang" ? "Hutang tersimpan." : "Piutang tersimpan.");
-      showToast(`Berhasil! ${jenis === "hutang" ? "Hutang" : "Piutang"} tersimpan.`);
+      document.getElementById("ptg-nama").value = ""; document.getElementById("ptg-tempo").value = ""; document.getElementById("ptg-nominal").value = ""; document.getElementById("ptg-catatan").value = "";
+      render(); showToast("Berhasil tersimpan.");
     });
+    function toggleLunasPiutang(id) { state.piutang = state.piutang.map((p) => String(p.id) === String(id) ? { ...p, lunas: !p.lunas } : p); saveLocal("piutang", state.piutang); render(); }
+    function hapusPiutang(id) { if (!confirm("Hapus catatan ini?")) return; state.piutang = state.piutang.filter((p) => String(p.id) !== String(id)); saveLocal("piutang", state.piutang); render(); }
 
-    function toggleLunasPiutang(id) {
-      state.piutang = state.piutang.map((p) => String(p.id) === String(id) ? { ...p, lunas: !p.lunas } : p);
-      saveLocal("piutang", state.piutang);
-      render();
-    }
-    function hapusPiutang(id) {
-      if (!confirm("Hapus catatan ini?")) return;
-      state.piutang = state.piutang.filter((p) => String(p.id) !== String(id));
-      saveLocal("piutang", state.piutang);
-      render();
-    }
-
-    function showAuthAlert(msg, type = "error") {
-      const el = document.getElementById("auth-alert");
-      el.textContent = msg;
-      el.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border", "border-rose-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200");
-      el.classList.add(...(type === "success" ? ["bg-emerald-50", "text-emerald-700", "border", "border-emerald-200"] : ["bg-rose-50", "text-rose-700", "border", "border-rose-200"]));
-    }
-    function setAuthMode(mode) {
-      document.getElementById("form-auth-email").classList.toggle("hidden", mode !== "login");
-      document.getElementById("form-forgot-password").classList.toggle("hidden", mode !== "forgot");
-      document.getElementById("form-update-password").classList.toggle("hidden", mode !== "update");
-    }
-    function setStatus(msg, isError = false) {
-      const d = document.getElementById("status-bar-desktop");
-      const m = document.getElementById("status-bar-mobile");
-      const dot = document.getElementById("status-dot");
-      if (d) { d.textContent = msg; d.className = isError ? "text-xs font-bold text-rose-600" : "text-xs font-semibold text-slate-600"; }
-      if (m) m.textContent = isError ? "Error" : "";
-      if (dot) dot.className = isError ? "w-2 h-2 rounded-full bg-rose-500" : "w-2 h-2 rounded-full bg-emerald-500";
-    }
+    function showAuthAlert(msg, type = "error") { const el = document.getElementById("auth-alert"); el.textContent = msg; el.className = `rounded-2xl px-4 py-3 text-xs font-semibold leading-relaxed border ${type === "success" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200"}`; el.classList.remove("hidden"); }
+    function setAuthMode(mode) { document.getElementById("form-auth-email").classList.toggle("hidden", mode !== "login"); document.getElementById("form-forgot-password").classList.toggle("hidden", mode !== "forgot"); document.getElementById("form-update-password").classList.toggle("hidden", mode !== "update"); }
+    function setStatus(msg, isError = false) { const d = document.getElementById("status-bar-desktop"), dot = document.getElementById("status-dot"); if (d) { d.textContent = msg; d.className = isError ? "text-xs font-bold text-rose-600" : "text-xs font-semibold text-slate-600"; } if (dot) dot.className = `w-2 h-2 rounded-full ${isError ? "bg-rose-500" : "bg-emerald-500"}`; }
 
     function switchMenu(name) {
       openMenuId = null;
-      document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+      document.querySelectorAll(".view").forEach((v) => v.classList.add("hidden"));
       document.getElementById("view-" + name).classList.remove("hidden");
-      document.querySelectorAll(".nav-btn-desktop").forEach(b => {
-        const active = b.dataset.menu === name;
-        b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm transition " + (active ? "font-bold bg-slate-900 text-white" : "font-semibold text-slate-600 hover:bg-slate-100");
-      });
-      document.querySelectorAll(".nav-btn-mobile").forEach(b => {
-        const active = b.dataset.menu === name;
-        b.className = "nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] transition " + (active ? "font-extrabold text-sky-700 bg-sky-50" : "font-semibold text-slate-500");
-      });
+      document.querySelectorAll(".nav-btn-desktop").forEach((b) => { const a = b.dataset.menu === name; b.className = "nav-btn-desktop w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm transition " + (a ? "font-bold bg-slate-900 text-white" : "font-semibold text-slate-600 hover:bg-slate-100"); });
+      document.querySelectorAll(".nav-btn-mobile").forEach((b) => { const a = b.dataset.menu === name; b.className = "nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-2 rounded-2xl text-[11px] transition " + (a ? "font-extrabold text-sky-700 bg-sky-50" : "font-semibold text-slate-500"); });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    document.querySelectorAll(".nav-btn-desktop, .nav-btn-mobile").forEach(b => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
+    document.querySelectorAll(".nav-btn-desktop, .nav-btn-mobile").forEach((b) => b.addEventListener("click", () => switchMenu(b.dataset.menu)));
     document.getElementById("btn-refresh-desktop").addEventListener("click", () => loadAll());
 
-    function bindPasswordToggle(btnId, inputId, openId, closedId) {
-      document.getElementById(btnId).addEventListener("click", () => {
-        const inp = document.getElementById(inputId);
-        const show = inp.type === "password";
-        inp.type = show ? "text" : "password";
-        document.getElementById(openId).classList.toggle("hidden", show);
-        document.getElementById(closedId).classList.toggle("hidden", !show);
-      });
-    }
+    function bindPasswordToggle(btnId, inputId, openId, closedId) { document.getElementById(btnId).addEventListener("click", () => { const inp = document.getElementById(inputId), show = inp.type === "password"; inp.type = show ? "text" : "password"; document.getElementById(openId).classList.toggle("hidden", show); document.getElementById(closedId).classList.toggle("hidden", !show); }); }
     bindPasswordToggle("btn-toggle-password", "auth-password", "eye-open", "eye-closed");
     bindPasswordToggle("btn-toggle-new-password", "new-password", "new-eye-open", "new-eye-closed");
 
     const formEmail = document.getElementById("form-auth-email");
-    const formForgot = document.getElementById("form-forgot-password");
-    const formUpdate = document.getElementById("form-update-password");
-
-    document.getElementById("btn-open-forgot").addEventListener("click", () => {
-      document.getElementById("auth-alert").classList.add("hidden");
-      const currentEmail = document.getElementById("auth-email").value.trim();
-      if (currentEmail) document.getElementById("forgot-email").value = currentEmail;
-      setAuthMode("forgot");
-    });
+    document.getElementById("btn-open-forgot").addEventListener("click", () => { document.getElementById("auth-alert").classList.add("hidden"); setAuthMode("forgot"); });
     document.getElementById("btn-back-login").addEventListener("click", () => { document.getElementById("auth-alert").classList.add("hidden"); setAuthMode("login"); });
-    document.querySelectorAll(".auth-email-btn").forEach(btn => btn.addEventListener("click", () => { emailActionMode = btn.dataset.mode; }));
+    document.querySelectorAll(".auth-email-btn").forEach((btn) => btn.addEventListener("click", () => { emailActionMode = btn.dataset.mode; }));
 
     formEmail.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const mode = e.submitter?.dataset.mode || emailActionMode || "signin";
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const buttons = formEmail.querySelectorAll("button");
-      buttons.forEach(b => (b.disabled = true));
-      try {
-        const res = mode === "signup" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
-        if (res.error) return showAuthAlert(mode === "signup" ? `Gagal daftar: ${res.error.message}` : `Gagal masuk: ${res.error.message}`, "error");
-        if (mode === "signup" && !res.data.session) return showAuthAlert("Pendaftaran berhasil! Cek inbox/spam email untuk verifikasi.", "success");
-      } finally { buttons.forEach(b => (b.disabled = false)); }
+      const mode = e.submitter?.dataset.mode || emailActionMode || "signin", email = document.getElementById("auth-email").value.trim(), password = document.getElementById("auth-password").value;
+      const res = mode === "signup" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+      if (res.error) return showAuthAlert(res.error.message, "error");
+      if (mode === "signup" && !res.data.session) showAuthAlert("Cek inbox/spam email untuk verifikasi.", "success");
     });
-
-    formForgot.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("forgot-email").value.trim();
-      const btn = document.getElementById("btn-send-reset");
-      btn.disabled = true;
-      try {
-        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
-        if (error) return showAuthAlert(`Gagal kirim reset: ${error.message}`, "error");
-        showAuthAlert("Link reset password sudah dikirim. Cek inbox atau folder spam.", "success");
-      } finally { btn.disabled = false; }
-    });
-
-    formUpdate.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const password = document.getElementById("new-password").value;
-      const btn = document.getElementById("btn-save-new-password");
-      btn.disabled = true;
-      try {
-        const { error } = await sb.auth.updateUser({ password });
-        if (error) return showAuthAlert(`Gagal ubah password: ${error.message}`, "error");
-        isPasswordRecovery = false;
-        document.getElementById("new-password").value = "";
-        const { data } = await sb.auth.getSession();
-        await applySession(data.session);
-      } finally { btn.disabled = false; }
-    });
-
-    document.querySelectorAll(".btn-logout").forEach(btn => btn.addEventListener("click", async () => { isPasswordRecovery = false; await sb.auth.signOut(); }));
+    document.getElementById("form-forgot-password").addEventListener("submit", async (e) => { e.preventDefault(); const { error } = await sb.auth.resetPasswordForEmail(document.getElementById("forgot-email").value.trim(), { redirectTo: window.location.origin }); showAuthAlert(error ? error.message : "Link reset terkirim.", error ? "error" : "success"); });
+    document.getElementById("form-update-password").addEventListener("submit", async (e) => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: document.getElementById("new-password").value }); if (error) return showAuthAlert(error.message, "error"); isPasswordRecovery = false; const { data } = await sb.auth.getSession(); await applySession(data.session); });
+    document.querySelectorAll(".btn-logout").forEach((btn) => btn.addEventListener("click", async () => { isPasswordRecovery = false; await sb.auth.signOut(); }));
 
     async function loadAll() {
       if (!currentUser) return;
-      setStatus("Menyinkronkan...");
+      setStatus("Menyinkronkan dari Supabase...");
 
-      const deletedKtg = new Set(loadDeletedIds("kantong"));
-      const deletedDmp = new Set(loadDeletedIds("dompet"));
-      const deletedTrx = new Set(loadDeletedIds("transaksi"));
-
-      let ktgLocal = loadLocal("kantong").filter((x) => !deletedKtg.has(String(x.id)));
-      let dmpLocal = loadLocal("dompet").filter((x) => !deletedDmp.has(String(x.id)));
-      let trxLocal = loadLocal("transaksi").filter((x) => !deletedTrx.has(String(x.id)));
+      const prevKtgLocal = loadLocal("kantong");
+      const prevDmpLocal = loadLocal("dompet");
+      const prevTrxLocal = loadLocal("transaksi");
 
       const [resK, resT] = await Promise.all([
         sb.from("kantong").select("*").order("created_at", { ascending: true }),
         sb.from("transaksi").select("id, tanggal_waktu, tipe, kantong_id, keterangan, nominal, kantong(nama, kategori)").order("tanggal_waktu", { ascending: false }).limit(500)
       ]);
 
-      if (!resK.error && !resT.error) {
-        if (!ktgLocal.length && (resK.data || []).length) {
-          ktgLocal = (resK.data || []).filter((x) => !deletedKtg.has(String(x.id)));
-          saveLocal("kantong", ktgLocal);
-        }
-        if (!dmpLocal.length && !deletedDmp.has("dompet_tunai")) {
-          dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
-          saveLocal("dompet", dmpLocal);
-        }
-        if (!trxLocal.length && (resT.data || []).length) {
-          trxLocal = (resT.data || [])
-            .filter((t) => !deletedTrx.has(String(t.id)))
-            .map((t) => ({ ...t, bucket: "kantong" }));
-          saveLocal("transaksi", trxLocal);
-        }
+      let ktgMerged = prevKtgLocal;
+      let trxMerged = prevTrxLocal;
+
+      if (!resK.error) {
+        const serverKtg = (resK.data || []).map((k) => ({ ...k, pendingSync: false }));
+        ktgMerged = mergeServerFirst(serverKtg, prevKtgLocal, "id");
+        saveLocal("kantong", ktgMerged);
+      } else {
+        setStatus(`Gagal memuat kantong (pakai cache): ${resK.error.message}`, true);
       }
 
-      if (!ktgLocal.length && !deletedKtg.has("kantong_gaji")) {
-        ktgLocal = [{ id: "kantong_gaji", nama: "Gaji", kategori: "Penghasilan" }];
-        saveLocal("kantong", ktgLocal);
-      }
-      if (!dmpLocal.length && !deletedDmp.has("dompet_tunai")) {
-        dmpLocal = [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
-        saveLocal("dompet", dmpLocal);
+      if (!resT.error) {
+        const serverTrx = (resT.data || []).map((t) => ({ ...t, bucket: "kantong", pendingSync: false }));
+        trxMerged = mergeServerFirst(serverTrx, prevTrxLocal, "id");
+        saveLocal("transaksi", trxMerged);
+      } else {
+        setStatus(`Gagal memuat transaksi (pakai cache): ${resT.error.message}`, true);
       }
 
-      state.kantong = ktgLocal;
-      state.dompet = dmpLocal;
-      state.transaksi = trxLocal;
+      const dmpMerged = prevDmpLocal.length ? prevDmpLocal : [{ id: "dompet_tunai", nama: "Dompet Tunai", kategori: "Kas" }];
+      saveLocal("dompet", dmpMerged);
+
+      state.kantong = ktgMerged;
+      state.dompet = dmpMerged;
+      state.transaksi = trxMerged;
       state.piutang = loadLocal("piutang");
       state.reimburse = loadLocal("reimburse");
 
       render();
-      setStatus(`Terhubung • ${state.transaksi.length} transaksi • ${new Date().toLocaleTimeString("id-ID")}`);
+      const sourceLabel = !resK.error && !resT.error ? "Supabase (Server)" : "Cache Lokal";
+      setStatus(`${sourceLabel} • ${state.transaksi.length} transaksi • ${new Date().toLocaleTimeString("id-ID")}`);
     }
 
     function renderBucketCards(bucket, rowsWithSaldo) {
-      const el = document.getElementById(`${bucket}-grid`);
-      const isWondr = bucketViewMode[bucket] === "wondr";
+      const el = document.getElementById(`${bucket}-grid`), isWondr = bucketViewMode[bucket] === "wondr";
       el.className = isWondr ? "wondr-rail" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5";
-
-      if (!rowsWithSaldo.length) {
-        el.innerHTML = `<p class="text-sm text-slate-400">Belum ada ${esc(bucket)}.</p>`;
-        return;
-      }
-
+      if (!rowsWithSaldo.length) { el.innerHTML = `<p class="text-sm text-slate-400">Belum ada ${esc(bucket)}.</p>`; return; }
       el.innerHTML = rowsWithSaldo.map((k, idx) => {
-        const menuKey = `${bucket}-${k.id}`;
-        const eid = enc(k.id);
-        const canLeft = idx > 0;
-        const canRight = idx < rowsWithSaldo.length - 1;
-        return `
-          <div draggable="true"
-            onclick="openMutasiModal('${bucket}','${esc(k.id)}')"
-            ondragstart="dragInfo={bucket:'${bucket}',id:'${esc(k.id)}'}"
-            ondragover="event.preventDefault(); this.classList.add('drag-over')"
-            ondragleave="this.classList.remove('drag-over')"
-            ondrop="this.classList.remove('drag-over'); handleDropBucket('${bucket}','${esc(k.id)}')"
-            class="${isWondr ? "wondr-card p-6 rounded-[28px] shadow-lg" : "bg-white p-5 rounded-3xl border border-slate-200/80 hover:border-sky-300 shadow-sm text-slate-900"} relative transition select-none cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full ${isWondr ? "bg-white/15 text-sky-100" : "bg-sky-50 text-sky-700"}">${esc(k.kategori)}</span>
-              <div class="relative" onclick="event.stopPropagation()">
-                <button type="button" aria-label="Opsi" onclick="toggleCardMenu('${esc(menuKey)}', event)"
-                  class="w-8 h-8 rounded-xl font-extrabold flex items-center justify-center transition ${isWondr ? "hover:bg-white/15 text-white" : "hover:bg-slate-100 text-slate-600"}">⋮</button>
-                <div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20 text-slate-800">
-                  <button type="button" onclick="bukaEditKantong('${eid}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold hover:bg-sky-50 hover:text-sky-700">Edit</button>
-                  <div class="flex items-center justify-between px-2 py-1 border-y border-slate-100">
-                    <button type="button" ${canLeft ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',-1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">← Kiri</button>
-                    <button type="button" ${canRight ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">Kanan →</button>
-                  </div>
-                  <button type="button" onclick="hapusKantong('${eid}', '${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button>
-                </div>
-              </div>
-            </div>
-            <h3 class="font-extrabold text-lg mt-3">${esc(k.nama)}</h3>
-            <p class="text-2xl font-extrabold mt-1.5 tabular-nums">${fmtRp(k.saldo)}</p>
-          </div>
-        `;
+        const menuKey = `${bucket}-${k.id}`, eid = enc(k.id);
+        return `<div draggable="true" onclick="openMutasiModal('${bucket}','${esc(k.id)}')" ondragstart="dragInfo={bucket:'${bucket}',id:'${esc(k.id)}'}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="this.classList.remove('drag-over');handleDropBucket('${bucket}','${esc(k.id)}')" class="${isWondr ? "wondr-card p-6 rounded-[28px] shadow-lg" : "bg-white p-5 rounded-3xl border border-slate-200/80 hover:border-sky-300 shadow-sm text-slate-900"} relative transition select-none cursor-pointer"><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold px-3 py-1 rounded-full ${isWondr ? "bg-white/15 text-sky-100" : "bg-sky-50 text-sky-700"}">${esc(k.kategori)}</span><div class="relative" onclick="event.stopPropagation()"><button type="button" onclick="toggleCardMenu('${esc(menuKey)}',event)" class="w-8 h-8 rounded-xl font-extrabold flex items-center justify-center ${isWondr ? "hover:bg-white/15 text-white" : "hover:bg-slate-100 text-slate-600"}">⋮</button><div data-menu-id="${esc(menuKey)}" class="card-kebab-menu hidden absolute right-0 mt-1 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-20 text-slate-800"><button type="button" onclick="bukaEditKantong('${eid}','${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold hover:bg-sky-50 hover:text-sky-700">Edit</button><div class="flex items-center justify-between px-2 py-1 border-y border-slate-100"><button type="button" ${idx > 0 ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',-1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">← Kiri</button><button type="button" ${idx < rowsWithSaldo.length - 1 ? "" : "disabled"} onclick="moveBucketItem('${bucket}','${eid}',1)" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-slate-100 disabled:opacity-30">Kanan →</button></div><button type="button" onclick="hapusKantong('${eid}','${bucket}')" class="w-full text-left px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50">Hapus</button></div></div></div><h3 class="font-extrabold text-lg mt-3">${esc(k.nama)}</h3><p class="text-2xl font-extrabold mt-1.5 tabular-nums">${fmtRp(k.saldo)}</p></div>`;
       }).join("");
-
-      if (isWondr) {
-        const dots = document.getElementById(`${bucket}-dots`);
-        dots.innerHTML = rowsWithSaldo.map((k, i) => `<button type="button" onclick="document.getElementById('${bucket}-grid').scrollTo({left:${i * 310},behavior:'smooth'})" class="h-2 w-6 rounded-full bg-slate-300 hover:bg-sky-600 transition"></button>`).join("");
-      }
+      if (isWondr) document.getElementById(`${bucket}-dots`).innerHTML = rowsWithSaldo.map((_, i) => `<button type="button" onclick="document.getElementById('${bucket}-grid').scrollTo({left:${i * 310},behavior:'smooth'})" class="h-2 w-6 rounded-full bg-slate-300 hover:bg-sky-600 transition"></button>`).join("");
     }
 
-    function handleDropBucket(bucket, targetId) {
-      if (!dragInfo || dragInfo.bucket !== bucket || String(dragInfo.id) === String(targetId)) return;
-      const list = [...state[bucket]];
-      const fromIdx = list.findIndex((x) => String(x.id) === String(dragInfo.id));
-      const toIdx = list.findIndex((x) => String(x.id) === String(targetId));
-      if (fromIdx < 0 || toIdx < 0) return;
-      const [moved] = list.splice(fromIdx, 1);
-      list.splice(toIdx, 0, moved);
-      state[bucket] = list;
-      saveLocal(bucket, list);
-      dragInfo = null;
-      render();
-    }
+    function handleDropBucket(bucket, targetId) { if (!dragInfo || dragInfo.bucket !== bucket || String(dragInfo.id) === String(targetId)) return; const list = [...state[bucket]]; const f = list.findIndex((x) => String(x.id) === String(dragInfo.id)), t = list.findIndex((x) => String(x.id) === String(targetId)); if (f < 0 || t < 0) return; const [m] = list.splice(f, 1); list.splice(t, 0, m); state[bucket] = list; saveLocal(bucket, list); dragInfo = null; render(); }
 
     function render() {
-      const deletedTrx = new Set(loadDeletedIds("transaksi"));
-      state.transaksi = state.transaksi.filter((t) => !deletedTrx.has(String(t.id)));
-
-      const ktgMap = new Map();
-      const dmpMap = new Map();
-      state.kantong.forEach((k) => ktgMap.set(String(k.id), { ...k, bucket: "kantong", masuk: 0, keluar: 0, saldo: 0 }));
-      state.dompet.forEach((d) => dmpMap.set(String(d.id), { ...d, bucket: "dompet", masuk: 0, keluar: 0, saldo: 0 }));
-
+      const ktgMap = new Map(), dmpMap = new Map();
+      state.kantong.forEach((k) => ktgMap.set(String(k.id), { ...k, bucket: "kantong", saldo: 0 }));
+      state.dompet.forEach((d) => dmpMap.set(String(d.id), { ...d, bucket: "dompet", saldo: 0 }));
       let masukKantong = 0, keluarKantong = 0;
       state.transaksi.forEach((t) => {
-        const nominal = Number(t.nominal) || 0;
-        const isIn = String(t.tipe).toLowerCase() === "pemasukan";
-        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
-        const targetMap = bucket === "dompet" ? dmpMap : ktgMap;
-        const key = String(t.kantong_id);
-        const row = targetMap.get(key);
-        if (row) {
-          if (isIn) {
-            row.masuk += nominal;
-            row.saldo += nominal;
-            if (bucket === "kantong") masukKantong += nominal;
-          } else {
-            row.keluar += nominal;
-            row.saldo -= nominal;
-            if (bucket === "kantong") keluarKantong += nominal;
-          }
-          t._kantongNama = row.nama;
-          t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong";
-        }
+        const nom = Number(t.nominal) || 0, isIn = String(t.tipe).toLowerCase() === "pemasukan", bucket = t.bucket === "dompet" ? "dompet" : "kantong";
+        const row = (bucket === "dompet" ? dmpMap : ktgMap).get(String(t.kantong_id));
+        if (row) { row.saldo += isIn ? nom : -nom; if (bucket === "kantong") { if (isIn) masukKantong += nom; else keluarKantong += nom; } t._kantongNama = row.nama; t._bucketLabel = bucket === "dompet" ? "Dompet" : "Kantong"; }
       });
-
-      const ktgRows = Array.from(ktgMap.values());
-      const dmpRows = Array.from(dmpMap.values());
-      const ktgSaldo = ktgRows.reduce((a, r) => a + r.saldo, 0);
-      const dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
-      const selisih = dmpSaldo - ktgSaldo;
-
-      const sisaPiutang = state.piutang
-        .filter(p => p.jenis !== "hutang")
-        .reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
-      const sisaHutang = state.piutang
-        .filter(p => p.jenis === "hutang")
-        .reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
-
+      const ktgRows = Array.from(ktgMap.values()), dmpRows = Array.from(dmpMap.values());
+      const ktgSaldo = ktgRows.reduce((a, r) => a + r.saldo, 0), dmpSaldo = dmpRows.reduce((a, r) => a + r.saldo, 0);
       const mask = "Rp •••••••";
       document.getElementById("dash-saldo").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
       document.getElementById("dash-masuk").textContent = hideHeroNumbers ? mask : fmtRp(masukKantong);
       document.getElementById("dash-keluar").textContent = hideHeroNumbers ? mask : fmtRp(keluarKantong);
-
       document.getElementById("kantong-total-saldo").textContent = fmtRp(ktgSaldo);
       document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
       document.getElementById("total-dompet-card").textContent = fmtRp(dmpSaldo);
       document.getElementById("total-kantong-card").textContent = fmtRp(ktgSaldo);
-      document.getElementById("total-selisih-card").textContent = fmtRp(selisih);
-
+      document.getElementById("total-selisih-card").textContent = fmtRp(dmpSaldo - ktgSaldo);
       renderBucketCards("kantong", ktgRows);
       renderBucketCards("dompet", dmpRows);
 
+      const sisaPiutang = state.piutang.filter((p) => p.jenis !== "hutang").reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
+      const sisaHutang = state.piutang.filter((p) => p.jenis === "hutang").reduce((acc, p) => acc + (p.lunas ? 0 : getPiutangMetrics(p).sisa), 0);
       document.getElementById("piutang-total-aktif").textContent = fmtRp(sisaPiutang);
       document.getElementById("hutang-total-aktif").textContent = fmtRp(sisaHutang);
-
       document.getElementById("piutang-list").innerHTML = state.piutang.length
-        ? state.piutang.map(p => {
-          const isHutang = p.jenis === "hutang";
-          const m = getPiutangMetrics(p);
-          const eid = enc(p.id);
-          const cicilanHtml = m.cicilan.length
-            ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Riwayat Cicilan (${m.cicilan.length})</p>
-                ${m.cicilan.map(c => `
-                  <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60">
-                    <div class="min-w-0">
-                      <span class="font-bold text-slate-700">${esc(fmtDateOnly(c.tanggal))}</span>
-                      ${c.catatan ? `<span class="text-slate-500"> • ${esc(c.catatan)}</span>` : ""}
-                    </div>
-                    <div class="flex items-center gap-2 flex-shrink-0">
-                      <span class="font-extrabold text-emerald-700 tabular-nums">${fmtRp(c.nominal)}</span>
-                      <button type="button" onclick="hapusCicilan('${eid}','${enc(c.id)}')" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus</button>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>`
-            : "";
-
-          return `
-          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <p class="font-extrabold text-sm text-slate-900 ${m.isLunas ? "line-through text-slate-400" : ""}">${esc(p.nama)}</p>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isHutang ? "bg-rose-50 text-rose-700" : "bg-sky-50 text-sky-700"}">${isHutang ? "Hutang" : "Piutang"}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${m.isLunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${m.isLunas ? "Lunas" : "Belum Lunas"}</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-0.5">${esc(p.catatan || "-")}${p.jatuh_tempo ? ` • Tempo: ${esc(fmtDateOnly(p.jatuh_tempo))}` : ""}</p>
-                <p class="text-xs font-bold text-slate-700 mt-1 tabular-nums">Pokok: ${fmtRp(m.pokok)} • Terbayar: ${fmtRp(m.terbayar)} • <span class="${isHutang ? "text-rose-600" : "text-amber-600"}">Sisa: ${fmtRp(m.sisa)}</span></p>
-              </div>
-              <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 flex-shrink-0">
-                ${!m.isLunas ? `<button type="button" onclick="openCicilModal('${eid}')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">Bayar Cicil</button>` : ""}
-                <button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${m.isLunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${m.isLunas ? "Batal" : "Lunas"}</button>
-                <button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button>
-              </div>
-            </div>
-            ${cicilanHtml}
-          </div>`;
+        ? state.piutang.map((p) => {
+          const isHutang = p.jenis === "hutang", m = getPiutangMetrics(p), eid = enc(p.id);
+          const cicilanHtml = m.cicilan.length ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5"><p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Riwayat Cicilan (${m.cicilan.length})</p>${m.cicilan.map((c) => `<div class="flex items-center justify-between gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/60"><div class="min-w-0"><span class="font-bold text-slate-700">${esc(fmtDateOnly(c.tanggal))}</span>${c.catatan ? `<span class="text-slate-500"> • ${esc(c.catatan)}</span>` : ""}</div><div class="flex items-center gap-2 flex-shrink-0"><span class="font-extrabold text-emerald-700 tabular-nums">${fmtRp(c.nominal)}</span><button type="button" onclick="hapusCicilan('${eid}','${enc(c.id)}')" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus</button></div></div>`).join("")}</div>` : "";
+          return `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 space-y-2"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-1.5"><p class="font-extrabold text-sm text-slate-900 ${m.isLunas ? "line-through text-slate-400" : ""}">${esc(p.nama)}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isHutang ? "bg-rose-50 text-rose-700" : "bg-sky-50 text-sky-700"}">${isHutang ? "Hutang" : "Piutang"}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${m.isLunas ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${m.isLunas ? "Lunas" : "Belum Lunas"}</span></div><p class="text-xs text-slate-500 mt-0.5">${esc(p.catatan || "-")}${p.jatuh_tempo ? ` • Tempo: ${esc(fmtDateOnly(p.jatuh_tempo))}` : ""}</p><p class="text-xs font-bold text-slate-700 mt-1 tabular-nums">Pokok: ${fmtRp(m.pokok)} • Terbayar: ${fmtRp(m.terbayar)} • <span class="${isHutang ? "text-rose-600" : "text-amber-600"}">Sisa: ${fmtRp(m.sisa)}</span></p></div><div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 flex-shrink-0">${!m.isLunas ? `<button type="button" onclick="openCicilModal('${eid}')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white">Bayar Cicil</button>` : ""}<button type="button" onclick="toggleLunasPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${m.isLunas ? "bg-slate-100 text-slate-600" : "bg-emerald-50 text-emerald-700"}">${m.isLunas ? "Batal" : "Lunas"}</button><button type="button" onclick="hapusPiutang('${esc(p.id)}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600">Hapus</button></div></div>${cicilanHtml}</div>`;
         }).join("")
         : `<div class="bg-white p-6 rounded-2xl border border-slate-200/80 text-center text-xs text-slate-400">Belum ada catatan piutang atau hutang.</div>`;
     }
 
     document.getElementById("form-kantong").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nama = document.getElementById("ktg-nama").value.trim();
-      const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
+      const nama = document.getElementById("ktg-nama").value.trim(), kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
       if (!nama) return;
       const tempId = `ktg_${Date.now()}`;
-      unmarkDeletedId("kantong", tempId);
-      const item = { id: tempId, nama, kategori };
-      state.kantong = [...state.kantong, item];
+      state.kantong = [...state.kantong, { id: tempId, nama, kategori, pendingSync: true }];
       saveLocal("kantong", state.kantong);
       const { data } = await sb.from("kantong").insert({ nama, kategori }).select().maybeSingle().catch(() => ({ data: null }));
-      if (data?.id) {
-        state.kantong = state.kantong.map((k) => (k.id === tempId ? { ...k, id: data.id } : k));
-        saveLocal("kantong", state.kantong);
-      }
-      document.getElementById("ktg-nama").value = "";
-      document.getElementById("ktg-kategori").value = "";
-      document.getElementById("form-kantong").classList.add("hidden");
-      render();
-      setStatus("Kantong ditambahkan.");
-      showToast("Berhasil! Kantong ditambahkan.");
+      if (data?.id) { state.kantong = state.kantong.map((k) => (k.id === tempId ? { ...data, pendingSync: false } : k)); saveLocal("kantong", state.kantong); }
+      document.getElementById("ktg-nama").value = ""; document.getElementById("ktg-kategori").value = ""; document.getElementById("form-kantong").classList.add("hidden");
+      render(); showToast("Berhasil! Kantong ditambahkan.");
     });
 
     document.getElementById("form-dompet").addEventListener("submit", (e) => {
       e.preventDefault();
-      const nama = document.getElementById("dmp-nama").value.trim();
-      const kategori = document.getElementById("dmp-kategori").value.trim() || "Umum";
+      const nama = document.getElementById("dmp-nama").value.trim(), kategori = document.getElementById("dmp-kategori").value.trim() || "Umum";
       if (!nama) return;
-      const id = `dmp_${Date.now()}`;
-      unmarkDeletedId("dompet", id);
-      const item = { id, nama, kategori };
-      state.dompet = [...state.dompet, item];
+      state.dompet = [...state.dompet, { id: `dmp_${Date.now()}`, nama, kategori }];
       saveLocal("dompet", state.dompet);
-      document.getElementById("dmp-nama").value = "";
-      document.getElementById("dmp-kategori").value = "";
-      document.getElementById("form-dompet").classList.add("hidden");
-      render();
-      setStatus("Dompet ditambahkan.");
-      showToast("Berhasil! Dompet ditambahkan.");
+      document.getElementById("dmp-nama").value = ""; document.getElementById("dmp-kategori").value = ""; document.getElementById("form-dompet").classList.add("hidden");
+      render(); showToast("Berhasil! Dompet ditambahkan.");
     });
 
     async function applySession(session) {
-      syncInstallState();
-      currentUser = session?.user || null;
-      if (isPasswordRecovery && currentUser) {
-        document.getElementById("app-screen").classList.add("hidden");
-        document.getElementById("auth-screen").classList.remove("hidden");
-        setAuthMode("update");
-        showAuthAlert("Masukkan password baru Anda.", "success");
-        hideSplash();
-        return;
-      }
+      syncInstallState(); currentUser = session?.user || null;
+      if (isPasswordRecovery && currentUser) { document.getElementById("app-screen").classList.add("hidden"); document.getElementById("auth-screen").classList.remove("hidden"); setAuthMode("update"); hideSplash(); return; }
       if (currentUser) {
-        document.getElementById("auth-screen").classList.add("hidden");
-        document.getElementById("app-screen").classList.remove("hidden");
+        document.getElementById("auth-screen").classList.add("hidden"); document.getElementById("app-screen").classList.remove("hidden");
         const label = currentUser.email || "Pengguna";
-        document.getElementById("user-label-desktop").textContent = label;
-        document.getElementById("user-label-mobile").textContent = label;
+        document.getElementById("user-label-desktop").textContent = label; document.getElementById("user-label-mobile").textContent = label;
         await loadAll();
       } else {
-        document.getElementById("app-screen").classList.add("hidden");
-        document.getElementById("auth-screen").classList.remove("hidden");
-        setAuthMode("login");
+        document.getElementById("app-screen").classList.add("hidden"); document.getElementById("auth-screen").classList.remove("hidden"); setAuthMode("login");
       }
       hideSplash();
     }
 
-    sb.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY") isPasswordRecovery = true;
-      applySession(session);
-    });
+    sb.auth.onAuthStateChange((event, session) => { if (event === "PASSWORD_RECOVERY") isPasswordRecovery = true; applySession(session); });
     sb.auth.getSession().then(({ data }) => applySession(data.session)).finally(() => setTimeout(hideSplash, 1500));
   </script>
 </body>
