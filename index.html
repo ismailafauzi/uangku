@@ -513,18 +513,38 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <button type="button" onclick="switchMenu('kantong')" class="text-left bg-white hover:border-sky-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
+        <!-- 4 KARTU PINTASAN: LEBIH BESAR & RATA TENGAH -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
+            <p id="dash-ktg-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
-          <button type="button" onclick="switchMenu('dompet')" class="text-left bg-white hover:border-indigo-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
+
+          <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
+            <p id="dash-dmp-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
-          <button type="button" onclick="switchMenu('piutang')" class="text-left bg-white hover:border-amber-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
+
+          <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
+            <p id="dash-ptg-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
-          <button type="button" onclick="openReimburseModal()" class="text-left bg-white hover:border-emerald-300 px-5 py-4 rounded-3xl border border-slate-200/80 shadow-sm transition">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
+
+          <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
+            <p id="dash-rmb-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
         </div>
 
@@ -1726,11 +1746,17 @@
 
       const sisaPiutang = state.piutang.filter(p => !p.lunas && p.jenis !== "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
       const sisaHutang = state.piutang.filter(p => !p.lunas && p.jenis === "hutang").reduce((acc, p) => acc + (Number(p.nominal) || 0), 0);
+      const sisaReimburse = state.reimburse.filter(r => !r.cair).reduce((acc, r) => acc + (Number(r.nominal) || 0), 0);
 
       const mask = "Rp •••••••";
       document.getElementById("dash-saldo").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
       document.getElementById("dash-masuk").textContent = hideHeroNumbers ? mask : fmtRp(masukKantong);
       document.getElementById("dash-keluar").textContent = hideHeroNumbers ? mask : fmtRp(keluarKantong);
+
+      document.getElementById("dash-ktg-val").textContent = hideHeroNumbers ? mask : fmtRp(ktgSaldo);
+      document.getElementById("dash-dmp-val").textContent = hideHeroNumbers ? mask : fmtRp(dmpSaldo);
+      document.getElementById("dash-ptg-val").textContent = hideHeroNumbers ? mask : fmtRp(sisaPiutang);
+      document.getElementById("dash-rmb-val").textContent = hideHeroNumbers ? mask : fmtRp(sisaReimburse);
 
       document.getElementById("kantong-total-saldo").textContent = fmtRp(ktgSaldo);
       document.getElementById("dompet-total-saldo").textContent = fmtRp(dmpSaldo);
