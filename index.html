@@ -73,9 +73,18 @@
       visibility: hidden;
       pointer-events: none;
     }
+    #toast-notif {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#eef2f6] selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- ===================== TOAST NOTIFIKASI BERHASIL ===================== -->
+  <div id="toast-notif" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none opacity-0 -translate-y-2 max-w-[92vw]">
+    <span id="toast-icon" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0">✓</span>
+    <span id="toast-text" class="truncate">Berhasil disimpan!</span>
+  </div>
 
   <!-- ===================== SPLASH OVERLAY ===================== -->
   <div id="splash-screen" class="fixed inset-0 z-50 fulusy-brand-bg flex flex-col items-center justify-center px-6 text-white">
@@ -513,38 +522,38 @@
           </div>
         </div>
 
-        <!-- 4 KARTU PINTASAN: LEBIH BESAR & RATA TENGAH -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+        <!-- 4 KARTU PINTASAN: 2x2 DI HP, 4 KOLOM DI DESKTOP, RATA TENGAH -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button type="button" onclick="switchMenu('kantong')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-sky-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
             </div>
-            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
-            <p id="dash-ktg-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-sky-600">Kantong</p>
+            <p id="dash-ktg-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
 
-          <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="switchMenu('dompet')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-indigo-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h13A2.5 2.5 0 0121 7.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5"/></svg>
             </div>
-            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
-            <p id="dash-dmp-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">Dompet</p>
+            <p id="dash-dmp-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
 
-          <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="switchMenu('piutang')" class="group flex flex-col items-center justify-center text-center bg-white hover:border-amber-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 2.5 2 2.5-2 2.5 2 3-2z"/></svg>
             </div>
-            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
-            <p id="dash-ptg-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-amber-600">Piutang</p>
+            <p id="dash-ptg-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
 
-          <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-6 py-7 min-h-[124px] rounded-[28px] border border-slate-200/80 shadow-sm transition">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+          <button type="button" onclick="openReimburseModal()" class="group flex flex-col items-center justify-center text-center bg-white hover:border-emerald-300 hover:shadow-md active:scale-[0.99] px-4 py-5 sm:px-6 sm:py-7 min-h-[108px] sm:min-h-[124px] rounded-3xl sm:rounded-[28px] border border-slate-200/80 shadow-sm transition">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-105 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
             </div>
-            <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
-            <p id="dash-rmb-val" class="text-xs sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
+            <p class="text-xs sm:text-base font-extrabold uppercase tracking-wider text-emerald-600">Reimburse</p>
+            <p id="dash-rmb-val" class="text-[11px] sm:text-sm font-bold text-slate-600 tabular-nums mt-1">Rp 0</p>
           </button>
         </div>
 
@@ -759,6 +768,35 @@
     const dec = (s) => decodeURIComponent(String(s ?? ""));
     const isUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || ""));
 
+    let toastTimer = null;
+    function showToast(msg, type = "success") {
+      const el = document.getElementById("toast-notif");
+      const icon = document.getElementById("toast-icon");
+      const text = document.getElementById("toast-text");
+      if (!el || !icon || !text) return;
+
+      text.textContent = msg;
+      if (type === "error") {
+        el.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-rose-600 border-rose-500 text-white";
+        icon.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-white/20 text-white";
+        icon.textContent = "!";
+      } else {
+        el.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl shadow-xl border flex items-center gap-2 text-xs sm:text-sm font-extrabold pointer-events-none max-w-[92vw] bg-emerald-600 border-emerald-500 text-white";
+        icon.className = "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black flex-shrink-0 bg-white/20 text-white";
+        icon.textContent = "✓";
+      }
+
+      el.classList.remove("hidden", "opacity-0", "-translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "-translate-y-2");
+        setTimeout(() => el.classList.add("hidden"), 250);
+      }, 2800);
+    }
+
     document.addEventListener("input", (e) => {
       if (e.target && e.target.classList && e.target.classList.contains("rupiah-input")) {
         e.target.value = fmtRibuan(e.target.value);
@@ -839,6 +877,7 @@
         openMutasiModal(activeMutasi.bucket, activeMutasi.id, true);
       }
       setStatus("Transaksi dihapus & dikeluarkan dari E-Statement.");
+      showToast("Transaksi berhasil dihapus!");
     }
 
     // ===================== MUTASI TIPE (DASHBOARD PEMASUKAN / PENGELUARAN) =====================
@@ -925,6 +964,7 @@
       render();
       openMutasiTipeModal(tipe);
       setStatus(`${tipe} tersimpan.`);
+      showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
     // ===================== MUTASI MODAL + PEMASUKAN / PENGELUARAN =====================
@@ -977,6 +1017,7 @@
       render();
       openMutasiModal(bucket, kantong_id, true);
       setStatus(`${tipe} tersimpan.`);
+      showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
     function openMutasiModal(bucket, id, keepFormClosed = false) {
@@ -1058,6 +1099,7 @@
       document.getElementById("rmb-nominal").value = "";
       render();
       renderReimburseList();
+      showToast("Berhasil! Reimburse tersimpan.");
     });
 
     function toggleReimburse(id) {
@@ -1230,8 +1272,16 @@
       const nominal = parseNominal(document.getElementById("trx-modal-nominal").value);
       const keterangan = document.getElementById("trx-modal-ket").value.trim();
       const tanggal_waktu = new Date(document.getElementById("trx-modal-tgl").value).toISOString();
-      if (!kantong_id) return setStatus(`Buat ${bucket} dulu.`, true);
-      if (!Number.isFinite(nominal) || nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
+      if (!kantong_id) {
+        setStatus(`Buat ${bucket} dulu.`, true);
+        showToast(`Buat ${bucket} terlebih dahulu.`, "error");
+        return;
+      }
+      if (!Number.isFinite(nominal) || nominal <= 0) {
+        setStatus("Nominal harus lebih dari 0.", true);
+        showToast("Nominal harus lebih dari 0.", "error");
+        return;
+      }
 
       const newTrx = { id: `local_${Date.now()}`, bucket, kantong_id, tipe, tanggal_waktu, keterangan, nominal };
       const localTrx = [newTrx, ...loadLocal("transaksi")];
@@ -1249,6 +1299,7 @@
       trxModal.classList.add("hidden");
       render();
       setStatus(`Tersimpan di ${bucket === "dompet" ? "Dompet" : "Kantong"}.`);
+      showToast(`Berhasil! ${tipe} ${fmtRp(nominal)} tersimpan.`);
     });
 
     const estModal = document.getElementById("estatement-modal");
@@ -1430,6 +1481,7 @@
       editKantongModal.classList.add("hidden");
       render();
       setStatus(`${bucket === "dompet" ? "Dompet" : "Kantong"} diperbarui.`);
+      showToast(`${bucket === "dompet" ? "Dompet" : "Kantong"} berhasil diperbarui.`);
     });
 
     async function hapusKantong(encodedId, bucket) {
@@ -1469,6 +1521,7 @@
       document.getElementById("ptg-catatan").value = "";
       render();
       setStatus(jenis === "hutang" ? "Hutang tersimpan." : "Piutang tersimpan.");
+      showToast(`Berhasil! ${jenis === "hutang" ? "Hutang" : "Piutang"} tersimpan.`);
     });
 
     function toggleLunasPiutang(id) {
@@ -1813,6 +1866,7 @@
       document.getElementById("form-kantong").classList.add("hidden");
       render();
       setStatus("Kantong ditambahkan.");
+      showToast("Berhasil! Kantong ditambahkan.");
     });
 
     document.getElementById("form-dompet").addEventListener("submit", (e) => {
@@ -1830,6 +1884,7 @@
       document.getElementById("form-dompet").classList.add("hidden");
       render();
       setStatus("Dompet ditambahkan.");
+      showToast("Berhasil! Dompet ditambahkan.");
     });
 
     async function applySession(session) {
