@@ -102,6 +102,35 @@
     </div>
   </div>
 
+  <!-- ===================== MUTASI PEMASUKAN / PENGELUARAN (DASHBOARD) ===================== -->
+  <div id="mutasi-tipe-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="mutasi-tipe-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Dashboard Utama</p>
+          <h3 id="mutasi-tipe-title" class="text-lg font-extrabold text-slate-900">Mutasi Pemasukan</h3>
+          <p id="mutasi-tipe-total" class="text-base font-extrabold text-slate-800 tabular-nums mt-0.5">Total: Rp 0</p>
+        </div>
+        <button type="button" id="btn-close-mutasi-tipe" class="text-xs font-bold text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl">Tutup</button>
+      </div>
+
+      <form id="form-mutasi-tipe-trx" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+        <input id="mutasi-tipe-value" type="hidden" value="Pemasukan" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <select id="mutasi-tipe-kantong" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold outline-none focus:border-sky-500"></select>
+          <input id="mutasi-tipe-tgl" type="datetime-local" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-sky-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="mutasi-tipe-ket" required placeholder="Keterangan (mis. Gaji / Kopi)" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sky-500" />
+          <input id="mutasi-tipe-nominal" type="text" inputmode="numeric" required placeholder="Nominal (mis. 50.000)" class="rupiah-input w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-sky-500" />
+        </div>
+        <button id="mutasi-tipe-submit" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition">+ Tambah Pemasukan</button>
+      </form>
+
+      <div id="mutasi-tipe-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <!-- ===================== MUTASI KANTONG / DOMPET MODAL ===================== -->
   <div id="mutasi-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-lg bg-white rounded-[28px] p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
@@ -463,12 +492,18 @@
           </div>
           <p id="dash-saldo" class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 tabular-nums">Rp 0</p>
           <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
-            <div class="bg-white/10 rounded-2xl p-3.5">
-              <p class="text-[11px] font-semibold text-emerald-200">Pemasukan</p>
+            <div role="button" tabindex="0" onclick="openMutasiTipeModal('Pemasukan')" onkeydown="if(event.key==='Enter'||event.key===' ')openMutasiTipeModal('Pemasukan')" class="bg-white/10 hover:bg-white/20 active:scale-[0.99] rounded-2xl p-3.5 cursor-pointer transition text-left">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] font-semibold text-emerald-200">Pemasukan</p>
+                <span class="text-[10px] font-bold text-white/75">Mutasi ›</span>
+              </div>
               <p id="dash-masuk" class="text-base sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">Rp 0</p>
             </div>
-            <div class="bg-white/10 rounded-2xl p-3.5">
-              <p class="text-[11px] font-semibold text-rose-200">Pengeluaran</p>
+            <div role="button" tabindex="0" onclick="openMutasiTipeModal('Pengeluaran')" onkeydown="if(event.key==='Enter'||event.key===' ')openMutasiTipeModal('Pengeluaran')" class="bg-white/10 hover:bg-white/20 active:scale-[0.99] rounded-2xl p-3.5 cursor-pointer transition text-left">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] font-semibold text-rose-200">Pengeluaran</p>
+                <span class="text-[10px] font-bold text-white/75">Mutasi ›</span>
+              </div>
               <p id="dash-keluar" class="text-base sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">Rp 0</p>
             </div>
           </div>
@@ -702,6 +737,7 @@
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const enc = (s) => encodeURIComponent(String(s ?? ""));
     const dec = (s) => decodeURIComponent(String(s ?? ""));
+    const isUuid = (v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || ""));
 
     document.addEventListener("input", (e) => {
       if (e.target && e.target.classList && e.target.classList.contains("rupiah-input")) {
@@ -727,6 +763,7 @@
     let openMenuId = null;
     let hideHeroNumbers = false;
     let activeMutasi = { bucket: "kantong", id: "" };
+    let activeMutasiTipe = "Pemasukan";
 
     const storageKey = (name) => `fulusy_${name}_${currentUser?.id || "guest"}`;
     const deletedKey = (bucket) => `fulusy_deleted_${bucket}_${currentUser?.id || "guest"}`;
@@ -754,6 +791,121 @@
       const ids = loadDeletedIds(bucket).filter((x) => String(x) !== String(id));
       try { localStorage.setItem(deletedKey(bucket), JSON.stringify(ids)); } catch {}
     }
+
+    function getAccountName(bucket, id) {
+      const list = state[bucket === "dompet" ? "dompet" : "kantong"] || [];
+      const found = list.find((x) => String(x.id) === String(id));
+      return found?.nama || (bucket === "dompet" ? "Dompet" : "Kantong");
+    }
+
+    async function hapusTransaksi(encodedId, source = "") {
+      const id = dec(encodedId);
+      const trx = state.transaksi.find((t) => String(t.id) === String(id));
+      if (!trx) return;
+      if (!confirm(`Hapus transaksi "${trx.keterangan || trx.tipe}" (${fmtRp(trx.nominal)})? Transaksi yang dihapus tidak akan masuk ke riwayat E-Statement.`)) return;
+
+      markDeletedId("transaksi", id);
+      state.transaksi = state.transaksi.filter((t) => String(t.id) !== String(id));
+      saveLocal("transaksi", state.transaksi);
+
+      if (isUuid(id)) {
+        await sb.from("transaksi").delete().eq("id", id).catch(() => {});
+      }
+
+      render();
+      if (source === "tipe") {
+        openMutasiTipeModal(activeMutasiTipe);
+      } else if (source === "akun") {
+        openMutasiModal(activeMutasi.bucket, activeMutasi.id, true);
+      }
+      setStatus("Transaksi dihapus & dikeluarkan dari E-Statement.");
+    }
+
+    // ===================== MUTASI TIPE (DASHBOARD PEMASUKAN / PENGELUARAN) =====================
+    const mutasiTipeModal = document.getElementById("mutasi-tipe-modal");
+    document.getElementById("btn-close-mutasi-tipe").addEventListener("click", () => mutasiTipeModal.classList.add("hidden"));
+    mutasiTipeModal.addEventListener("click", (e) => { if (e.target === mutasiTipeModal) mutasiTipeModal.classList.add("hidden"); });
+
+    function openMutasiTipeModal(tipe) {
+      activeMutasiTipe = tipe === "Pengeluaran" ? "Pengeluaran" : "Pemasukan";
+      const isIn = activeMutasiTipe === "Pemasukan";
+      const deletedTrx = new Set(loadDeletedIds("transaksi"));
+
+      document.getElementById("mutasi-tipe-badge").textContent = "Dashboard Utama";
+      document.getElementById("mutasi-tipe-badge").className = isIn
+        ? "text-[11px] font-bold uppercase tracking-wider text-emerald-600"
+        : "text-[11px] font-bold uppercase tracking-wider text-rose-600";
+      document.getElementById("mutasi-tipe-title").textContent = isIn ? "Mutasi Pemasukan" : "Mutasi Pengeluaran";
+      document.getElementById("mutasi-tipe-value").value = activeMutasiTipe;
+      document.getElementById("mutasi-tipe-tgl").value = toLocalInput();
+      document.getElementById("mutasi-tipe-ket").value = "";
+      document.getElementById("mutasi-tipe-nominal").value = "";
+
+      const kantongSelect = document.getElementById("mutasi-tipe-kantong");
+      kantongSelect.innerHTML = state.kantong.length
+        ? state.kantong.map((k) => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("")
+        : `<option value="">Buat kantong dulu</option>`;
+
+      const sub = document.getElementById("mutasi-tipe-submit");
+      sub.textContent = isIn ? "+ Tambah Pemasukan" : "− Tambah Pengeluaran";
+      sub.className = isIn
+        ? "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition"
+        : "w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition";
+
+      const rows = state.transaksi.filter((t) => {
+        if (deletedTrx.has(String(t.id))) return false;
+        const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
+        return bucket === "kantong" && String(t.tipe).toLowerCase() === activeMutasiTipe.toLowerCase();
+      });
+
+      const total = rows.reduce((acc, t) => acc + (Number(t.nominal) || 0), 0);
+      document.getElementById("mutasi-tipe-total").textContent = `Total: ${fmtRp(total)}`;
+
+      const listEl = document.getElementById("mutasi-tipe-list");
+      listEl.innerHTML = rows.length
+        ? rows.map((t) => `
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
+              <p class="text-[11px] text-slate-500">${esc(t._kantongNama || getAccountName("kantong", t.kantong_id))} • ${esc(fmtDateFull(t.tanggal_waktu))}</p>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
+              <button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'tipe')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p class="text-xs text-slate-400 text-center py-6">Belum ada mutasi ${activeMutasiTipe.toLowerCase()}.</p>`;
+
+      mutasiTipeModal.classList.remove("hidden");
+    }
+
+    document.getElementById("form-mutasi-tipe-trx").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tipe = document.getElementById("mutasi-tipe-value").value || activeMutasiTipe;
+      const kantong_id = document.getElementById("mutasi-tipe-kantong").value;
+      const tanggal_waktu = new Date(document.getElementById("mutasi-tipe-tgl").value).toISOString();
+      const keterangan = document.getElementById("mutasi-tipe-ket").value.trim();
+      const nominal = parseNominal(document.getElementById("mutasi-tipe-nominal").value);
+      if (!kantong_id) return setStatus("Buat kantong dulu.", true);
+      if (nominal <= 0) return setStatus("Nominal harus lebih dari 0.", true);
+
+      const newTrx = { id: `local_${Date.now()}`, bucket: "kantong", kantong_id, tipe, tanggal_waktu, keterangan, nominal };
+      state.transaksi = [newTrx, ...state.transaksi];
+      saveLocal("transaksi", state.transaksi);
+
+      if (isUuid(kantong_id)) {
+        const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
+        if (data?.id) {
+          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
+          saveLocal("transaksi", state.transaksi);
+        }
+      }
+
+      render();
+      openMutasiTipeModal(tipe);
+      setStatus(`${tipe} tersimpan.`);
+    });
 
     // ===================== MUTASI MODAL + PEMASUKAN / PENGELUARAN =====================
     const mutasiModal = document.getElementById("mutasi-modal");
@@ -793,9 +945,12 @@
       state.transaksi = [newTrx, ...state.transaksi];
       saveLocal("transaksi", state.transaksi);
 
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
-      if (bucket === "kantong" && isUuid) {
-        await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
+      if (bucket === "kantong" && isUuid(kantong_id)) {
+        const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
+        if (data?.id) {
+          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
+          saveLocal("transaksi", state.transaksi);
+        }
       }
 
       document.getElementById("form-mutasi-trx").classList.add("hidden");
@@ -810,7 +965,9 @@
       const item = list.find((x) => String(x.id) === String(id));
       if (!item) return;
 
+      const deletedTrx = new Set(loadDeletedIds("transaksi"));
       const rows = state.transaksi.filter((t) => {
+        if (deletedTrx.has(String(t.id))) return false;
         const tBucket = t.bucket === "dompet" ? "dompet" : "kantong";
         return tBucket === bucket && String(t.kantong_id) === String(id);
       });
@@ -839,7 +996,10 @@
                 <p class="text-sm font-bold text-slate-900 truncate">${esc(t.keterangan || "-")}</p>
                 <p class="text-[11px] text-slate-500">${esc(fmtDateFull(t.tanggal_waktu))}</p>
               </div>
-              <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <p class="text-sm font-extrabold tabular-nums ${isIn ? "text-emerald-600" : "text-rose-600"}">${isIn ? "+" : "−"} ${fmtRp(t.nominal)}</p>
+                <button type="button" onclick="hapusTransaksi('${enc(t.id)}', 'akun')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>
+              </div>
             </div>
           `;
         }).join("")
@@ -1058,9 +1218,12 @@
       saveLocal("transaksi", localTrx);
       state.transaksi = localTrx;
 
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(kantong_id));
-      if (bucket === "kantong" && isUuid) {
-        await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).catch(() => {});
+      if (bucket === "kantong" && isUuid(kantong_id)) {
+        const { data } = await sb.from("transaksi").insert({ tipe, tanggal_waktu, kantong_id, keterangan, nominal }).select().maybeSingle().catch(() => ({ data: null }));
+        if (data?.id) {
+          state.transaksi = state.transaksi.map((t) => (t.id === newTrx.id ? { ...t, id: data.id } : t));
+          saveLocal("transaksi", state.transaksi);
+        }
       }
 
       trxModal.classList.add("hidden");
@@ -1079,7 +1242,9 @@
       const p = estPeriode.value;
       const kId = estKantong.value;
       const now = new Date();
+      const deletedTrx = new Set(loadDeletedIds("transaksi"));
       return state.transaksi.filter((t) => {
+        if (deletedTrx.has(String(t.id))) return false;
         const bucket = t.bucket === "dompet" ? "dompet" : "kantong";
         if (estScope !== "all" && bucket !== estScope) return false;
         if (kId !== "all" && String(t.kantong_id) !== String(kId)) return false;
@@ -1118,15 +1283,15 @@
       let accounts = [];
       if (scope === "kantong") {
         titleEl.textContent = "E-Statement Total Kantong";
-        subEl.textContent = "Ekspor khusus transaksi pada Kantong";
+        subEl.textContent = "Ekspor khusus transaksi aktif pada Kantong";
         accounts = state.kantong.map((k) => ({ id: k.id, label: k.nama }));
       } else if (scope === "dompet") {
         titleEl.textContent = "E-Statement Total Dompet";
-        subEl.textContent = "Ekspor khusus transaksi pada Dompet";
+        subEl.textContent = "Ekspor khusus transaksi aktif pada Dompet";
         accounts = state.dompet.map((d) => ({ id: d.id, label: d.nama }));
       } else {
         titleEl.textContent = "Download E-Statement";
-        subEl.textContent = "Ekspor laporan transaksi ke PDF atau Spreadsheet (CSV)";
+        subEl.textContent = "Ekspor laporan transaksi aktif ke PDF atau Spreadsheet (CSV)";
         accounts = [
           ...state.kantong.map((k) => ({ id: k.id, label: `Kantong: ${k.nama}` })),
           ...state.dompet.map((d) => ({ id: d.id, label: `Dompet: ${d.nama}` }))
@@ -1150,7 +1315,7 @@
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = getFilteredStatementRows();
-      if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
+      if (!rows.length) return alert("Tidak ada transaksi aktif pada filter ini.");
       let totalMasuk = 0, totalKeluar = 0;
       const lines = [["Tanggal & Waktu", "Tipe", "Jenis", "Nama", "Keterangan", "Pemasukan", "Pengeluaran"].join(";")];
       rows.forEach((t) => {
@@ -1174,7 +1339,7 @@
 
     document.getElementById("btn-export-pdf").addEventListener("click", () => {
       const rows = getFilteredStatementRows();
-      if (!rows.length) return alert("Tidak ada transaksi pada filter ini.");
+      if (!rows.length) return alert("Tidak ada transaksi aktif pada filter ini.");
       if (!window.jspdf || !window.jspdf.jsPDF) return alert("Library PDF belum termuat.");
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -1239,8 +1404,7 @@
       state[bucket] = state[bucket].map((x) => String(x.id) === String(id) ? { ...x, nama, kategori } : x);
       saveLocal(bucket, state[bucket]);
 
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
-      if (bucket === "kantong" && isUuid) {
+      if (bucket === "kantong" && isUuid(id)) {
         await sb.from("kantong").update({ nama, kategori }).eq("id", id).catch(() => {});
       }
       editKantongModal.classList.add("hidden");
@@ -1260,8 +1424,7 @@
       state[bucket] = list.filter((x) => String(x.id) !== String(id));
       saveLocal(bucket, state[bucket]);
 
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
-      if (bucket === "kantong" && isUuid) {
+      if (bucket === "kantong" && isUuid(id)) {
         await sb.from("kantong").delete().eq("id", id).catch(() => {});
       }
       render();
@@ -1412,10 +1575,11 @@
 
       const deletedKtg = new Set(loadDeletedIds("kantong"));
       const deletedDmp = new Set(loadDeletedIds("dompet"));
+      const deletedTrx = new Set(loadDeletedIds("transaksi"));
 
       let ktgLocal = loadLocal("kantong").filter((x) => !deletedKtg.has(String(x.id)));
       let dmpLocal = loadLocal("dompet").filter((x) => !deletedDmp.has(String(x.id)));
-      let trxLocal = loadLocal("transaksi");
+      let trxLocal = loadLocal("transaksi").filter((x) => !deletedTrx.has(String(x.id)));
 
       const [resK, resT] = await Promise.all([
         sb.from("kantong").select("*").order("created_at", { ascending: true }),
@@ -1432,7 +1596,9 @@
           saveLocal("dompet", dmpLocal);
         }
         if (!trxLocal.length && (resT.data || []).length) {
-          trxLocal = (resT.data || []).map((t) => ({ ...t, bucket: "kantong" }));
+          trxLocal = (resT.data || [])
+            .filter((t) => !deletedTrx.has(String(t.id)))
+            .map((t) => ({ ...t, bucket: "kantong" }));
           saveLocal("transaksi", trxLocal);
         }
       }
@@ -1521,6 +1687,9 @@
     }
 
     function render() {
+      const deletedTrx = new Set(loadDeletedIds("transaksi"));
+      state.transaksi = state.transaksi.filter((t) => !deletedTrx.has(String(t.id)));
+
       const ktgMap = new Map();
       const dmpMap = new Map();
       state.kantong.forEach((k) => ktgMap.set(String(k.id), { ...k, bucket: "kantong", masuk: 0, keluar: 0, saldo: 0 }));
@@ -1603,12 +1772,16 @@
       const nama = document.getElementById("ktg-nama").value.trim();
       const kategori = document.getElementById("ktg-kategori").value.trim() || "Umum";
       if (!nama) return;
-      const id = `ktg_${Date.now()}`;
-      unmarkDeletedId("kantong", id);
-      const item = { id, nama, kategori };
+      const tempId = `ktg_${Date.now()}`;
+      unmarkDeletedId("kantong", tempId);
+      const item = { id: tempId, nama, kategori };
       state.kantong = [...state.kantong, item];
       saveLocal("kantong", state.kantong);
-      await sb.from("kantong").insert({ nama, kategori }).catch(() => {});
+      const { data } = await sb.from("kantong").insert({ nama, kategori }).select().maybeSingle().catch(() => ({ data: null }));
+      if (data?.id) {
+        state.kantong = state.kantong.map((k) => (k.id === tempId ? { ...k, id: data.id } : k));
+        saveLocal("kantong", state.kantong);
+      }
       document.getElementById("ktg-nama").value = "";
       document.getElementById("ktg-kategori").value = "";
       document.getElementById("form-kantong").classList.add("hidden");
